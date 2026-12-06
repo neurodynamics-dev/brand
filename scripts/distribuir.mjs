@@ -7,7 +7,7 @@
    do brand no cabeçalho de cada arquivo de texto.
 
    Uso (repositórios lado a lado, como ../membro):
-     node scripts/distribuir.mjs              copia para os três
+     node scripts/distribuir.mjs              copia para todos
      node scripts/distribuir.mjs ../website   copia para um
      node scripts/distribuir.mjs --check      só confere; sai 1 se
                                               alguma cópia divergir
@@ -19,7 +19,7 @@ import { execSync } from 'node:child_process';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ds = join(raiz, 'design-system');
-export const VERSAO = '3.0.0';
+export const VERSAO = '3.0.1';
 
 /* o que cada consumidor recebe: [origem em design-system/, destino em ds/] */
 const ARQUIVOS = [
@@ -31,7 +31,7 @@ const ARQUIVOS = [
   ['select.js', 'select.js'],
   ['marca/imagotipo-branco.webp', 'marca/imagotipo-branco.webp'],
 ];
-const CONSUMIDORES = ['../membro', '../website', '../selecao'];
+const CONSUMIDORES = ['../membro', '../website', '../selecao', '../projects'];
 
 const args = process.argv.slice(2);
 const soConfere = args.includes('--check');
