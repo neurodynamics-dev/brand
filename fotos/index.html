@@ -1,0 +1,114 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banco de imagens | Manual da marca NeuroDynamics</title><meta name="description" content="As fotos aprovadas no SOMA e as imagens geradas pela NeuroDynamics, juntas, com busca, tema e crédito.">
+<meta property="og:title" content="Banco de imagens | NeuroDynamics"><meta property="og:image" content="https://brand.neurodynamics.dev/assets/logo-imagotipo-white.png">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/design-system/tokens.css"><link rel="stylesheet" href="/design-system/neuro.css"><link rel="stylesheet" href="/design-system/casca.css"><link rel="stylesheet" href="/site/manual.css">
+<script defer src="/design-system/casca.js"></script><script defer src="/site/manual.js"></script></head>
+<body><div class="nd-fundo" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+<!-- cabecalho -->
+<header class="nd-cab" data-nd-cab><a class="nd-cab-marca" href="/" aria-label="NeuroDynamics, início"><img src="/design-system/marca/imagotipo-branco.webp" alt="NeuroDynamics" width="105" height="18"><span class="nd-cab-tag">Brand</span></a><nav class="nd-cab-nav" aria-label="Navegação"><a href="/fundamentos" data-nd-link="/fundamentos">Fundamentos</a><a href="/aplicacoes" data-nd-link="/aplicacoes">Aplicações</a><a href="/fotos" aria-current="page" data-nd-link="/fotos">Fotos</a><a href="/interface" data-nd-link="/interface">Interface</a><a href="/imprensa" data-nd-link="/imprensa">Imprensa</a><a href="/downloads" data-nd-link="/downloads">Downloads</a><a href="https://membro.neurodynamics.dev" target="_blank" rel="noopener" data-nd-link="https://membro.neurodynamics.dev">Área da equipe ↗</a></nav><div class="nd-cab-dir"><button class="nd-menu-bt" type="button" aria-expanded="false" aria-controls="nd-menu" aria-label="Abrir menu" data-rot-abrir="Abrir menu" data-rot-fechar="Fechar menu"><i></i><i></i></button></div></header><div class="nd-menu" id="nd-menu" data-nd-menu hidden><ol class="nd-menu-lista"><li><a href="/fundamentos" data-nd-link="/fundamentos"><span class="n">01</span><span class="r">Fundamentos</span></a></li><li><a href="/aplicacoes" data-nd-link="/aplicacoes"><span class="n">02</span><span class="r">Aplicações</span></a></li><li><a href="/fotos" aria-current="page" data-nd-link="/fotos"><span class="n">03</span><span class="r">Fotos</span></a></li><li><a href="/interface" data-nd-link="/interface"><span class="n">04</span><span class="r">Interface</span></a></li><li><a href="/imprensa" data-nd-link="/imprensa"><span class="n">05</span><span class="r">Imprensa</span></a></li><li><a href="/downloads" data-nd-link="/downloads"><span class="n">06</span><span class="r">Downloads</span></a></li><li><a href="https://membro.neurodynamics.dev" target="_blank" rel="noopener" data-nd-link="https://membro.neurodynamics.dev"><span class="n">07</span><span class="r">Área da equipe ↗</span></a></li></ol><div class="nd-menu-pe"><span>Escola de Engenharia, UFMG</span><a href="mailto:hello@neurodynamics.dev">hello@neurodynamics.dev</a><span>Belo Horizonte, Brasil</span></div></div>
+<!-- /cabecalho -->
+<main><header class="m-hero m-hero-curto"><div class="m-wrap"><span class="eyebrow">Fotos</span><h1>Banco de imagens</h1><p class="m-lead">As fotos aprovadas no SOMA e as imagens geradas pela NeuroDynamics, juntas, com busca, tema e crédito.</p></div></header><div class="m-wrap m-cap"><div class="m-corpo"><style>
+.fb-filtros{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:flex-end;margin:var(--s5) 0 var(--s4)}
+.fb-filtros .busca{flex:1 1 220px;max-width:340px}
+.fb-grupo{display:flex;gap:6px;flex-wrap:wrap}
+.fb-total{margin-left:auto;font-size:var(--fs-xs);color:var(--dim)}
+.fb-grade{columns:4 260px;column-gap:var(--s4)}
+.fb-foto{break-inside:avoid;margin:0 0 var(--s4);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.fb-foto button.ver{display:block;width:100%;padding:0;border:0;background:var(--void);cursor:zoom-in}
+.fb-foto img{display:block;width:100%;height:auto}
+.fb-foto .info{display:flex;flex-direction:column;gap:6px;padding:var(--s3) var(--s4) var(--s4)}
+.fb-foto .d{font-size:var(--fs-sm);color:var(--ink);line-height:1.4}
+.fb-foto .m{font-size:var(--fs-xs);color:var(--muted)}
+.fb-foto .tags{display:flex;flex-wrap:wrap;gap:4px}
+.fb-foto .tags span{font-size:11px;padding:1px 7px;border:1px solid var(--line);border-radius:var(--r-pill);color:var(--muted)}
+.fb-foto .acoes{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.fb-orig{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--syn-tx)}
+.fb-msg{color:var(--muted);font-size:var(--fs-sm)}
+.fb-caixa{position:fixed;inset:0;margin:auto;border:0;padding:0;background:transparent;width:fit-content;height:fit-content;max-width:min(96vw,1600px);max-height:94vh;overflow:visible}
+.fb-caixa::backdrop{background:rgba(0,10,8,.86)}
+.fb-caixa img{display:block;max-width:min(96vw,1600px);max-height:84vh;width:auto;height:auto;border-radius:var(--r-md)}
+.fb-caixa p{margin:10px 2px 0;color:#E3EFEC;font-size:var(--fs-sm)}
+.fb-caixa .fechar{position:absolute;top:8px;right:8px}
+</style><div class="fb-filtros"><div class="fld busca"><label for="fb-busca">Buscar</label><input id="fb-busca" type="search" placeholder="EEG, órtese, laboratório" autocomplete="off"></div>
+      <div class="fb-grupo" role="group" aria-label="Origem"><button type="button" class="chip" data-origem="todas" aria-pressed="true">Todas</button><button type="button" class="chip" data-origem="soma" aria-pressed="false">Do SOMA</button><button type="button" class="chip" data-origem="geradas" aria-pressed="false">Geradas</button></div>
+      <span class="fb-total" id="fb-total" aria-live="polite"></span></div>
+      <div class="fb-grupo" id="fb-temas" role="group" aria-label="Tema"></div>
+      <p class="fb-msg" id="fb-aviso" role="status"></p>
+      <div class="fb-grade" id="fb-grade" style="margin-top:var(--s4)"></div>
+      <p class="fb-msg" id="fb-msg">Carregando o banco…</p>
+      <dialog class="fb-caixa" id="fb-caixa"><button class="btn ghost mini fechar" type="button">Fechar</button><img alt=""><p></p></dialog><section class="m-sec" id="origens"><h2>De onde vêm as imagens</h2><ul class="m-lista"><li><b>Do SOMA</b>: fotos do Unsplash e do Pexels que a gestão do Studio aprovou, uma de cada vez, em <a href="https://membro.neurodynamics.dev/#/marca/fotos">Marca, Galeria de fotos</a>. Foto nova entra pelo banco de imagens do SOMA.</li><li><b>Geradas</b>: conceitos de design da NeuroDynamics (o módulo ND-01 e as peças, a família NS-4, órteses, telas do app e pessoas usando os dispositivos), feitos com IA e sem pacientes reais. Moram neste site, em <code>downloads/banco/</code>. Use como conceito, nunca como produto à venda.</li><li>Crédito: "Foto: Nome / Unsplash" para as do SOMA; "NeuroDynamics (gerada com IA)" para as geradas.</li></ul></section><section class="m-sec" id="ler"><h2>Para scripts e para o Claude</h2><p>A mesma lista, sem abrir esta página:</p><div class="m-code"><pre><code>curl -s https://brand.neurodynamics.dev/downloads/banco/index.json</code></pre><button type="button" class="btn ghost mini m-copiar" data-copiar="curl -s https://brand.neurodynamics.dev/downloads/banco/index.json">Copiar</button></div><div class="m-code"><pre><code>curl -s -X POST &quot;https://rxzmkyjttzzpwtodqkve.supabase.co/rest/v1/rpc/fotos_banco_publico&quot; \
+  -H &quot;apikey: sb_publishable_MJFR-aaQqTS1BthxYJG2kg_5XGhs9wg&quot; -H &quot;Authorization: Bearer sb_publishable_MJFR-aaQqTS1BthxYJG2kg_5XGhs9wg&quot; \
+  -H &quot;Content-Type: application/json&quot; -d &#39;{&quot;p_tags&quot;:null,&quot;p_tema&quot;:null}&#39;</code></pre><button type="button" class="btn ghost mini m-copiar" data-copiar="curl -s -X POST &quot;https://rxzmkyjttzzpwtodqkve.supabase.co/rest/v1/rpc/fotos_banco_publico&quot; \
+  -H &quot;apikey: sb_publishable_MJFR-aaQqTS1BthxYJG2kg_5XGhs9wg&quot; -H &quot;Authorization: Bearer sb_publishable_MJFR-aaQqTS1BthxYJG2kg_5XGhs9wg&quot; \
+  -H &quot;Content-Type: application/json&quot; -d &#39;{&quot;p_tags&quot;:null,&quot;p_tema&quot;:null}&#39;">Copiar</button></div><p>No repositório, <code>node scripts/fotos.mjs</code> junta as duas e baixa as imagens com os créditos.</p></section><script>
+(function(){
+  var URL_SOMA = "https://rxzmkyjttzzpwtodqkve.supabase.co", CHAVE = "sb_publishable_MJFR-aaQqTS1BthxYJG2kg_5XGhs9wg";
+  var BANCOS = { unsplash:'Unsplash', pexels:'Pexels', link:'link', neurodynamics:'NeuroDynamics' };
+  var grade = document.getElementById('fb-grade'), msg = document.getElementById('fb-msg'), total = document.getElementById('fb-total');
+  var busca = document.getElementById('fb-busca'), temasEl = document.getElementById('fb-temas');
+  var estado = { origem:'todas', tema:'', q:'' }, fotos = [];
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var norm = function(s){ return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+  function largura(url, w){
+    try { var u = new URL(url);
+      if (u.hostname === 'brand.neurodynamics.dev') return u.pathname;   /* as geradas moram neste site */
+      if (u.hostname === 'images.unsplash.com'){ ['auto','fit','q','w','fm'].forEach(function(k){ u.searchParams.delete(k); }); u.searchParams.set('fm','jpg'); u.searchParams.set('fit','max'); u.searchParams.set('q','80'); u.searchParams.set('w', String(w)); }
+      else if (u.hostname === 'images.pexels.com'){ u.searchParams.set('auto','compress'); u.searchParams.set('cs','tinysrgb'); u.searchParams.set('w', String(w)); }
+      return u.toString(); } catch(e){ return url; }
+  }
+  var credito = function(f){ return f.banco === 'neurodynamics' ? 'NeuroDynamics (gerada com IA)' : (f.autor ? f.autor + ' / ' + (BANCOS[f.banco] || f.banco) : (BANCOS[f.banco] || 'Foto do banco')); };
+  function carta(f, i){
+    var gerada = f.banco === 'neurodynamics';
+    return '<figure class="fb-foto" data-i="' + i + '"><button class="ver" type="button" aria-label="Ampliar: ' + esc(f.descricao) + '"><img src="' + esc(largura(f.imagem, 640)) + '" alt="' + esc(f.descricao) + '" loading="lazy"' + (f.largura ? ' width="' + f.largura + '" height="' + f.altura + '"' : '') + '></button>'
+      + '<figcaption class="info"><span class="fb-orig">' + (gerada ? 'Gerada' : 'SOMA') + '</span><span class="d">' + esc(f.descricao) + '</span>'
+      + '<span class="m">' + esc(f.tema_nome || '') + (f.familia ? ', família ' + esc(f.familia) : '') + '. ' + esc(credito(f)) + '</span>'
+      + (f.tags && f.tags.length ? '<span class="tags">' + f.tags.map(function(t){ return '<span>' + esc(t) + '</span>'; }).join('') + '</span>' : '')
+      + '<span class="acoes"><a class="btn ghost mini" href="' + esc(largura(f.imagem, 2400)) + '" target="_blank" rel="noopener" download>Baixar</a>'
+      + '<button class="btn ghost mini" type="button" data-link="' + esc(largura(f.imagem, 2400)) + '">Copiar link</button>'
+      + (f.pagina && !gerada ? '<a class="btn ghost mini" href="' + esc(f.pagina) + '" target="_blank" rel="noopener">Página</a>' : '') + '</span></figcaption></figure>';
+  }
+  function filtrar(){
+    var termos = norm(estado.q).split(/\s+/).filter(Boolean);
+    var vis = fotos.filter(function(f){
+      if (estado.origem === 'soma' && f.banco === 'neurodynamics') return false;
+      if (estado.origem === 'geradas' && f.banco !== 'neurodynamics') return false;
+      if (estado.tema && f.tema !== estado.tema) return false;
+      var txt = norm([f.descricao, f.autor, f.tema_nome].concat(f.tags || []).join(' '));
+      return termos.every(function(t){ return txt.indexOf(t) >= 0; });
+    });
+    grade.innerHTML = vis.map(function(f){ return carta(f, fotos.indexOf(f)); }).join('');
+    total.textContent = vis.length + (vis.length === 1 ? ' imagem' : ' imagens');
+    msg.hidden = vis.length > 0; if (!vis.length) msg.textContent = 'Nenhuma imagem com esse filtro.';
+  }
+  function chips(){
+    var temas = {}; fotos.forEach(function(f){ if (f.tema) temas[f.tema] = f.tema_nome || f.tema; });
+    temasEl.innerHTML = '<button type="button" class="chip" data-tema="" aria-pressed="true">Todos os temas</button>' + Object.keys(temas).sort(function(a, b){ return temas[a].localeCompare(temas[b]); })
+      .map(function(k){ return '<button type="button" class="chip" data-tema="' + esc(k) + '" aria-pressed="false">' + esc(temas[k]) + '</button>'; }).join('');
+  }
+  document.addEventListener('click', function(e){
+    var o = e.target.closest('[data-origem]'), t = e.target.closest('[data-tema]'), l = e.target.closest('[data-link]'), v = e.target.closest('.fb-foto .ver');
+    if (o){ estado.origem = o.dataset.origem; document.querySelectorAll('[data-origem]').forEach(function(b){ b.setAttribute('aria-pressed', String(b === o)); }); filtrar(); }
+    if (t){ estado.tema = t.dataset.tema; document.querySelectorAll('[data-tema]').forEach(function(b){ b.setAttribute('aria-pressed', String(b === t)); }); filtrar(); }
+    if (l){ navigator.clipboard && navigator.clipboard.writeText(l.dataset.link).then(function(){ var a = l.textContent; l.textContent = 'Copiado'; setTimeout(function(){ l.textContent = a; }, 1400); }); }
+    if (v){ var f = fotos[+v.closest('.fb-foto').dataset.i], cx = document.getElementById('fb-caixa');
+      cx.querySelector('img').src = largura(f.imagem, 1800); cx.querySelector('img').alt = f.descricao;
+      cx.querySelector('p').textContent = f.descricao + '. ' + credito(f); cx.showModal(); }
+  });
+  document.getElementById('fb-caixa').addEventListener('click', function(e){ if (e.target === this || e.target.closest('.fechar')) this.close(); });
+  busca.addEventListener('input', function(){ estado.q = busca.value; filtrar(); });
+  var soma = fetch(URL_SOMA + '/rest/v1/rpc/fotos_banco_publico', { method:'POST', headers:{ apikey:CHAVE, Authorization:'Bearer ' + CHAVE, 'Content-Type':'application/json' }, body:JSON.stringify({ p_tags:null, p_tema:null }) })
+    .then(function(r){ return r.json(); }).then(function(r){ return (r && r.fotos || []).filter(function(f){ return f.imagem; }); }).catch(function(){ return null; });
+  var geradas = fetch('/downloads/banco/index.json').then(function(r){ return r.json(); }).then(function(d){ return d.fotos || []; }).catch(function(){ return null; });
+  Promise.all([soma, geradas]).then(function(r){
+    fotos = (r[0] || []).concat(r[1] || []);
+    var avisos = []; if (!r[0]) avisos.push('as fotos do SOMA não carregaram'); if (!r[1]) avisos.push('as imagens geradas não carregaram');
+    document.getElementById('fb-aviso').textContent = avisos.length ? 'Atenção: ' + avisos.join(' e ') + '. Recarregue a página em instantes.' : '';
+    chips(); filtrar();
+  });
+})();
+</script></div></div></main>
+<!-- rodape -->
+<footer class="nd-rod" data-nd-rod><div class="nd-rod-in"><div class="nd-rod-topo"><div class="nd-rod-marca"><p class="nd-rod-frase">Sistemas inteligentes para a saúde humana.</p><p class="nd-rod-desc">Iniciativa sem fins lucrativos de pesquisa e desenvolvimento em tecnologia para a saúde, na Escola de Engenharia da UFMG, sediada no LABBIO.</p></div><nav class="nd-rod-col" aria-label="Navegação"><h2 class="nd-rod-rot">Navegação</h2><ul><li><a href="/fundamentos" data-nd-link="/fundamentos">Fundamentos</a></li><li><a href="/aplicacoes" data-nd-link="/aplicacoes">Aplicações</a></li><li><a href="/fotos" aria-current="page" data-nd-link="/fotos">Fotos</a></li><li><a href="/interface" data-nd-link="/interface">Interface</a></li><li><a href="/imprensa" data-nd-link="/imprensa">Imprensa</a></li><li><a href="/downloads" data-nd-link="/downloads">Downloads</a></li><li><a href="https://membro.neurodynamics.dev" target="_blank" rel="noopener" data-nd-link="https://membro.neurodynamics.dev">Área da equipe ↗</a></li></ul></nav><nav class="nd-rod-col" aria-label="NeuroDynamics na web"><h2 class="nd-rod-rot">NeuroDynamics na web</h2><ul class="nd-eco"><li><a href="https://neurodynamics.dev" target="_blank" rel="noopener"><span class="q" aria-hidden="true"></span><b>NeuroDynamics <span class="seta" aria-hidden="true">↗</span></b><small>Site institucional</small></a></li><li><a href="https://selecao.neurodynamics.dev" target="_blank" rel="noopener"><span class="q" aria-hidden="true"></span><b>Processo seletivo <span class="seta" aria-hidden="true">↗</span></b><small>Inscrições e cronograma</small></a></li><li><a href="https://brand.neurodynamics.dev" aria-current="page"><span class="q" aria-hidden="true"></span><b>Manual da marca</b><small>Logos, cores e recursos</small></a></li><li><a href="https://membro.neurodynamics.dev" target="_blank" rel="noopener"><span class="q" aria-hidden="true"></span><b>SOMA <span class="seta" aria-hidden="true">↗</span></b><small>Área da equipe</small></a></li></ul></nav><div class="nd-rod-col"><h2 class="nd-rod-rot">Contato</h2><div class="nd-mail"><a href="mailto:hello@neurodynamics.dev">hello@neurodynamics.dev</a><button class="nd-copiar" type="button" data-nd-copiar="hello@neurodynamics.dev" aria-label="Copiar e-mail" title="Copiar e-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div><address>LABBIO, Escola de Engenharia, UFMG<br>Belo Horizonte, MG, Brasil</address><p class="nd-hora"><span class="pt" aria-hidden="true"></span><time data-nd-hora>--:--</time> agora em Belo Horizonte</p></div></div><div class="nd-rod-base"><span>© 2026 NeuroDynamics</span><span>Sem fins lucrativos</span><span>19°52′ S, 43°58′ W</span><div class="dir"><button class="nd-topo-bt" type="button" data-nd-topo>Topo <span aria-hidden="true">↑</span></button></div></div><p class="nd-aviso" role="status" aria-live="polite"></p></div></footer>
+<!-- /rodape --></body></html>

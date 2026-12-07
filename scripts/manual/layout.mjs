@@ -15,6 +15,7 @@ export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;'
 export const SECOES = [
   { href: '/fundamentos', rotulo: 'Fundamentos' },
   { href: '/aplicacoes', rotulo: 'Aplicações' },
+  { href: '/fotos', rotulo: 'Fotos' },
   { href: '/interface', rotulo: 'Interface' },
   { href: '/imprensa', rotulo: 'Imprensa' },
   { href: '/downloads', rotulo: 'Downloads' },
