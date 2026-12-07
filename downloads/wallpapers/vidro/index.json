@@ -1,0 +1,406 @@
+{
+ "papeis": [
+  {
+   "slug": "canelado-synapse",
+   "nome": "Canelado Synapse",
+   "vidro": "Vidro canelado sobre o anel de luz.",
+   "animado": true,
+   "previa": "assets/manual/wall-vidro-canelado-synapse.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/canelado-synapse-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/canelado-synapse-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/canelado-synapse-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/canelado-synapse-watch.jpg",
+    "video-desktop": "downloads/wallpapers/vidro/canelado-synapse-desktop.mp4",
+    "video-celular": "downloads/wallpapers/vidro/canelado-synapse-celular.mp4"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ],
+    "video-desktop": [
+     1920,
+     1080
+    ],
+    "video-celular": [
+     1080,
+     1920
+    ]
+   }
+  },
+  {
+   "slug": "nevoa-canelada",
+   "nome": "Névoa canelada",
+   "vidro": "Canelado fino, tons de névoa e pele.",
+   "animado": false,
+   "previa": "assets/manual/wall-vidro-nevoa-canelada.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/nevoa-canelada-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/nevoa-canelada-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/nevoa-canelada-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/nevoa-canelada-watch.jpg"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ]
+   }
+  },
+  {
+   "slug": "flautas-teal",
+   "nome": "Flautas teal",
+   "vidro": "Flautas horizontais sobre a órtese teal.",
+   "animado": false,
+   "previa": "assets/manual/wall-vidro-flautas-teal.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/flautas-teal-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/flautas-teal-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/flautas-teal-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/flautas-teal-watch.jpg"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ]
+   }
+  },
+  {
+   "slug": "martelado-glacial",
+   "nome": "Martelado glacial",
+   "vidro": "Vidro martelado sobre o NS-4 transparente.",
+   "animado": false,
+   "previa": "assets/manual/wall-vidro-martelado-glacial.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/martelado-glacial-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/martelado-glacial-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/martelado-glacial-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/martelado-glacial-watch.jpg"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ]
+   }
+  },
+  {
+   "slug": "ondas-lavanda",
+   "nome": "Ondas lavanda",
+   "vidro": "Ondas largas e calmas sobre a tampa.",
+   "animado": true,
+   "previa": "assets/manual/wall-vidro-ondas-lavanda.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/ondas-lavanda-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/ondas-lavanda-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/ondas-lavanda-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/ondas-lavanda-watch.jpg",
+    "video-desktop": "downloads/wallpapers/vidro/ondas-lavanda-desktop.mp4",
+    "video-celular": "downloads/wallpapers/vidro/ondas-lavanda-celular.mp4"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ],
+    "video-desktop": [
+     1920,
+     1080
+    ],
+    "video-celular": [
+     1080,
+     1920
+    ]
+   }
+  },
+  {
+   "slug": "tijolos-de-vidro",
+   "nome": "Tijolos de vidro",
+   "vidro": "Tijolos de vidro no formato do pod, sobre a placa.",
+   "animado": false,
+   "previa": "assets/manual/wall-vidro-tijolos-de-vidro.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/tijolos-de-vidro-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/tijolos-de-vidro-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/tijolos-de-vidro-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/tijolos-de-vidro-watch.jpg"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ]
+   }
+  },
+  {
+   "slug": "fresnel-prata",
+   "nome": "Fresnel prata",
+   "vidro": "Fresnel em faixas largas sobre o canto de luz.",
+   "animado": false,
+   "previa": "assets/manual/wall-vidro-fresnel-prata.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/fresnel-prata-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/fresnel-prata-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/fresnel-prata-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/fresnel-prata-watch.jpg"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ]
+   }
+  },
+  {
+   "slug": "diagonal-coral",
+   "nome": "Diagonal coral",
+   "vidro": "Canelado diagonal sobre a base de carga.",
+   "animado": true,
+   "previa": "assets/manual/wall-vidro-diagonal-coral.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/diagonal-coral-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/diagonal-coral-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/diagonal-coral-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/diagonal-coral-watch.jpg",
+    "video-desktop": "downloads/wallpapers/vidro/diagonal-coral-desktop.mp4",
+    "video-celular": "downloads/wallpapers/vidro/diagonal-coral-celular.mp4"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ],
+    "video-desktop": [
+     1920,
+     1080
+    ],
+    "video-celular": [
+     1080,
+     1920
+    ]
+   }
+  },
+  {
+   "slug": "prisma",
+   "nome": "Prisma",
+   "vidro": "Canelado com dispersão de cor.",
+   "animado": false,
+   "previa": "assets/manual/wall-vidro-prisma.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/prisma-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/prisma-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/prisma-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/prisma-watch.jpg"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ]
+   }
+  },
+  {
+   "slug": "canelado-ondulado",
+   "nome": "Canelado ondulado",
+   "vidro": "Nervuras em curva sobre o controle NX-3.",
+   "animado": false,
+   "previa": "assets/manual/wall-vidro-canelado-ondulado.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/canelado-ondulado-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/canelado-ondulado-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/canelado-ondulado-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/canelado-ondulado-watch.jpg"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ]
+   }
+  },
+  {
+   "slug": "voronoi",
+   "nome": "Voronoi",
+   "vidro": "A trama da órtese virada vidro.",
+   "animado": false,
+   "previa": "assets/manual/wall-vidro-voronoi.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/voronoi-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/voronoi-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/voronoi-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/voronoi-watch.jpg"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ]
+   }
+  },
+  {
+   "slug": "vidro-liquido",
+   "nome": "Vidro líquido",
+   "vidro": "Vidro líquido sobre a placa, em cobre e teal.",
+   "animado": false,
+   "previa": "assets/manual/wall-vidro-vidro-liquido.jpg",
+   "arquivos": {
+    "desktop": "downloads/wallpapers/vidro/vidro-liquido-desktop.jpg",
+    "celular": "downloads/wallpapers/vidro/vidro-liquido-celular.jpg",
+    "tablet": "downloads/wallpapers/vidro/vidro-liquido-tablet.jpg",
+    "watch": "downloads/wallpapers/vidro/vidro-liquido-watch.jpg"
+   },
+   "dimensoes": {
+    "desktop": [
+     3840,
+     2160
+    ],
+    "celular": [
+     1290,
+     2796
+    ],
+    "tablet": [
+     2732,
+     2732
+    ],
+    "watch": [
+     410,
+     502
+    ]
+   }
+  }
+ ]
+}
