@@ -114,7 +114,9 @@ const arquivo = (f, i) => `${String(i + 1).padStart(2, '0')}-${norm(f.descricao)
 
 const a = args(process.argv.slice(2));
 let fotos;
-try { fotos = await banco(a); if (a.geradas) fotos = fotos.concat(await geradas(a)); }
+try { fotos = await banco(a);
+  /* desde a 2.35.0 do SOMA as geradas também estão no banco: aparecem uma vez só */
+  if (a.geradas){ const g = await geradas(a); const ja = new Set(g.map(f => f.imagem)); fotos = fotos.filter(f => !ja.has(f.imagem)).concat(g); } }
 catch(e){ console.error(e.message); process.exit(1); }
 if (a.busca){
   const termos = norm(a.busca).split(/\s+/).filter(Boolean);

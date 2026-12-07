@@ -91,7 +91,8 @@ const SCRIPT = `<script>
     .then(function(r){ return r.json(); }).then(function(r){ return (r && r.fotos || []).filter(function(f){ return f.imagem; }); }).catch(function(){ return null; });
   var geradas = fetch('/downloads/banco/index.json').then(function(r){ return r.json(); }).then(function(d){ return d.fotos || []; }).catch(function(){ return null; });
   Promise.all([soma, geradas]).then(function(r){
-    fotos = (r[0] || []).concat(r[1] || []);
+    var ja = {}; (r[1] || []).forEach(function(f){ ja[f.imagem] = 1; });
+    fotos = (r[0] || []).filter(function(f){ return !ja[f.imagem]; }).concat(r[1] || []);   /* as geradas que já estão no SOMA aparecem uma vez */
     var avisos = []; if (!r[0]) avisos.push('as fotos do SOMA não carregaram'); if (!r[1]) avisos.push('as imagens geradas não carregaram');
     document.getElementById('fb-aviso').textContent = avisos.length ? 'Atenção: ' + avisos.join(' e ') + '. Recarregue a página em instantes.' : '';
     chips(); filtrar();
