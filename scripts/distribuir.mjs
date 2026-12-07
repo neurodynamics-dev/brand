@@ -7,7 +7,7 @@
    do brand no cabeçalho de cada arquivo de texto.
 
    Uso (repositórios lado a lado, como ../membro):
-     node scripts/distribuir.mjs              copia para os três
+     node scripts/distribuir.mjs              copia para todos
      node scripts/distribuir.mjs ../website   copia para um
      node scripts/distribuir.mjs --check      só confere; sai 1 se
                                               alguma cópia divergir
@@ -19,7 +19,7 @@ import { execSync } from 'node:child_process';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ds = join(raiz, 'design-system');
-export const VERSAO = '3.0.0';
+export const VERSAO = '3.0.1';
 
 /* o que cada consumidor recebe: [origem em design-system/, destino em ds/] */
 const ARQUIVOS = [
@@ -31,7 +31,10 @@ const ARQUIVOS = [
   ['select.js', 'select.js'],
   ['marca/imagotipo-branco.webp', 'marca/imagotipo-branco.webp'],
 ];
-const CONSUMIDORES = ['../membro', '../website', '../selecao'];
+/* [repositório, pasta do ds/ dentro dele]. O Studio tem build (Vite): o que
+   é servido como está mora em public/, e o ds/ vai para lá. */
+const CONSUMIDORES = [['../membro', 'ds'], ['../website', 'ds'], ['../selecao', 'ds'], ['../studio', 'public/ds'], ['../projects', 'ds']];
+const pastaDs = alvo => (CONSUMIDORES.find(([c]) => c === alvo) || [alvo, 'ds'])[1];
 
 const args = process.argv.slice(2);
 const soConfere = args.includes('--check');
@@ -50,19 +53,19 @@ const conteudo = (orig) => {
 };
 
 let divergentes = 0;
-for (const alvo of (alvos.length ? alvos : CONSUMIDORES)) {
-  const pasta = join(raiz, alvo);
+for (const alvo of (alvos.length ? alvos : CONSUMIDORES.map(([c]) => c))) {
+  const pasta = join(raiz, alvo), sub = pastaDs(alvo);
   if (!existsSync(pasta)) { console.log(`  ${alvo}: não encontrado, pulado`); continue; }
   for (const [orig, dest] of ARQUIVOS) {
-    const caminho = join(pasta, 'ds', dest), novo = conteudo(orig);
+    const caminho = join(pasta, sub, dest), novo = conteudo(orig);
     const atual = existsSync(caminho) ? readFileSync(caminho) : null;
     if (atual && atual.equals(novo)) continue;
-    if (soConfere) { console.error(`✗ ${alvo}/ds/${dest}: diverge do brand`); divergentes++; continue; }
+    if (soConfere) { console.error(`✗ ${alvo}/${sub}/${dest}: diverge do brand`); divergentes++; continue; }
     mkdirSync(dirname(caminho), { recursive: true });
     writeFileSync(caminho, novo);
-    console.log(`  ${alvo}/ds/${dest}`);
+    console.log(`  ${alvo}/${sub}/${dest}`);
   }
-  if (!soConfere) writeFileSync(join(pasta, 'ds', 'VERSAO'), `${VERSAO} brand@${sha}\n`);
+  if (!soConfere) writeFileSync(join(pasta, sub, 'VERSAO'), `${VERSAO} brand@${sha}\n`);
 }
 if (soConfere) {
   if (divergentes) { console.error(`\n${divergentes} arquivo(s) fora de sincronia. Rode: node scripts/distribuir.mjs`); process.exit(1); }
