@@ -12,6 +12,13 @@ const ls = (d, re) => readdirSync(path.join(raiz, d)).filter(f => re.test(f)).so
 const FORMATOS = [['desktop', 'Desktop'], ['celular', 'Celular'], ['tablet', 'Tablet'], ['videochamada', 'Videochamada']];
 const WALL = [['rede', 'Rede', 'wall-mesh'], ['ondas', 'Ondas', 'wall-waves'], ['circuito', 'Circuito', 'wall-circuit'], ['pulso', 'Pulso', 'wall-pulse']];
 const mini = k => `/assets/manual/${k}.jpg`;
+/* Papéis de parede de vidro (downloads/wallpapers/vidro/index.json): as peças da marca atrás de vidros
+   diferentes, com a logo gravada no próprio vidro. Desktop serve também para TV 4K; o tablet é quadrado
+   para girar sem perder a composição. Os animados têm um loop de 12 s em vídeo. */
+const VIDRO = JSON.parse(readFileSync(path.join(raiz, 'downloads/wallpapers/vidro/index.json'), 'utf8')).papeis;
+const ROT_VIDRO = { desktop: 'Desktop e TV', celular: 'Celular', tablet: 'Tablet', watch: 'Apple Watch', 'video-desktop': 'Vídeo', 'video-celular': 'Vídeo vertical' };
+const vidro = w => item({ src: '/' + w.previa, titulo: w.nome, texto: esc(w.vidro) + (w.animado ? ' Também animado.' : ''),
+  acoes: Object.entries(w.arquivos).map(([f, a]) => baixar('/' + a, ROT_VIDRO[f])).join('') });
 
 /* um item da galeria: prévia (foto que preenche ou logo sobre um fundo), título, linha de apoio e ações */
 const item = ({ src, titulo, texto = '', acoes = '', fundo = '', logo = false }) =>
@@ -52,7 +59,8 @@ export default function () {
       'Peças prontas para abrir, preencher e imprimir. Cada uma tem as regras de uso na página do modelo.')
     + sec('fundos', 'Papéis de parede', galeria(
       WALL.map(([k, n, m]) => item({ src: mini(m), titulo: n, texto: 'Desktop, celular, tablet e videochamada.',
-        acoes: FORMATOS.filter(([f]) => formatos.includes(`${k}-${f}.jpg`)).map(([f, r]) => baixar(`/downloads/wallpapers/${k}-${f}.jpg`, r)).join('') }))))
+        acoes: FORMATOS.filter(([f]) => formatos.includes(`${k}-${f}.jpg`)).map(([f, r]) => baixar(`/downloads/wallpapers/${k}-${f}.jpg`, r)).join('') })))
+      + `<h3 class="m-sub">Vidro</h3><p class="m-sub-lead">As nossas peças atrás de vidros diferentes, com a logo gravada no vidro. Desktop em 4K (serve para TV), celular, tablet quadrado (gira sem perder a composição) e Apple Watch.</p>${galeria(VIDRO.map(vidro))}`)
     + sec('linkedin', 'Capas do LinkedIn', GRUPOS_LI.map(([idioma, estilo, titulo, texto]) => {
         const lista = LINKEDIN.filter(c => c.idioma === idioma && c.estilo === estilo);
         return lista.length ? `<h3 class="m-sub">${esc(titulo)}</h3><p class="m-sub-lead">${esc(texto)}</p>${galeria(lista.map(capaLi), 'larga')}` : '';
