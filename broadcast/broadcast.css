@@ -80,6 +80,11 @@ body.sem-deriva .centro{animation:none}
   background:linear-gradient(105deg,transparent 40%,rgba(232,237,235,.22) 50%,transparent 60%);transform:translateX(-100%)}
 .tarja.tema .nome{font-size:5.4vmin;max-width:70vmin}
 .tarja.tema .titulo{font-size:2.3vmin}
+/* a saída mantém o texto visível enquanto some */
+.tarja.sai .linha-t>span{opacity:1;transform:none}
+.tarja.sai .tile,.tarja.sai .mono{opacity:1;transform:none}
+.tarja.sai .fio{transform:scaleX(1)}
+.tarja .malha,.tarja .mono{display:none}
 /* entrada e saída */
 .tarja.entra .painel{animation:t-painel .8s var(--ease) forwards}
 .tarja.entra .tile{animation:t-tile .7s .18s cubic-bezier(.34,1.56,.64,1) forwards}
@@ -90,7 +95,7 @@ body.sem-deriva .centro{animation:none}
 .tarja.entra .fio{animation:t-fio 1.1s .25s var(--ease) forwards}
 .tarja.entra .luz{animation:t-luz 1.2s .5s var(--ease-io) forwards}
 .tarja.sai .painel{animation:t-sai .55s var(--ease-io) forwards}
-.tarja.sai .tile,.tarja.sai .linha-t>span,.tarja.sai .fio{animation:t-some .3s ease-in forwards}
+.tarja.sai .tile,.tarja.sai .mono,.tarja.sai .malha,.tarja.sai .linha-t>span,.tarja.sai .fio{animation:t-some .35s ease-in forwards}
 @keyframes t-painel{from{clip-path:inset(0 100% 0 0 round 2.4vmin)}to{clip-path:inset(0 0 0 0 round 2.4vmin)}}
 @keyframes t-sai{from{clip-path:inset(0 0 0 0 round 2.4vmin)}to{clip-path:inset(0 0 0 100% round 2.4vmin)}}
 @keyframes t-tile{to{opacity:1;transform:scale(1)}}
@@ -114,3 +119,54 @@ body.sem-deriva .centro{animation:none}
 .abertura.entra .l:nth-of-type(1)>*{animation-delay:.2s}.abertura.entra .l:nth-of-type(2)>*{animation-delay:.38s}.abertura.entra .l:nth-of-type(3)>*{animation-delay:.52s}
 .abertura.entra .fio{animation:t-fio 1.2s .1s var(--ease) forwards}
 .abertura.entra .logo{animation:t-sobe 1s .05s var(--ease) both}
+
+/* ---------- outros layouts da tarja (layout=...) ---------- */
+/* régua: sem caixa nenhuma, só o texto grande, uma régua Synapse que desce e uma sombra suave atrás */
+.tarja.l-regua .painel{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;
+  overflow:visible;clip-path:none;padding:.8vmin 0 .8vmin 3.6vmin;animation:none!important}
+.tarja.l-regua .tile,.tarja.l-regua .fio,.tarja.l-regua .luz{display:none}
+.tarja.l-regua .painel::before{content:'';position:absolute;left:0;top:0;bottom:0;width:.5vmin;background:var(--synapse);transform:scaleY(0);transform-origin:50% 0}
+.tarja.l-regua::before{content:'';position:absolute;z-index:-1;left:-14vmin;bottom:-16vmin;width:110vmin;height:60vmin;
+  background:radial-gradient(closest-side,rgba(5,8,7,.78),rgba(5,8,7,0));opacity:0}
+.tarja.l-regua.entra .painel::before{animation:l-regua .9s .1s var(--ease) forwards}
+.tarja.l-regua.entra::before{animation:l-veu .9s forwards}
+.tarja.l-regua.sai .painel::before,.tarja.l-regua.sai::before{transform:none;opacity:1;animation:t-some .35s ease-in forwards}
+.tarja.l-regua .nome{font-size:6.4vmin;letter-spacing:-.03em}
+.tarja.l-regua .titulo{font-size:2.9vmin;color:var(--ink)}
+.tarja.l-regua .detalhe{font-size:2.1vmin;color:var(--nevoa)}
+@keyframes l-regua{to{transform:scaleY(1)}}
+@keyframes l-veu{to{opacity:1}}
+/* grade: painel sólido de cantos retos e a malha 3x3 da marca acendendo em onda */
+.tarja.l-grade .painel{background:var(--void);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:1vmin;gap:3vmin;padding:2.6vmin 4.4vmin 2.6vmin 2.8vmin}
+.tarja.l-grade{--r:1vmin}
+.tarja.l-grade .tile{display:none}
+.tarja.l-grade .malha{display:grid;width:7.4vmin;height:7.4vmin;gap:.9vmin;flex:none}
+.tarja.l-grade .malha i{animation:onda-g 2.2s var(--ease) both;animation-delay:calc((var(--c) + var(--l)) * .12s + .2s);opacity:.18}
+.tarja.l-grade .malha i:nth-child(5){--fim:1}
+.tarja.l-grade.sai .malha i{animation:t-some .35s ease-in forwards}
+@keyframes onda-g{0%{opacity:.12;transform:scale(.6)}35%{opacity:1;transform:scale(1)}100%{opacity:var(--fim,.45);transform:scale(1)}}
+.tarja.l-grade.entra .painel{animation-name:t-painel-r}
+.tarja.l-grade.sai .painel{animation-name:t-sai-r}
+@keyframes t-painel-r{from{clip-path:inset(0 100% 0 0 round 1vmin)}to{clip-path:inset(0 0 0 0 round 1vmin)}}
+@keyframes t-sai-r{from{clip-path:inset(0 0 0 0 round 1vmin)}to{clip-path:inset(0 0 0 100% round 1vmin)}}
+.tarja.l-grade .painel{clip-path:inset(0 100% 0 0 round 1vmin)}
+/* faixa: a largura toda, escura à esquerda e sumindo para a direita, com um traço de luz que atravessa */
+.tarja.l-faixa{left:0;right:0;bottom:0;max-width:none;translate:none}
+.tarja.l-faixa .painel{flex:1;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  background:linear-gradient(90deg,rgba(5,8,7,.95),rgba(5,8,7,.88) 50%,rgba(5,8,7,0));padding:3.4vmin 7vmin;gap:3vmin;
+  clip-path:inset(0 100% 0 0)}
+.tarja.l-faixa.entra .painel{animation-name:f-painel}
+.tarja.l-faixa.sai .painel{animation-name:f-sai}
+.tarja.l-faixa .tile{width:6.6vmin;height:6.6vmin}.tarja.l-faixa .tile .logo{width:4vmin;height:4vmin}
+.tarja.l-faixa .luz{background:linear-gradient(100deg,transparent 47%,rgba(206,220,0,.6) 49.6%,rgba(232,237,235,.95) 50%,transparent 50.6%)}
+.tarja.l-faixa .fio{right:auto;width:30%}
+@keyframes f-painel{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes f-sai{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+/* cartão: o retrato (ou as iniciais) em squircle grande, para abrir uma fala */
+.tarja.l-cartao .painel{gap:3.2vmin;padding:2.6vmin 5.4vmin 2.6vmin 2.6vmin;border-radius:3vmin}
+.tarja.l-cartao .tile{display:none}
+.tarja.l-cartao .mono{display:grid;place-items:center;flex:none;width:15vmin;height:15vmin;border-radius:32%;overflow:hidden;
+  background:var(--synapse);color:var(--cortex);font-size:6vmin;font-weight:700;letter-spacing:-.04em;opacity:0;transform:scale(.6)}
+.tarja.l-cartao .mono img{width:100%;height:100%;object-fit:cover;display:block}
+.tarja.l-cartao.entra .mono{animation:t-tile .7s .18s cubic-bezier(.34,1.56,.64,1) forwards}
+.tarja.l-cartao .nome{font-size:5.6vmin}.tarja.l-cartao .titulo{font-size:3vmin}.tarja.l-cartao .detalhe{font-size:2.2vmin}

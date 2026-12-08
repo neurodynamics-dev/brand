@@ -1,7 +1,7 @@
 /* NeuroDynamics Broadcast
    Uso no OBS (Fonte de navegador, 1920x1080):
      espera.html?modo=breve|voltamos|pausa|fim|tecnico &lang=pt|en|fr &min=5 &sub=texto &logo=simbolo
-     tarja.html?nome=Maria+Silva &titulo=Engenheira+de+firmware &detalhe=NeuroDynamics &estilo=vidro|solido|claro
+     tarja.html?nome=Maria+Silva &titulo=Engenheira+de+firmware &detalhe=NeuroDynamics &layout=regua|grade|faixa|cartao &estilo=vidro|solido|claro
                 &pos=esq|dir|centro &tipo=pessoa|tema &dur=7   (sem dur, a tarja fica até receber sair)
      abertura.html?titulo=... &sub=... &data=... &bg=url-da-imagem
    Comandos para o sistema de transmissão, na própria página ou por postMessage:
@@ -65,8 +65,12 @@
     function montar(d) {
       var tipo = d.tipo === 'tema' ? 'tema' : 'pessoa', linhas = [d.nome, d.titulo, d.detalhe].filter(Boolean);
       var cls = ['nome', 'titulo', 'detalhe'];
-      el.className = 'tarja ' + tipo + ' ' + (d.estilo === 'solido' ? 'solido' : d.estilo === 'claro' ? 'claro' : '') + ' ' + (d.pos === 'dir' ? 'dir' : d.pos === 'centro' ? 'centro' : '');
-      el.innerHTML = '<div class="painel"><span class="tile" aria-hidden="true">' + logo('simbolo', false) + '</span><div class="texto">' +
+      var lay = /^(regua|grade|faixa|cartao)$/.test(d.layout) ? ' l-' + d.layout : '';
+      var ini = String(d.nome || '').trim().split(/\s+/).filter(Boolean).map(function (w) { return w[0]; });
+      var mono = d.foto ? '<img alt="" src="' + esc(d.foto) + '">' : esc((ini[0] || '') + (ini.length > 1 ? ini[ini.length - 1] : '')).toUpperCase();
+      var malha = ''; for (var k = 0; k < 9; k++) malha += '<i style="--c:' + (k % 3) + ';--l:' + Math.floor(k / 3) + '"></i>';
+      el.className = 'tarja ' + tipo + lay + ' ' + (d.estilo === 'solido' ? 'solido' : d.estilo === 'claro' ? 'claro' : '') + ' ' + (d.pos === 'dir' ? 'dir' : d.pos === 'centro' ? 'centro' : '');
+      el.innerHTML = '<div class="painel"><span class="tile" aria-hidden="true">' + logo('simbolo', false) + '</span><span class="malha" aria-hidden="true">' + malha + '</span><span class="mono" aria-hidden="true">' + mono + '</span><div class="texto">' +
         [d.nome, d.titulo, d.detalhe].map(function (v, i) { return v ? '<div class="linha-t"><span class="' + cls[i] + '">' + esc(v) + '</span></div>' : ''; }).join('') +
         '</div><span class="fio"></span><span class="luz"></span></div>';
       el.setAttribute('role', 'status'); el.setAttribute('aria-label', linhas.join(', '));

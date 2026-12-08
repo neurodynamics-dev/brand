@@ -33,6 +33,8 @@ button{font:700 15px 'Archivo';min-height:44px;padding:0 18px;border-radius:10px
 <section data-t="tarja"><h2>Tarja de nome e título</h2><p class="l">Entra com o painel se abrindo, a marca em squircle, as linhas subindo e um brilho único. No OBS, mande <code>postMessage({nd:'tarja', acao:'entrar', dados:{…}, dur:7})</code> para a página, ou use <code>dur</code> na URL.</p>
 <div class="par"><form>
 <label>Nome<input name="nome" value="Maria Silva"></label><label>Título<input name="titulo" value="Engenheira de firmware"></label><label>Detalhe (opcional)<input name="detalhe" value="NeuroDynamics"></label>
+<label>Layout<select name="layout"><option value="">Painel de vidro (atual)</option><option value="regua">Régua, sem caixa</option><option value="grade">Grade de squircles</option><option value="faixa">Faixa na largura toda</option><option value="cartao">Cartão com retrato ou iniciais</option></select></label>
+<label>Foto (só no cartão, URL)<input name="foto"></label>
 <label>Estilo<select name="estilo"><option value="vidro">Vidro</option><option value="solido">Sólido</option><option value="claro">Claro</option></select></label>
 <label>Tipo<select name="tipo"><option value="pessoa">Pessoa</option><option value="tema">Tema da conversa</option></select></label>
 <label>Posição<select name="pos"><option value="esq">Esquerda</option><option value="dir">Direita</option><option value="centro">Centro</option></select></label>
