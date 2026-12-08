@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroDynamics Broadcast</title>
+<style>
+:root{--void:#050807;--ink:#E8EDEB;--nevoa:#9AA5A1;--grafite:#616C68;--synapse:#CEDC00;--linha:rgba(232,237,235,.14)}
+@font-face{font-family:'Archivo';src:url(fontes/archivo-400-normal.ttf);font-weight:400}
+@font-face{font-family:'Archivo';src:url(fontes/archivo-700-normal.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}body{background:var(--void);color:var(--ink);font:400 16px/1.5 'Archivo',system-ui,sans-serif;padding:48px 26px 90px}
+main{max-width:1100px;margin:0 auto;display:grid;gap:72px}
+h1{font-size:clamp(40px,6vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1}h2{font-size:30px;font-weight:700;letter-spacing:-.025em}
+p.l{color:var(--nevoa);max-width:62ch;margin-top:14px}
+section{display:grid;gap:18px}
+.par{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+form{display:grid;gap:12px}label{display:grid;gap:4px;font-size:14px;color:var(--nevoa)}
+input,select{font:inherit;color:var(--ink);background:#0B1210;border:1px solid var(--linha);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--synapse);outline-offset:2px}
+.tela{aspect-ratio:16/9;border:1px solid var(--linha);border-radius:14px;overflow:hidden;background:var(--void)}
+.tela iframe{width:1920px;height:1080px;border:0;transform-origin:0 0}
+.url{display:flex;gap:10px;align-items:center}.url code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--nevoa);background:#0B1210;border:1px solid var(--linha);border-radius:10px;padding:12px}
+button{font:700 15px 'Archivo';min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--synapse);color:#0B1210;cursor:pointer}
+.arq{display:flex;flex-wrap:wrap;gap:8px 22px}.arq a{color:var(--nevoa)}.arq a:hover{color:var(--ink)}
+@media(max-width:800px){.par{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><h1>Broadcast</h1><p class="l">Telas de espera, tarjas e aberturas para a transmissão. Cada uma é uma página leve (só CSS), para usar como fonte de navegador no OBS em 1920x1080, ou como vídeo pronto.</p></header>
+
+<section data-t="espera"><h2>Tela de espera</h2><p class="l">Fundo quase todo preto (poupa energia e não marca a tela), a marca no centro com um brilho que passa, e a malha de squircles acendendo em onda. Tudo se desloca de leve ao longo de minutos.</p>
+<div class="par"><form>
+<label>Modo<select name="modo"><option value="breve">Iniciaremos em breve</option><option value="voltamos">Voltamos já</option><option value="pausa">Intervalo</option><option value="fim">Obrigado por assistir</option><option value="tecnico">Problema técnico</option></select></label>
+<label>Idioma<select name="lang"><option>pt</option><option>en</option><option>fr</option></select></label>
+<label>Contagem em minutos (opcional)<input name="min" type="number" min="0" step="1"></label>
+<label>Frase de apoio (opcional)<input name="sub"></label></form><div class="tela"><iframe title="espera"></iframe></div></div><div class="url"><code></code><button type="button">Copiar</button></div></section>
+
+<section data-t="tarja"><h2>Tarja de nome e título</h2><p class="l">Duas linhas, sem caixa: o nome grande sobre o vídeo, uma régua Synapse que desce ao lado e uma sombra suave atrás para dar leitura. No OBS, use <b>dur</b> na URL, ou mande <code>postMessage({nd:'tarja', acao:'entrar', dados:{…}, dur:7})</code> para a página.</p>
+<div class="par"><form>
+<label>Nome<input name="nome" value="Maria Silva"></label><label>Título<input name="titulo" value="Engenheira de firmware"></label>
+<label>Estilo<select name="estilo"><option value="escuro">Escuro, para vídeo escuro</option><option value="claro">Claro, para vídeo claro</option></select></label>
+<label>Posição<select name="pos"><option value="esq">Esquerda</option><option value="dir">Direita</option></select></label>
+<label>Duração em segundos<input name="dur" type="number" min="0" value="7"></label></form><div class="tela"><iframe title="tarja"></iframe></div></div><div class="url"><code></code><button type="button">Copiar</button></div></section>
+
+<section data-t="abertura"><h2>Abertura</h2><p class="l">Cartão de título em tela cheia, para começar a transmissão ou separar blocos. Aceita uma imagem de fundo, do banco de imagens.</p>
+<div class="par"><form>
+<label>Título<input name="titulo" value="Dispositivos para a saúde humana"></label><label>Subtítulo<input name="sub" value="Conversa aberta com a equipe"></label><label>Data ou rodapé<input name="data" value=""></label>
+<label>Imagem de fundo (URL)<input name="bg" placeholder="https://brand.neurodynamics.dev/downloads/banco/tomografo-sala-escura.jpg"></label></form><div class="tela"><iframe title="abertura"></iframe></div></div><div class="url"><code></code><button type="button">Copiar</button></div></section>
+
+<section><h2>Vídeos prontos</h2><p class="l">Laços de 12 s sem emenda, H.264 em 1080p, com cerca de 200 KB cada. A tarja de exemplo é WebM com fundo transparente, pronta para sobrepor. Para gerar outros: <code>node broadcast/render.mjs</code>.</p><div class="arq" id="arq"></div></section>
+</main><script>
+document.querySelectorAll('section[data-t]').forEach(function(s){
+  var f=s.querySelector('form'),fr=s.querySelector('iframe'),cd=s.querySelector('.url code'),t=s.dataset.t,tela=s.querySelector('.tela');
+  function url(abs){var q=new URLSearchParams();new FormData(f).forEach(function(v,k){if(v!=='')q.set(k,v)});return (abs?new URL(t+'.html',location.href).href:t+'.html')+'?'+q}
+  function escala(){fr.style.transform='scale('+tela.clientWidth/1920+')'}
+  function pinta(){fr.src=url(false);cd.textContent=url(true)}
+  var d;f.addEventListener('input',function(){clearTimeout(d);d=setTimeout(pinta,350)});new ResizeObserver(escala).observe(tela);pinta();
+  s.querySelector('button').onclick=function(e){navigator.clipboard&&navigator.clipboard.writeText(cd.textContent);e.target.textContent='Copiado';setTimeout(function(){e.target.textContent='Copiar'},1500)};
+});
+['breve','voltamos','pausa','fim','tecnico'].forEach(function(m){['pt','en'].forEach(function(l){var a=document.createElement('a');a.href='video/espera-'+m+'-'+l+'.mp4';a.textContent='espera '+m+' ('+l+')';document.getElementById('arq').append(a)})});
+[['video/tarja-exemplo.webm','tarja de exemplo (alfa)'],['video/abertura-exemplo.mp4','abertura de exemplo']].forEach(function(x){var a=document.createElement('a');a.href=x[0];a.textContent=x[1];document.getElementById('arq').append(a)});
+</script></body></html>
