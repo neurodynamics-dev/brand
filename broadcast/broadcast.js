@@ -1,13 +1,13 @@
 /* NeuroDynamics Broadcast
    Uso no OBS (Fonte de navegador, 1920x1080):
      espera.html?modo=breve|voltamos|pausa|fim|tecnico &lang=pt|en|fr &min=5 &sub=texto &logo=simbolo
-     tarja.html?nome=Maria+Silva &titulo=Engenheira+de+firmware &detalhe=NeuroDynamics &layout=regua|grade|faixa|cartao &estilo=vidro|solido|claro
-                &pos=esq|dir|centro &tipo=pessoa|tema &dur=7   (sem dur, a tarja fica até receber sair)
+     tarja.html?nome=Maria+Silva &titulo=Engenheira+de+firmware &estilo=escuro|claro &pos=esq|dir &dur=7
+                (duas linhas; sem dur, a tarja fica até receber sair)
      abertura.html?titulo=... &sub=... &data=... &bg=url-da-imagem
    Comandos para o sistema de transmissão, na própria página ou por postMessage:
-     NDBroadcast.tarja.entrar({nome, titulo, detalhe, estilo, pos, tipo}) / .sair() / .trocar({...}, dur)
+     NDBroadcast.tarja.entrar({nome, titulo, estilo, pos}) / .sair() / .trocar({...}, dur)
      window.postMessage({nd:'tarja', acao:'entrar'|'sair'|'trocar', dados:{...}, dur:7}, '*')
-   Cada tarja tem 3 linhas no máximo e escapa tudo o que recebe. */
+   A tarja tem duas linhas e escapa tudo o que recebe. */
 (function (raiz) {
   'use strict';
   var Q = new URLSearchParams(location.search);
@@ -63,16 +63,11 @@
   var tarja = (function () {
     var el, tempo;
     function montar(d) {
-      var tipo = d.tipo === 'tema' ? 'tema' : 'pessoa', linhas = [d.nome, d.titulo, d.detalhe].filter(Boolean);
-      var cls = ['nome', 'titulo', 'detalhe'];
-      var lay = /^(regua|grade|faixa|cartao)$/.test(d.layout) ? ' l-' + d.layout : '';
-      var ini = String(d.nome || '').trim().split(/\s+/).filter(Boolean).map(function (w) { return w[0]; });
-      var mono = d.foto ? '<img alt="" src="' + esc(d.foto) + '">' : esc((ini[0] || '') + (ini.length > 1 ? ini[ini.length - 1] : '')).toUpperCase();
-      var malha = ''; for (var k = 0; k < 9; k++) malha += '<i style="--c:' + (k % 3) + ';--l:' + Math.floor(k / 3) + '"></i>';
-      el.className = 'tarja ' + tipo + lay + ' ' + (d.estilo === 'solido' ? 'solido' : d.estilo === 'claro' ? 'claro' : '') + ' ' + (d.pos === 'dir' ? 'dir' : d.pos === 'centro' ? 'centro' : '');
-      el.innerHTML = '<div class="painel"><span class="tile" aria-hidden="true">' + logo('simbolo', false) + '</span><span class="malha" aria-hidden="true">' + malha + '</span><span class="mono" aria-hidden="true">' + mono + '</span><div class="texto">' +
-        [d.nome, d.titulo, d.detalhe].map(function (v, i) { return v ? '<div class="linha-t"><span class="' + cls[i] + '">' + esc(v) + '</span></div>' : ''; }).join('') +
-        '</div><span class="fio"></span><span class="luz"></span></div>';
+      var linhas = [d.nome, d.titulo].filter(Boolean);
+      el.className = 'tarja' + (d.pos === 'dir' ? ' dir' : '') + (d.estilo === 'claro' ? ' claro' : '');
+      el.innerHTML = '<div class="painel"><div class="texto">' + linhas.map(function (v, i) {
+        return '<div class="linha-t"><span class="' + (i ? 'titulo' : 'nome') + '">' + esc(v) + '</span></div>';
+      }).join('') + '</div></div>';
       el.setAttribute('role', 'status'); el.setAttribute('aria-label', linhas.join(', '));
     }
     function entrar(d, dur) {

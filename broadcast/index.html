@@ -30,14 +30,11 @@ button{font:700 15px 'Archivo';min-height:44px;padding:0 18px;border-radius:10px
 <label>Contagem em minutos (opcional)<input name="min" type="number" min="0" step="1"></label>
 <label>Frase de apoio (opcional)<input name="sub"></label></form><div class="tela"><iframe title="espera"></iframe></div></div><div class="url"><code></code><button type="button">Copiar</button></div></section>
 
-<section data-t="tarja"><h2>Tarja de nome e título</h2><p class="l">Entra com o painel se abrindo, a marca em squircle, as linhas subindo e um brilho único. No OBS, mande <code>postMessage({nd:'tarja', acao:'entrar', dados:{…}, dur:7})</code> para a página, ou use <code>dur</code> na URL.</p>
+<section data-t="tarja"><h2>Tarja de nome e título</h2><p class="l">Duas linhas, sem caixa: o nome grande sobre o vídeo, uma régua Synapse que desce ao lado e uma sombra suave atrás para dar leitura. No OBS, use <b>dur</b> na URL, ou mande <code>postMessage({nd:'tarja', acao:'entrar', dados:{…}, dur:7})</code> para a página.</p>
 <div class="par"><form>
-<label>Nome<input name="nome" value="Maria Silva"></label><label>Título<input name="titulo" value="Engenheira de firmware"></label><label>Detalhe (opcional)<input name="detalhe" value="NeuroDynamics"></label>
-<label>Layout<select name="layout"><option value="">Painel de vidro (atual)</option><option value="regua">Régua, sem caixa</option><option value="grade">Grade de squircles</option><option value="faixa">Faixa na largura toda</option><option value="cartao">Cartão com retrato ou iniciais</option></select></label>
-<label>Foto (só no cartão, URL)<input name="foto"></label>
-<label>Estilo<select name="estilo"><option value="vidro">Vidro</option><option value="solido">Sólido</option><option value="claro">Claro</option></select></label>
-<label>Tipo<select name="tipo"><option value="pessoa">Pessoa</option><option value="tema">Tema da conversa</option></select></label>
-<label>Posição<select name="pos"><option value="esq">Esquerda</option><option value="dir">Direita</option><option value="centro">Centro</option></select></label>
+<label>Nome<input name="nome" value="Maria Silva"></label><label>Título<input name="titulo" value="Engenheira de firmware"></label>
+<label>Estilo<select name="estilo"><option value="escuro">Escuro, para vídeo escuro</option><option value="claro">Claro, para vídeo claro</option></select></label>
+<label>Posição<select name="pos"><option value="esq">Esquerda</option><option value="dir">Direita</option></select></label>
 <label>Duração em segundos<input name="dur" type="number" min="0" value="7"></label></form><div class="tela"><iframe title="tarja"></iframe></div></div><div class="url"><code></code><button type="button">Copiar</button></div></section>
 
 <section data-t="abertura"><h2>Abertura</h2><p class="l">Cartão de título em tela cheia, para começar a transmissão ou separar blocos. Aceita uma imagem de fundo, do banco de imagens.</p>
@@ -45,7 +42,7 @@ button{font:700 15px 'Archivo';min-height:44px;padding:0 18px;border-radius:10px
 <label>Título<input name="titulo" value="Dispositivos para a saúde humana"></label><label>Subtítulo<input name="sub" value="Conversa aberta com a equipe"></label><label>Data ou rodapé<input name="data" value=""></label>
 <label>Imagem de fundo (URL)<input name="bg" placeholder="https://brand.neurodynamics.dev/downloads/banco/tomografo-sala-escura.jpg"></label></form><div class="tela"><iframe title="abertura"></iframe></div></div><div class="url"><code></code><button type="button">Copiar</button></div></section>
 
-<section><h2>Vídeos prontos</h2><p class="l">Laços de 12 s sem emenda, H.264 em 1080p, com cerca de 200 KB cada. A tarja de exemplo é WebM com fundo transparente. Para gerar outros: <code>node broadcast/render.mjs</code>.</p><div class="arq" id="arq"></div></section>
+<section><h2>Vídeos prontos</h2><p class="l">Laços de 12 s sem emenda, H.264 em 1080p, com cerca de 200 KB cada. A tarja de exemplo é WebM com fundo transparente, pronta para sobrepor. Para gerar outros: <code>node broadcast/render.mjs</code>.</p><div class="arq" id="arq"></div></section>
 </main><script>
 document.querySelectorAll('section[data-t]').forEach(function(s){
   var f=s.querySelector('form'),fr=s.querySelector('iframe'),cd=s.querySelector('.url code'),t=s.dataset.t,tela=s.querySelector('.tela');
