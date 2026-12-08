@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync, rmSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { raiz } from './manual/layout.mjs';
 
-const MODULOS = ['home', 'fundamentos', 'aplicacoes', 'interface', 'imprensa', 'downloads', 'erro'];
+const MODULOS = ['home', 'fundamentos', 'aplicacoes', 'fotos', 'interface', 'imprensa', 'downloads', 'erro'];
 const paginas = [];
 for (const m of MODULOS) {
   const r = (await import(`./manual/paginas/${m}.mjs`)).default();
