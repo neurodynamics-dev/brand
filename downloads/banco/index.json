@@ -856,6 +856,77 @@
    "enquadramento": null,
    "largura": 928,
    "altura": 1152
+  },
+  {
+   "banco": "neurodynamics",
+   "banco_id": "tomografo-sala-escura",
+   "pagina": "https://brand.neurodynamics.dev/downloads/banco/tomografo-sala-escura.jpg",
+   "imagem": "https://brand.neurodynamics.dev/downloads/banco/tomografo-sala-escura.jpg",
+   "descricao": "sala escura com um tomógrafo grande, anel com a luz Synapse acesa e a maca vazia",
+   "tema": "dispositivos",
+   "tema_nome": "Dispositivos",
+   "familia": "ion",
+   "paleta": "ion",
+   "tags": [
+    "tomografia",
+    "sala de exames",
+    "equipamento",
+    "gerada com IA",
+    "conceito"
+   ],
+   "autor": "NeuroDynamics",
+   "licenca": "Imagem da NeuroDynamics, gerada com IA. Conceito de design, sem pacientes reais; uso livre nas peças da marca.",
+   "enquadramento": null,
+   "largura": 2560,
+   "altura": 1440
+  },
+  {
+   "banco": "neurodynamics",
+   "banco_id": "circuito-flexivel-ns4",
+   "pagina": "https://brand.neurodynamics.dev/downloads/banco/circuito-flexivel-ns4.jpg",
+   "imagem": "https://brand.neurodynamics.dev/downloads/banco/circuito-flexivel-ns4.jpg",
+   "descricao": "placa flexível do módulo de estimulação, microcontrolador, bobina de cobre e fio de luz Synapse, fundo preto",
+   "tema": "dispositivos",
+   "tema_nome": "Dispositivos",
+   "familia": "ion",
+   "paleta": "ion",
+   "tags": [
+    "firmware",
+    "eletrônica embarcada",
+    "macro",
+    "produto",
+    "gerada com IA",
+    "conceito"
+   ],
+   "autor": "NeuroDynamics",
+   "licenca": "Imagem da NeuroDynamics, gerada com IA. Conceito de design, sem pacientes reais; uso livre nas peças da marca.",
+   "enquadramento": null,
+   "largura": 2560,
+   "altura": 1440
+  },
+  {
+   "banco": "neurodynamics",
+   "banco_id": "toca-eeg-no-laboratorio",
+   "pagina": "https://brand.neurodynamics.dev/downloads/banco/toca-eeg-no-laboratorio.jpg",
+   "imagem": "https://brand.neurodynamics.dev/downloads/banco/toca-eeg-no-laboratorio.jpg",
+   "descricao": "touca de EEG branca sobre um suporte no laboratório, luz roxa lateral e pontos de luz Synapse",
+   "tema": "dispositivos",
+   "tema_nome": "Dispositivos",
+   "familia": "ion",
+   "paleta": "ion",
+   "tags": [
+    "EEG",
+    "touca",
+    "laboratório",
+    "roxo",
+    "gerada com IA",
+    "conceito"
+   ],
+   "autor": "NeuroDynamics",
+   "licenca": "Imagem da NeuroDynamics, gerada com IA. Conceito de design, sem pacientes reais; uso livre nas peças da marca.",
+   "enquadramento": null,
+   "largura": 2560,
+   "altura": 1440
   }
  ]
 }
