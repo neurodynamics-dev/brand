@@ -52,19 +52,25 @@ export const figura = (src, legenda, larga) => `<figure class="m-fig ${larga ? '
 /* ---------- a página ---------- */
 export function pagina({ rota, titulo, descricao, corpo, toc = [], proximo, eyebrow = 'Manual da marca', hero }) {
   const links = SECOES.map(l => ({ ...l, atual: !l.href.startsWith('http') && l.href === secaoDe(rota) }));
-  const base = { site: 'brand', lang: 'pt', tag: 'Brand', inicio: '/', logo: '/design-system/marca/imagotipo-branco.webp', ano: new Date().getFullYear(), links };
+  const base = { site: 'brand', lang: 'pt', tag: 'Brand', inicio: '/', logo: '/assets/logo-imagotipo-white.svg', ano: new Date().getFullYear(), links };
   const nav = toc.length ? `<nav class="m-toc" aria-label="Nesta página"><p class="rot">Nesta página</p><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>` : '';
   const prox = proximo ? `<a class="m-prox" href="${proximo[0]}"><span class="rot">Próximo</span><b>${esc(proximo[1])}</b><span aria-hidden="true">→</span></a>` : '';
   const h = hero || `<header class="m-hero m-hero-curto"><div class="m-wrap"><span class="eyebrow">${esc(eyebrow)}</span><h1>${esc(titulo)}</h1>${descricao ? `<p class="m-lead">${esc(descricao)}</p>` : ''}</div></header>`;
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(titulo)} | Manual da marca NeuroDynamics</title><meta name="description" content="${esc(descricao || 'Manual da marca NeuroDynamics.')}">
 <meta property="og:title" content="${esc(titulo)} | NeuroDynamics"><meta property="og:image" content="https://brand.neurodynamics.dev/assets/logo-imagotipo-white.png">
-<link rel="icon" href="/favicon.png">
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/design-system/tokens.css"><link rel="stylesheet" href="/design-system/neuro.css"><link rel="stylesheet" href="/design-system/casca.css"><link rel="stylesheet" href="/site/manual.css">
-<script defer src="/design-system/casca.js"></script><script defer src="/site/manual.js"></script></head>
+<script defer src="/design-system/casca.js"></script><script defer src="/site/manual.js"></script><link rel="icon" href="/identidade/v1/favicon.ico" sizes="any">
+<link rel="icon" href="/identidade/v1/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/identidade/v1/apple-touch-icon.png">
+<link rel="manifest" href="/identidade/v1/manifest.webmanifest">
+<meta name="theme-color" content="#050807">
+<link rel="stylesheet" href="/identidade/v1/identity.css">
+</head>
 <body><div class="nd-fundo" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
-<!-- cabecalho -->\n${NDCasca.cabecalho(base)}\n<!-- /cabecalho -->
+<!-- cabecalho -->\n${NDCasca.cabecalho(base).replace(/<img [^>]+><span class="nd-cab-tag">Brand<\/span>/, '<span class="nd-signature"><span class="nd-brand-name">NeuroDynamics </span>Brand</span>')}\n<!-- /cabecalho -->
 <main>${h}<div class="m-wrap m-cap${toc.length ? ' com-toc' : ''}">${nav}<div class="m-corpo">${corpo}${prox}</div></div></main>
 <!-- rodape -->\n${NDCasca.rodape(base)}\n<!-- /rodape --></body></html>`;
   return { rota, html };

@@ -1,0 +1,28 @@
+// Execute em checkouts irmãos. Copia apenas os recursos públicos da identidade v1.
+import { copyFileSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const origem = join(raiz, 'assets/v1');
+const destinos = [
+  ['.', 'frente'], ['../website', 'frente'], ['../selecao', 'frente'],
+  ['../membro', 'gestao'], ['../studio/public', 'gestao'], ['../projects/public', 'gestao'],
+  ['../docs/web/public', 'gestao'], ['../broadcast-software/web/public', 'gestao'],
+  ['../broadcast-software/web/desktop-public', 'desktop'],
+];
+const conferir = process.argv.includes('--check');
+for (const [pasta, perfil] of destinos) {
+  const destino = resolve(raiz, pasta, 'identidade/v1');
+  const arquivos = perfil === 'desktop' ? [] : readdirSync(join(origem, perfil)).map(nome => [join(origem, perfil, nome), nome]);
+  if (pasta !== '../selecao') {
+    for (const nome of ['identity.css', 'logo.svg', 'nro-letra.woff2']) arquivos.push([join(origem, nome), nome]);
+  }
+  if (pasta === '../website') arquivos.push([join(raiz,'assets/logo-imagotipo-white.svg'), 'logo-claro.svg']);
+  if (!conferir) mkdirSync(destino, { recursive: true });
+  for (const [de, nome] of arquivos) {
+    const para = join(destino, nome);
+    if (!conferir) copyFileSync(de, para);
+    else if (!readFileSync(de).equals(readFileSync(para))) throw new Error('Cópia divergente: ' + para);
+  }
+}
