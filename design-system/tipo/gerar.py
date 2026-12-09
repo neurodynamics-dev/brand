@@ -107,6 +107,13 @@ with TemporaryDirectory() as tmp:
             parse_path(paths[key],TransformPen(curve,(scale,0,0,scale,70+width*scale/2,y*scale)))
         name = 'uni%04X' % ord(char)
         glyph = pen.glyph()
+        if original == 'A':
+            # Prolonga as bordas inclinadas das duas hastes até a linha de base.
+            # Os quatro vértices dos terminais estão abaixo da barra transversal.
+            for i, (x, y) in enumerate(glyph.coordinates):
+                if abs(y) < scale:
+                    slope = 4.5 / 13.7 if x < 70 + width * scale / 2 else -4.5 / 13.7
+                    glyph.coordinates[i] = (round(x - y * slope), 0)
         # Corte oblíquo nas hastes altas. A inclinação é pequena para
         # permanecer visível sem formar pontas no tamanho do cabeçalho.
         if original in 'bdhklt':
@@ -133,8 +140,15 @@ font.setupCharacterMap(cmap)
 font.setupGlyf(glyphs)
 font.setupHorizontalMetrics(metrics)
 # Ajustes ópticos em unidades por mil, também lidos pelo exportador SVG.
-pairs = {'Po': -16, 'Pr': -13, 'Br': -9, 'St': -12, 'rt': -10,
-         'ta': -9, 'tu': -8, 'ts': -6, 'Pa': -18, 'Au': -8}
+pairs = {
+    'Po': -16, 'Pr': -18, 'Br': -9, 'St': -22, 'rt': -10, 'ta': -9,
+    'tu': -8, 'ts': -6, 'Pa': -34, 'Au': -25,
+    # O vazio junto às diagonais e aos terminais abertos varia conforme o vizinho.
+    'MA': -24, 'SO': -13, 'ro': -34, 'ra': -29, 'ri': -12,
+    'ca': -23, 'cs': -18, 'ct': -9, 'te': -13, 'st': -10, 'at': -12,
+    # Um pouco de ar entre hastes paralelas, sobretudo em tamanho de cabeçalho.
+    'di': 6, 'im': 5, 'ni': 5,
+}
 kern = newTable('kern')
 kern.version = 0
 sub = KernTable_format_0()
@@ -143,10 +157,10 @@ sub.kernTable = {(cmap[ord(a)], cmap[ord(b)]): v for (a,b),v in pairs.items()}
 kern.kernTables = [sub]
 font.font['kern'] = kern
 font.setupHorizontalHeader(ascent=920,descent=-260)
-font.setupNameTable({'familyName':'NRO Letra','styleName':'Regular','fullName':'NRO Letra Regular','psName':'NROLetra-Regular','version':'Version 0.4','uniqueFontIdentifier':'NRO Letra Regular 0.4'})
+font.setupNameTable({'familyName':'NRO Letra','styleName':'Regular','fullName':'NRO Letra Regular','psName':'NROLetra-Regular','version':'Version 0.5','uniqueFontIdentifier':'NRO Letra Regular 0.5'})
 font.setupOS2(sTypoAscender=920,sTypoDescender=-260,usWinAscent=920,usWinDescent=260,usWeightClass=400)
 font.setupPost()
-font.font['head'].fontRevision = 0.4
+font.font['head'].fontRevision = 0.5
 font.font.recalcTimestamp = False
 font.font['head'].created = font.font['head'].modified = 3847737600
 font.save(destino/'nro-letra.ttf')
