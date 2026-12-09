@@ -14,7 +14,7 @@
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--night);color:var(--text);font:1rem/1.45 var(--body)}
 .catalogo{color-scheme:light;background:var(--paper);color:var(--sulco-primary);--line:var(--medula-primary)}
 h1,h2,p,figure{margin:0}
-h1,h2,.asset span,.lista>a,.linha-logo>a:first-child,figcaption>span{font-family:var(--display);font-weight:400}
+h1,h2,.lista>a,.linha-logo>a:first-child{font-family:var(--display);font-weight:400}
 h1{font-size:clamp(2.65rem,6vw,6.7rem);line-height:1;letter-spacing:-.057em}
 h2{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.08;letter-spacing:-.035em}
 a{color:inherit;text-decoration:none}
@@ -32,11 +32,13 @@ header{background:var(--paper);color:var(--graphite);border-bottom:1px solid var
 .bar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .bar>a,footer a,.signatures-link{display:inline-flex;align-items:center;gap:.55em;font-size:.875rem}
 .brand-slot{flex:1;min-width:0;container-type:inline-size}
-.brand-slot img{display:block;max-width:100%;height:32px}
+.brand-slot img{display:block;max-width:100%;height:24px}
+.janela .brand-slot img{height:32px}
 .brand-slot .narrow{display:none}
-/* Largura natural de cada SVG em linha na altura de uso de 32 px. */
-@container(width < 239.76px){body:not(.login) .brand-slot .wide{display:none}body:not(.login) .brand-slot .narrow{display:block;height:39px}}
-@container(width < 228.25px){.login .brand-slot .wide{display:none}.login .brand-slot .narrow{display:block;height:39px}}
+/* Troca de composição pela largura real de cada assinatura. */
+@container(width < 179.82px){body:not(.login) .brand-slot .wide{display:none}body:not(.login) .brand-slot .narrow{display:block;height:29px}}
+@container(width < 171.19px){.bancada .brand-slot .wide{display:none}.bancada .brand-slot .narrow{display:block;height:29px}}
+@container(width < 228.25px){.janela .brand-slot .wide{display:none}.janela .brand-slot .narrow{display:block;height:39px}}
 main{padding-block:clamp(22px,3vw,48px);flex:1;min-width:0}
 footer{display:flex;align-items:center;min-height:48px;margin-top:auto}
 footer a{color:var(--pia-medium);font-size:.78rem}
@@ -54,7 +56,7 @@ kbd{font:inherit;opacity:.75}
 .cover-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .indice .search{margin-block:16px;width:min(100%,31rem)}
 .indice .lista{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(14px,2.8vw,50px)}
-.asset img,.film img,.film video{display:block;object-fit:cover;width:100%}
+.film img,.film video{display:block;object-fit:cover;width:100%}
 .lista{display:grid}
 .lista>a,.linha-logo{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);min-height:clamp(44px,3.55vw,64px)}
 .lista>a,.linha-logo>a:first-child{font-size:clamp(1.15rem,1.6vw,1.8rem);letter-spacing:-.03em}
@@ -69,21 +71,10 @@ kbd{font:inherit;opacity:.75}
 .lista .specimen{display:flex;align-items:center;justify-content:center;height:clamp(105px,13.2vw,230px);width:100%;margin-bottom:10px;overflow:hidden}
 .specimen-logo{background:var(--medula-medium)}.specimen-logo img{width:76%}
 .lista .type{background:var(--iris-light);color:var(--iris-dark);font:400 clamp(3.5rem,7vw,7rem)/1 var(--display);letter-spacing:-.09em}
-.specimen.photo img{height:100%;width:100%;object-fit:cover}
+.signature-sample{background:var(--pia-light)}
 .swatches i{height:100%;flex:1;background:var(--sulco-primary)}.swatches i:nth-child(2){background:var(--pia-medium)}.swatches i:nth-child(3){background:var(--medula-medium)}.swatches i:nth-child(4){background:var(--cortex-primary)}.swatches i:last-child{background:var(--cortex-accent)}
 .biblioteca .lista>a:has(.specimen)>span:last-child{float:right}
-.produtos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,30px);margin-top:clamp(24px,3vw,52px)}
-.asset{display:block;background:var(--paper);color:var(--graphite)}
-.produtos .asset{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);align-items:center;border-block:1px solid var(--neutral-line);background:transparent}
-.produtos img{aspect-ratio:2.1}.asset img{min-width:0}
-.asset span{display:block;padding:12px 16px;font-size:clamp(1.2rem,1.9vw,2rem);letter-spacing:-.035em;line-height:1.2}
-.asset small{display:block;font:normal .8rem/1.5 var(--body);letter-spacing:normal;margin-top:4px}
-dialog{background:var(--paper);color:var(--sulco-primary);border:0;padding:clamp(18px,3vw,36px);width:min(940px,94vw);max-height:85dvh;color-scheme:light}
-dialog::backdrop{background:var(--shadow)}
-.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.dialog-head button,.motion{background:var(--night);color:var(--pia-light);border:1px solid var(--pia-primary);padding:0 14px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
-.gallery img{aspect-ratio:1.6}.gallery .asset span{font-size:1.1rem}
+.motion{background:var(--night);color:var(--pia-light);border:1px solid var(--pia-primary);padding:0 14px}
 .login header{color:var(--text);background:var(--night);border-bottom:1px solid var(--line)}
 .login main{display:grid;flex:1;padding:0 var(--inset)}
 .login-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(295px,1fr);align-items:stretch;padding-block:clamp(16px,2vw,34px)}
@@ -108,11 +99,14 @@ dialog::backdrop{background:var(--shadow)}
 .vidro{position:relative;isolation:isolate;overflow:hidden;min-height:48px;border:1px solid var(--glass-rim);border-radius:10px;
   background:linear-gradient(116deg,var(--glass-base),var(--graphite));color:var(--glass-ink);
   box-shadow:inset 0 1px var(--glass-light),inset 0 -1px var(--glass-depth)}
-.vidro canvas{position:absolute;inset:-12%;width:124%;height:124%;filter:blur(8px) saturate(1.4) brightness(2.15);opacity:.83;pointer-events:none}
+.manchas{position:absolute;inset:0;pointer-events:none}
+.manchas>i{position:absolute;display:block;width:47%;height:141%;top:-26%;left:-7%;border-radius:63% 37% 43% 57% / 41% 68% 32% 59%;filter:blur(2px)}
+.manchas>i:nth-child(2){left:32%;top:5%;height:118%;border-radius:38% 62% 72% 28% / 65% 37% 63% 35%}
+.manchas>i:nth-child(3){left:76%;top:-58%;width:37%;border-radius:56% 44% 35% 65% / 48% 68% 32% 52%}
 .vidro::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(174deg,var(--glass-light),var(--glass-clear) 38%,var(--glass-depth) 70%,var(--glass-clear)),linear-gradient(0deg,var(--glass-depth),var(--glass-depth))}
 .vidro span{position:relative;z-index:1}.vidro span:last-child{font-size:1.25rem}
-@media(forced-colors:active){.vidro canvas,.vidro::after{display:none}}
+@media(forced-colors:active){.vidro .manchas,.vidro::after{display:none}}
 
 .review h1{margin-bottom:var(--inset)}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -121,7 +115,7 @@ dialog::backdrop{background:var(--shadow)}
 .links span{display:flex;justify-content:space-between;padding:12px 18px}.links b{color:inherit}
 .signatures-link{margin-top:14px}
 .amostras{display:grid;grid-template-columns:1fr 1fr;margin:var(--inset) 0}.amostras>div{display:grid;gap:1rem;padding:18px}.amostras>div+div{background:var(--night);color:var(--pia-light)}.alfabeto{font:400 3rem/1.25 var(--nd-platform)}
-@media(hover:hover) and (pointer:fine){a:hover{text-decoration:underline;text-underline-offset:.2em}.asset:hover span,.submit:hover{text-decoration:underline}}
+@media(hover:hover) and (pointer:fine){a:hover{text-decoration:underline;text-underline-offset:.2em}.submit:hover{text-decoration:underline}}
 @media(max-width:760px){
   .bar{min-height:58px}.bar>a{font-size:.8rem}
   .mast{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px}.search{width:100%}
@@ -130,7 +124,6 @@ dialog::backdrop{background:var(--shadow)}
   .indice .lista,.biblioteca .lista{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px}.indice .linha-logo{flex-wrap:wrap;gap:0}
   .biblioteca .linha-logo .download-logo{position:static;min-height:44px}.biblioteca .lista .specimen{height:100px}
   .lista .type{font-size:3.75rem}
-  .produtos{gap:10px}.produtos .asset{display:block}.asset span{padding:8px 0}.gallery .asset span{padding-inline:8px}
   .login-grid{padding-block:14px;align-content:start}
   .film{min-height:0;aspect-ratio:1.95}.form-area{padding:28px 12px}.bancada .form-area{padding:24px 18px}
   .login h1{margin-bottom:18px}.access{width:min(100%,400px)}

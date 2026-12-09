@@ -1,11 +1,11 @@
 # Escolha das direções
 
-Na raiz de brand, execute `node scripts/servir.mjs` e abra a rota `/propostas/`. Use o índice para alternar as propostas. As cinco fotos exibidas foram conferidas na consulta pública do SOMA. Os vídeos vêm de website/media/hero/v4. O formulário demonstra a interação local.
+Na raiz de brand, execute `node scripts/servir.mjs` e abra a rota `/propostas/`. Use o índice para alternar as propostas. As três fotos de capa e pôster foram conferidas na consulta pública do SOMA. Os vídeos vêm de website/media/hero/v4. O formulário demonstra a interação local.
 
 | Direção | Ideia | Composição | Uso |
 |---|---|---|---|
-| **Manual · Índice (recomendada)** | Começar pela tarefa. | Capa fotográfica em preto e violeta sobre papel, com busca e oito destinos logo abaixo. | Oito destinos, busca com / e download direto do imagotipo. |
-| Manual · Biblioteca visual | Reconhecer o recurso pela sua aparência. | Mesa clara com amostras de logo, paleta, tipografia e fotografia. | Produtos levam ao download da imagem exibida. |
+| **Manual · Índice (recomendada)** | Começar pela tarefa. | Capa fotográfica em preto e violeta sobre papel, com busca e sete destinos logo abaixo. | Sete destinos, busca com / e download direto do imagotipo. |
+| Manual · Biblioteca visual | Reconhecer o recurso pela sua aparência. | Mesa clara com amostras de logo, paleta, tipografia e assinaturas. | As amostras abrem suas diretrizes ou a prancha de assinaturas. |
 | **Login · Janela (recomendada)** | Uma janela de movimento acompanha um formulário compacto. | Janela de marcha com 68% da área útil e formulário centralizado na área restante, sobre preto. | Em celular entra o pôster estático; todos os campos ficam juntos. |
 | Login · Bancada | Separar a identificação do operador do registro do laboratório. | Janela de cirurgia com 65% da área útil e formulário centralizado em um painel marfim. | Campos claros e botão grafite agrupam os controles de acesso. |
 
@@ -19,25 +19,23 @@ Na raiz de brand, execute `node scripts/servir.mjs` e abra a rota `/propostas/`.
 
 ## Revisão das quatro interfaces
 
-O Índice apresenta a foto de EEG na capa e oferece busca e oito destinos abaixo. A Biblioteca apresenta amostras dos ativos sobre fundo claro e permite baixar as fotos dos produtos em um clique. O verde aparece na amostra da paleta e nas próprias imagens. O rodapé das quatro telas reúne o contato em corpo compacto.
+O Índice apresenta a foto de EEG na capa e oferece busca e sete destinos abaixo. A Biblioteca apresenta os recursos de identidade disponíveis sobre fundo claro.  O rodapé das quatro telas reúne o contato em corpo compacto.
 
-O manual usa NeuroDynamics Brand e o SSO usa NeuroDynamics Auth. Os quatro arquivos em media/brand-*.svg e media/auth-*.svg são as exportações da NRO Letra Regular 0.5 na prancha de assinaturas. A largura disponível no cabeçalho determina a composição. Nos logins, o formulário fica no centro do espaço à direita; a janela de vídeo tem controle de pausa e a descrição da imagem fica no texto alternativo. Em celular, economia de dados ou movimento reduzido, a mesma área mostra uma foto aprovada.
+O manual usa NeuroDynamics Brand e o SSO usa NeuroDynamics Auth. Os quatro arquivos em media/brand-*.svg e media/auth-*.svg são as exportações da NRO Letra Regular 0.5 na prancha de assinaturas. A largura disponível no cabeçalho determina a composição. No Índice, na Biblioteca e na Bancada, as assinaturas medem 24 px em linha e 29 px em coluna. A Janela usa 32 e 39 px. Nos logins, o formulário fica no centro do espaço à direita; a janela de vídeo tem controle de pausa e a descrição da imagem fica no texto alternativo. Em celular, economia de dados ou movimento reduzido, a mesma área mostra uma foto aprovada.
 
-Na Janela, o botão Entrar recebe uma miniatura desfocada do quadro do vídeo sobre uma base de vidro fumê. O reflexo usa os eventos de reprodução e de busca do vídeo. Ao pausar, conserva o quadro, e nos modos estáticos usa a foto. A borda, o brilho e a camada escura sobre a imagem mantêm o rótulo legível.
+Na Janela, três formas arredondadas se movem sob o vidro conforme o tempo de reprodução. Cada uma recebe um dos três tons extraídos do quadro apresentado. As tabelas RGB das duas codificações e do pôster são reconstruídas com `python propostas/gerar-paleta.py` (FFmpeg e ffprobe). A pausa fixa as formas e os modos estáticos usam a paleta do pôster.
 
 ### Origem das fotos
 
-Consulta somente de leitura feita em 9 de dezembro de 2026 pela função pública fotos_banco_publico do SOMA com `node scripts/fotos.mjs --sem-geradas --json`. A consulta retornou 129 registros. As cinco URLs usadas vieram desse retorno. A galeria das propostas mostra essa seleção e permite baixar cada arquivo local. O crédito de todas as cinco imagens é NeuroDynamics.
+Consulta somente de leitura feita em 9 de dezembro de 2026 pela função pública fotos_banco_publico do SOMA com `node scripts/fotos.mjs --sem-geradas --json`. A consulta retornou 129 registros. As três fotos usadas como ilustração vieram desse retorno. O crédito é NeuroDynamics.
 
 | ID público no banco | Aplicação |
 |---|---|
-| neurodynamics/hero-eeg-perfil | Índice e galeria |
-| neurodynamics/nd01-fechado-luz | Biblioteca e galeria |
-| neurodynamics/ortese-teal | Biblioteca e galeria |
-| neurodynamics/hero-corredor-protese | Janela e galeria |
-| neurodynamics/hero-cirurgia | Bancada e galeria |
+| neurodynamics/hero-eeg-perfil | Índice |
+| neurodynamics/hero-corredor-protese | Janela |
+| neurodynamics/hero-cirurgia | Bancada |
 
-[Galeria em celular](capturas/galeria-390.jpg) · [Galeria em desktop](capturas/galeria-1440.jpg) · [Visão das quatro propostas](capturas/propostas-1440.jpg)
+[Visão das quatro propostas](capturas/propostas-1440.jpg)
 
 ## Tipografia proposta
 
@@ -53,10 +51,8 @@ No Chromium, a partir das respectivas homes, seguindo links visíveis no desktop
 |---|---:|---:|
 | Abrir as diretrizes de logo | 2 | 1 |
 | Baixar o imagotipo preto | 1 (PNG) | 1 (SVG) |
-| Abrir o banco de fotos | 1 | 1 |
 | Abrir a paleta | 2 | 1 |
 
-Na revisão, a galeria de cinco fotos abre em um clique e o download exige mais um. Na Biblioteca, cada uma das duas fotos de produto também pode ser baixada em um clique na primeira tela.
 
 Busca por teclado, Escape para limpar, link de salto, controle mostrar/ocultar senha, formulário local e links de destino exercitados em Chromium. As propostas foram verificadas em 320, 390, 1440 e 1920 px. As imagens de revisão estão em capturas/.
 
