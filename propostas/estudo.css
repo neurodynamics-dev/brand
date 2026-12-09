@@ -7,6 +7,7 @@
   --paper:var(--medula-light); --night:var(--sulco-dark); --text:var(--pia-light);
   --line:var(--pia-dark); --inset:clamp(18px,3.3vw,68px);
   --shadow:rgb(5 8 7 / 74%); --sheet:#fcfbf8; --graphite:#222324; --neutral-line:#cbc9c5;
+  --field-fill:var(--sulco-medium); --field-edge:var(--pia-primary);
   --glass-base:#2b2e33; --glass-ink:#fff; --glass-rim:rgb(255 255 255 / 58%);
   --glass-light:rgb(255 255 255 / 24%); --glass-clear:rgb(255 255 255 / 0%); --glass-depth:rgb(12 14 18 / 42%);
 }
@@ -86,15 +87,17 @@ kbd{font:inherit;opacity:.75}
 .access{width:min(100%,330px);min-width:0}
 .login h1{font-size:clamp(2.4rem,3.5vw,4rem);margin-bottom:clamp(20px,3vw,42px)}
 .access label{display:block;font-size:.92rem;margin:16px 0 6px}
-.access input,.password{background:var(--sulco-primary);border:1px solid var(--sulco-light);width:100%;min-width:0;border-radius:4px}
-.access input{padding:10px 12px}
+.access input,.password{background:var(--field-fill);border:1px solid var(--field-edge);width:100%;min-width:0;border-radius:4px}
+.access input{padding:11px 12px}
+.access label{font-weight:600}
 .password{display:flex;align-items:center}.password input{border:0}
 .password button{background:transparent;border:0;color:var(--pia-medium);padding:0 10px;font-size:.85rem}
 .submit{width:100%;background:var(--graphite);border:0;border-radius:4px;color:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 14px;margin-top:22px}
 .proof:not(:empty){margin-top:12px;font-size:.875rem}
 .bancada .login-grid{grid-template-columns:minmax(0,1.85fr) minmax(290px,1fr)}
 .bancada .form-area{background:var(--paper);color:var(--graphite);color-scheme:light}
-.bancada .access input,.bancada .password{background:var(--sheet);color:var(--graphite)}
+.bancada .access{--field-fill:var(--sheet);--field-edge:var(--medula-dark)}
+.bancada .access input,.bancada .password{color:var(--graphite)}
 .bancada .password button{color:var(--graphite)}
 .vidro{position:relative;isolation:isolate;overflow:hidden;min-height:48px;border:1px solid var(--glass-rim);border-radius:10px;
   background:linear-gradient(116deg,var(--glass-base),var(--graphite));color:var(--glass-ink);

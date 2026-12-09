@@ -11,12 +11,26 @@ const destinos = [
   ['../docs/web/public', 'gestao'], ['../broadcast-software/web/public', 'gestao'],
   ['../broadcast-software/web/desktop-public', 'desktop'],
 ];
+const assinaturas = {
+  '../membro': 'soma',
+  '../studio/public': 'studio',
+  '../broadcast-software/web/public': 'broadcaster',
+  '../broadcast-software/web/desktop-public': 'broadcaster',
+};
 const conferir = process.argv.includes('--check');
 for (const [pasta, perfil] of destinos) {
   const destino = resolve(raiz, pasta, 'identidade/v1');
   const arquivos = perfil === 'desktop' ? [] : readdirSync(join(origem, perfil)).map(nome => [join(origem, perfil, nome), nome]);
   if (pasta !== '../selecao') {
     for (const nome of ['identity.css', 'logo.svg', 'nro-letra.woff2']) arquivos.push([join(origem, nome), nome]);
+  }
+  const assinatura = assinaturas[pasta];
+  if (assinatura) {
+    arquivos.push([join(origem, 'assinaturas.css'), 'assinaturas.css']);
+    for (const eixo of ['linha', 'coluna']) {
+      const nome = assinatura + '-' + eixo + '-fundo-claro.svg';
+      arquivos.push([join(origem, assinatura, nome), nome]);
+    }
   }
   if (pasta === '../website') arquivos.push([join(raiz,'assets/logo-imagotipo-white.svg'), 'logo-claro.svg']);
   if (!conferir) mkdirSync(destino, { recursive: true });
