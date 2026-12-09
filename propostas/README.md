@@ -4,10 +4,10 @@ Na raiz de brand, execute `node scripts/servir.mjs` e abra a rota `/propostas/`.
 
 | Direção | Ideia | Composição | Uso |
 |---|---|---|---|
-| **Manual · Índice (recomendada)** | Começar pela tarefa. | Fotografia de EEG e índice legível lado a lado. | Oito destinos, busca com / e download direto do imagotipo. |
-| Manual · Biblioteca visual | Começar pelo produto que se reconhece. | Superfície Cortex e fotografias aprovadas do módulo ND-01 fechado e da órtese verde-petróleo. | Produtos levam ao download da imagem exibida. |
+| **Manual · Índice (recomendada)** | Começar pela tarefa. | Capa fotográfica em preto e violeta sobre papel, com busca e oito destinos logo abaixo. | Oito destinos, busca com / e download direto do imagotipo. |
+| Manual · Biblioteca visual | Reconhecer o recurso pela sua aparência. | Mesa clara com amostras de logo, paleta, tipografia e fotografia. | Produtos levam ao download da imagem exibida. |
 | **Login · Janela (recomendada)** | Uma janela de movimento acompanha um formulário compacto. | Janela de marcha com 68% da área útil e formulário centralizado na área restante, sobre preto. | Em celular entra o pôster estático; todos os campos ficam juntos. |
-| Login · Bancada | Separar a identificação do operador do registro do laboratório. | Janela de cirurgia com 65% da área útil e formulário centralizado em um painel Cortex. | A cor do painel identifica a área de acesso em monitores largos. |
+| Login · Bancada | Separar a identificação do operador do registro do laboratório. | Janela de cirurgia com 65% da área útil e formulário centralizado em um painel marfim. | Campos claros e botão grafite agrupam os controles de acesso. |
 
 [Índice a 390 px](capturas/indice-390.jpg) · [Índice a 1440 px](capturas/indice-1440.jpg) · [Índice a 1920 px](capturas/indice-1920.jpg)
 
@@ -19,9 +19,11 @@ Na raiz de brand, execute `node scripts/servir.mjs` e abra a rota `/propostas/`.
 
 ## Revisão das quatro interfaces
 
-O Índice conserva a foto de EEG ao lado das oito tarefas e a busca no topo. A Biblioteca parte dos produtos, com imagem e download na mesma ação. O verde Cortex marca superfícies e o Synapse identifica ações. O rodapé das quatro telas reúne o contato em corpo compacto.
+O Índice apresenta a foto de EEG na capa e oferece busca e oito destinos abaixo. A Biblioteca apresenta amostras dos ativos sobre fundo claro e permite baixar as fotos dos produtos em um clique. O verde aparece na amostra da paleta e nas próprias imagens. O rodapé das quatro telas reúne o contato em corpo compacto.
 
 O manual usa NeuroDynamics Brand e o SSO usa NeuroDynamics Auth. Os quatro arquivos em media/brand-*.svg e media/auth-*.svg são as exportações da NRO Letra Regular 0.5 na prancha de assinaturas. A largura disponível no cabeçalho determina a composição. Nos logins, o formulário fica no centro do espaço à direita; a janela de vídeo tem controle de pausa e a descrição da imagem fica no texto alternativo. Em celular, economia de dados ou movimento reduzido, a mesma área mostra uma foto aprovada.
+
+Na Janela, o botão Entrar recebe uma miniatura desfocada do quadro do vídeo sobre uma base de vidro fumê. O reflexo usa os eventos de reprodução e de busca do vídeo. Ao pausar, conserva o quadro, e nos modos estáticos usa a foto. A borda, o brilho e a camada escura sobre a imagem mantêm o rótulo legível.
 
 ### Origem das fotos
 

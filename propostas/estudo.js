@@ -32,13 +32,30 @@ if (form) {
   });
   const film = document.querySelector('.film');
   const controle = film.querySelector('.motion');
+  // Uma miniatura difusa do próprio quadro ilumina o vidro. O vídeo é o relógio:
+  // a pausa congela o reflexo e a imagem estática fornece a luz no celular.
+  const tela = form.querySelector('.vidro canvas');
+  const reflexo = tela?.getContext('2d');
+  const poster = film.querySelector('img');
+  function refletir(fonte) {
+    if (!reflexo) return;
+    const largura = fonte.videoWidth || fonte.naturalWidth;
+    const altura = fonte.videoHeight || fonte.naturalHeight;
+    if (!largura || !altura) return;
+    reflexo.drawImage(fonte, largura * .32, altura * .18, largura * .50, altura * .55,
+      0, 0, tela.width, tela.height);
+  }
+  if (poster.complete) refletir(poster);
+  else poster.addEventListener('load', () => {
+    if (!film.querySelector('video')?.videoWidth) refletir(poster);
+  }, {once: true});
   const media = matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
   let visivel = false;
   let pausado = false;
   function atualizar() {
     let video = film.querySelector('video');
     if (!media.matches || navigator.connection?.saveData) {
-      video?.remove();
+      video?.pause(); video?.remove(); refletir(poster);
       controle.hidden = true; controle.textContent = 'Pausar vídeo'; pausado = false;
       return;
     }
@@ -52,10 +69,27 @@ if (form) {
         source.src = 'media/' + film.dataset.clip + '.' + ext;
         source.type = 'video/' + ext; video.append(source);
       }
+      if (reflexo) {
+        const quadro = () => { if (video.isConnected && visivel && !document.hidden) refletir(video); };
+        video.addEventListener('loadeddata', quadro);
+        video.addEventListener('seeked', quadro);
+        if (video.requestVideoFrameCallback) {
+          let pedido;
+          const proximo = () => {
+            if (video.paused || !video.isConnected || !visivel || document.hidden) return;
+            quadro();
+            pedido = video.requestVideoFrameCallback(proximo);
+          };
+          video.addEventListener('playing', proximo);
+          video.addEventListener('pause', () => video.cancelVideoFrameCallback(pedido));
+        } else {
+          video.addEventListener('timeupdate', quadro);
+        }
+      }
       film.append(video);
     }
     video.play().then(() => { if (video.isConnected) controle.hidden = false; })
-      .catch(error => { if (error.name !== 'AbortError') { video.remove(); controle.hidden = true; } });
+      .catch(error => { if (error.name !== 'AbortError') { video.remove(); refletir(poster); controle.hidden = true; } });
   }
   controle.addEventListener('click', () => {
     pausado = !pausado;

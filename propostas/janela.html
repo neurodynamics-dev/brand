@@ -16,7 +16,10 @@
         <h1>Entrar</h1>
         <label for="email">E-mail</label><input id="email" type="email" autocomplete="username webauthn" required>
         <label for="senha">Senha</label><div class="password"><input id="senha" type="password" autocomplete="current-password" required><button type="button" aria-controls="senha">Mostrar</button></div>
-        <button class="submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
+        <button class="submit vidro" type="submit">
+          <canvas width="32" height="8" aria-hidden="true"></canvas>
+          <span>Entrar</span><span aria-hidden="true">→</span>
+        </button>
         <p class="proof" role="status"></p>
       </form></div>
     </div>
