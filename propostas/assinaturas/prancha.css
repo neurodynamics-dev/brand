@@ -21,7 +21,8 @@ fieldset{border:0;margin:0;padding:0;gap:0}fieldset label{position:relative}fiel
 fieldset label+label span{border-left:0}fieldset input:checked+span{background:var(--cortex);color:var(--branco)}
 :focus-visible,fieldset input:focus-visible+span{outline:3px solid var(--cortex);outline-offset:3px}
 .salto{position:fixed;z-index:1;top:0;left:0;transform:translateY(-150%);background:var(--papel);padding:12px}.salto:focus{transform:none}
-.grade,.familia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grade,.familia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.familia{grid-template-columns:repeat(4,minmax(0,1fr))}
 article{min-width:0}
 .amostra,.escala,.mini{background:var(--prova);color:var(--branco)}
 body.claro{--prova:#fff;--borda-prova:#C4CCC9}
@@ -33,6 +34,10 @@ body.claro{--prova:#fff;--borda-prova:#C4CCC9}
 .ficha{padding:14px 0 8px;border-bottom:1px solid var(--regua)}.ficha p{margin:4px 0;color:var(--texto);font-size:.94rem;max-width:45ch}
 .baixar{background:transparent;border:0;padding:0;color:var(--cortex);text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
 .titulo{padding:2.25rem 0 1rem}.familia{gap:1px;background:var(--borda-prova);border:1px solid var(--borda-prova)}
-.mini{min-height:116px;padding:20px;display:flex;align-items:center;justify-content:center}.mini svg{height:var(--altura);max-width:100%;width:auto}
+.mini{min-height:116px;padding:20px;display:flex;align-items:center;justify-content:center}.mini svg{height:32px;max-width:100%;width:auto}
+.mini svg[data-formato="coluna"]{height:40px}
+.mini[data-ativo="linha"] [data-formato="coluna"],.mini[data-ativo="coluna"] [data-formato="linha"]{display:none}
 @media(max-width:990px){.grade{gap:10px}.escala{padding-inline:8px}.familia{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.grade,.familia{grid-template-columns:1fr}.grade{gap:24px}.amostra{height:140px}.amostra svg{max-width:420px}.intro,.controles{align-items:start}.controles{flex-wrap:wrap}.titulo{align-items:start}.mini{min-height:88px}}
+
+.revisao{margin-top:1.5rem}.revisao summary{cursor:pointer;min-height:44px;padding-block:.625rem}.revisao img{display:block;width:min(100%,75rem);height:auto}

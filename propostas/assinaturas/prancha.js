@@ -1,15 +1,15 @@
 /* Coordenadas em unidades do SVG oficial (1552,77 × 264). */
-const desenho = { quadrado: 264, eixoN: 344.01, topoMarca: 70.64, intervalo: 64, base: 192.64, maiuscula: 120.6, segundaBase: 370, fim: 1552.77 };
+const desenho = { quadrado: 264, eixoN: 344.01, topoMarca: 70.64, intervalo: 64, base: 192.64, maiuscula: 120.6, segundaBase: 370, fim: 1488.57 };
 const direcoes = [
-  { id: 'coluna', nome: 'Coluna monocromática', nota: 'O quadrado acompanha as duas linhas. O nome começa sob o N, em peso regular.' },
-  { id: 'cor', nome: 'Coluna em cor', nota: 'A mesma coluna, com uma família de cor fixa para cada plataforma.' },
-  { id: 'linha', nome: 'Linha contínua', nota: 'Marca e sistema compartilham a linha de base e a altura das maiúsculas.' },
+  { id: 'linha', nome: 'Linha contínua', nota: 'Uso preferencial. A marca e o nome compartilham a linha de base.' },
+  { id: 'coluna', nome: 'Coluna monocromática', nota: 'Para espaços estreitos. O quadrado acompanha as duas linhas e o nome começa sob o N.' },
 ];
 const produto = document.querySelector('#produto');
 const direcao = document.querySelector('#direcao');
 for (const p of assinaturas.platforms) produto.add(new Option(p.name, p.id));
+direcao.add(new Option('Conforme o espaço', 'auto'));
 for (const d of direcoes) direcao.add(new Option(d.nome, d.id));
-direcao.value = 'cor';
+direcao.value = 'auto';
 
 const fonte = new FontFace('NRO Letra', 'url(data:font/woff2;base64,' + assinaturas.font + ')');
 document.fonts.add(fonte);
@@ -27,17 +27,16 @@ function assinatura(p, d, tema, exportar = false) {
   const w = Math.ceil(Math.max(linha ? desenho.fim : eixo + desenho.fim - desenho.eixoN, x + p.width * escala));
   const h = linha ? desenho.quadrado : lado;
   const tinta = tema === 'dark' ? 'white' : 'black';
-  const cor = d.id === 'cor' ? p[tema] : tinta;
   const nome = exportar
-    ? '<g transform="translate('+x+' '+y+') scale('+escala+' '+(-escala)+')" fill="'+cor+'">' +
+    ? '<g transform="translate('+x+' '+y+') scale('+escala+' '+(-escala)+')" fill="'+tinta+'">' +
       p.outlines.map(([dx,path])=>'<path transform="translate('+dx+' 0)" d="'+path+'"/>').join('')+'</g>'
-    : '<text x="'+x+'" y="'+y+'" fill="'+cor+'" font-family="NRO Letra" font-size="'+escala*1000+'" font-weight="400">'+p.name+'</text>';
-  const {square, wordmark, registered} = assinaturas[tema];
+    : '<text x="'+p.positions.map(pos=>x+pos*escala).join(' ')+'" y="'+y+'" fill="'+tinta+'" font-family="NRO Letra" font-size="'+escala*1000+'" font-weight="400" style="font-kerning:none">'+p.name+'</text>';
+  const {square, wordmark} = assinaturas[tema];
   const fator = linha ? 1 : lado / desenho.quadrado;
   const deslocamento = linha ? '0 0' : (eixo - desenho.eixoN) + ' ' + (-desenho.topoMarca);
   const logo = '<path transform="scale('+fator+')" d="'+square+'"/>' +
-    '<g transform="translate('+deslocamento+')"><path d="'+wordmark+'"/><path d="'+registered+'"/></g>';
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="NeuroDynamics® '+p.name+'"><title>NeuroDynamics® '+p.name+'</title><g fill="'+tinta+'">'+logo+'</g>'+nome+'</svg>';
+    '<g transform="translate('+deslocamento+')"><path d="'+wordmark+'"/></g>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="NeuroDynamics '+p.name+'"><title>NeuroDynamics '+p.name+'</title><g fill="'+tinta+'">'+logo+'</g>'+nome+'</svg>';
 }
 
 function baixar(p, d, tema) {
@@ -59,21 +58,38 @@ function atualizar() {
     const svg = assinatura(p,d,tema);
     const artigo = document.createElement('article');
     // Altura reservada para cada formato na barra de cabeçalho.
-    artigo.style.setProperty('--altura', d.id==='linha'?'31.68px':'40px');
-    if (d.id === 'cor') artigo.style.setProperty('--prova', tema === 'dark' ? p.light : p.paper);
+    artigo.style.setProperty('--altura', d.id==='linha'?alturaLinha+'px':'40px');
     artigo.innerHTML = '<div class="amostra">'+svg+'</div><div class="escala" aria-label="Tamanho de cabeçalho">'+svg+'</div>' +
-      '<div class="ficha"><h3>'+d.nome+'</h3><p>'+d.nota+(d.id==='cor'?' '+p.name+' usa '+p.family+'.':'')+'</p><button class="baixar" type="button">Baixar SVG</button></div>';
+      '<div class="ficha"><h3>'+d.nome+'</h3><p>'+d.nota+'</p><button class="baixar" type="button">Baixar SVG</button></div>';
     artigo.querySelector('button').setAttribute('aria-label','Baixar SVG de '+p.name+' em '+d.nome);
     artigo.querySelector('button').onclick = ()=>baixar(p,d,tema);
     grade.append(artigo);
   }
-  const d = direcoes.find(item=>item.id===direcao.value);
   const colecao = document.querySelector('#colecao');
-  colecao.style.setProperty('--altura',d.id==='linha'?'31.68px':'40px');
-  colecao.innerHTML = assinaturas.platforms.map(p => {
-    const fundo = d.id === 'cor' ? (tema === 'dark' ? p.light : p.paper) : 'var(--prova)';
-    return '<div class="mini" style="background:'+fundo+'">'+assinatura(p,d,tema)+'</div>';
-  }).join('');
+  colecao.replaceChildren();
+  assinaturas.platforms.forEach(plataforma => {
+    const mini = document.createElement('div');
+    mini.className = 'mini';
+    const automatico = direcao.value === 'auto';
+    for (const formato of direcoes) {
+      if (!automatico && direcao.value !== formato.id) continue;
+      mini.insertAdjacentHTML('beforeend', assinatura(plataforma, formato, tema));
+      mini.lastElementChild.dataset.formato = formato.id;
+    }
+    colecao.append(mini);
+    if (automatico) observador.observe(mini);
+  });
 }
-document.addEventListener('change',atualizar);
+const alturaLinha = 32;
+const observador = new ResizeObserver(entradas => {
+  for (const {target, contentRect} of entradas) {
+    const linha = target.querySelector('[data-formato="linha"]');
+    const larguraLinha = linha.viewBox.baseVal.width * alturaLinha / linha.viewBox.baseVal.height;
+    target.dataset.ativo = contentRect.width >= larguraLinha ? 'linha' : 'coluna';
+  }
+});
+document.addEventListener('change', () => {
+  observador.disconnect();
+  atualizar();
+});
 atualizar();

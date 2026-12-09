@@ -10,6 +10,8 @@ import subprocess
 import unicodedata
 
 from fontTools.fontBuilder import FontBuilder
+from fontTools.ttLib import newTable
+from fontTools.ttLib.tables._k_e_r_n import KernTable_format_0
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -54,8 +56,8 @@ LETRAS.update({
     'f': (5.7, 'M1.3 0 V10.9 Q1.3 14.5 4.6 14.5 H5.7 M0 9.4 H5.1'),
     'g': (8.2, 'M8.2 .7 Q6.1 0 4.1 0 Q0 0 0 4.9 Q0 9.8 4.1 9.8 Q6.2 9.8 8.2 9.05 V-.8 Q8.2 -4.5 4.6 -4.5 Q2.6 -4.5 .6 -3.9'),
     'h': (8, 'M0 14.7 V0 M0 9 Q2 9.8 4.1 9.8 Q8 9.8 8 5.35 V0'),
-    'i': (0.4, 'M.2 0 V9.8 M.2 11.6 V13.5'),
-    'j': (2.9, 'M2.7 9.8 V-1.3 Q2.7 -4.5 0 -4.5 M2.7 11.6 V13.5'),
+    'i': (0.4, 'M.2 0 V10.2 M.2 12 V13.7'),
+    'j': (0.4, 'M.2 10.2 V-.9 Q.2 -3.55 -1.95 -3.55 H-2.58 M.2 12 V13.7'),
     'k': (8.1, 'M0 14.7 V0 M7.7 9.8 3.55 5.05 7.9 0'),
     'l': (0.4, 'M.2 14.7 V0'),
     'm': (12.7, 'M0 0 V9 Q1.65 9.8 3.7 9.8 Q6.55 9.8 6.55 5.4 V0 M5.8 8.9 Q7.6 9.8 9.4 9.8 Q12.7 9.8 12.7 5.4 V0'),
@@ -65,7 +67,7 @@ LETRAS.update({
     'q': (8.1, 'M8.1 -4.5 V9.12 Q6.15 9.8 4 9.8 Q0 9.8 0 4.9 Q0 0 4 0 Q6 0 8.1 .7'),
     'r': (5.1, 'M0 0 V9.04 Q2 9.8 4.1 9.8 Q4.65 9.8 5.1 9.7'),
     's': (7.2, 'M7.05 9.22 Q5.2 9.8 3.55 9.8 Q.2 9.8 .2 7.35 Q.2 5.32 3.64 4.96 Q7.1 4.59 7.1 2.56 Q7.1 0 3.62 0 Q1.7 0 0 .59'),
-    't': (4.6, 'M1.15 13.1 V3 Q1.15 0 3.95 0 H4.6 M0 9.45 H4.3'),
+    't': (4.6, 'M1.45 13.1 V3 Q1.45 .72 3.55 .72 H4.55 M-.45 9.7 H4.5'),
     'u': (8, 'M0 9.8 V4.45 Q0 0 3.85 0 Q5.9 0 8 .81 V9.8'),
     'v': (8.5, 'M0 9.8 4.25 0 8.5 9.8'),
     'w': (12.8, 'M0 9.8 3.1 0 6.4 7.5 9.7 0 12.8 9.8'),
@@ -107,13 +109,22 @@ with TemporaryDirectory() as tmp:
         glyph = pen.glyph()
         # Corte oblíquo nas hastes altas. A inclinação é pequena para
         # permanecer visível sem formar pontas no tamanho do cabeçalho.
-        if original in 'bdhkl':
+        if original in 'bdhklt':
             topo = max(y for x, y in glyph.coordinates)
             for i, (x, y) in enumerate(glyph.coordinates):
                 if y == topo:
                     glyph.coordinates[i] = (x, y + (6 if x >= (70 + width * scale / 2 if original == 'd' else 72) else -6))
+        # Espaçamento pela borda de tinta. No j, a haste tem o mesmo eixo
+        # do i e a cauda avança sob a letra anterior.
+        left = 47 if original in 'ijlI' else 35 if original == 't' else 43
+        right = 49 if original in 'ijlI' else 35 if original in 'tr' else 43
+        xmin = min(x for x, y in glyph.coordinates)
+        if original == 'j':
+            stem = min(x for x, y in glyph.coordinates if y >= 480)
+            left -= stem - xmin
+        glyph.coordinates.translate((left - xmin, 0))
         glyphs[name] = glyph
-        metrics[name] = (round(width*scale+127 + (54 if original in "ilI" else 20 if original in "aom" else 0)), min(x for x,y in glyph.coordinates))
+        metrics[name] = (max(x for x,y in glyph.coordinates) + right, left)
         cmap[ord(char)] = name
 
 font = FontBuilder(1000,isTTF=True)
@@ -121,10 +132,21 @@ font.setupGlyphOrder(list(glyphs))
 font.setupCharacterMap(cmap)
 font.setupGlyf(glyphs)
 font.setupHorizontalMetrics(metrics)
+# Ajustes ópticos em unidades por mil, também lidos pelo exportador SVG.
+pairs = {'Po': -16, 'Pr': -13, 'Br': -9, 'St': -12, 'rt': -10,
+         'ta': -9, 'tu': -8, 'ts': -6, 'Pa': -18, 'Au': -8}
+kern = newTable('kern')
+kern.version = 0
+sub = KernTable_format_0()
+sub.version, sub.coverage = 0, 1
+sub.kernTable = {(cmap[ord(a)], cmap[ord(b)]): v for (a,b),v in pairs.items()}
+kern.kernTables = [sub]
+font.font['kern'] = kern
 font.setupHorizontalHeader(ascent=920,descent=-260)
-font.setupNameTable({'familyName':'NRO Letra','styleName':'Regular','fullName':'NRO Letra Regular','psName':'NROLetra-Regular','version':'Version 0.2','uniqueFontIdentifier':'NRO Letra Regular 0.2'})
+font.setupNameTable({'familyName':'NRO Letra','styleName':'Regular','fullName':'NRO Letra Regular','psName':'NROLetra-Regular','version':'Version 0.3','uniqueFontIdentifier':'NRO Letra Regular 0.3'})
 font.setupOS2(sTypoAscender=920,sTypoDescender=-260,usWinAscent=920,usWinDescent=260,usWeightClass=400)
 font.setupPost()
+font.font['head'].fontRevision = 0.3
 font.font.recalcTimestamp = False
 font.font['head'].created = font.font['head'].modified = 3847737600
 font.save(destino/'nro-letra.ttf')
