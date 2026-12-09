@@ -1,13 +1,13 @@
 # Escolha das direções
 
-Na raiz de brand, execute `node scripts/servir.mjs` e abra a rota `/propostas/`. Use o índice para alternar as propostas. As fotos vêm de downloads/banco, os vídeos de website/media/hero/v4. O formulário demonstra a interação local.
+Na raiz de brand, execute `node scripts/servir.mjs` e abra a rota `/propostas/`. Use o índice para alternar as propostas. As cinco fotos exibidas foram conferidas na consulta pública do SOMA. Os vídeos vêm de website/media/hero/v4. O formulário demonstra a interação local.
 
 | Direção | Ideia | Composição | Uso |
 |---|---|---|---|
 | **Manual · Índice (recomendada)** | Começar pela tarefa. | Fotografia de EEG e índice legível lado a lado. | Oito destinos, busca com / e download direto do imagotipo. |
-| Manual · Biblioteca visual | Começar pelo produto que se reconhece. | Fundo escuro, fotografias do ND-01 e da órtese em escalas distintas. | Produtos levam ao download da imagem exibida. |
-| **Login · Janela (recomendada)** | Uma janela de movimento acompanha um formulário compacto. | Vídeo da marcha à esquerda, formulário à direita, sobre fundo escuro. | Em celular entra o pôster estático; todos os campos ficam juntos. |
-| Login · Bancada | Separar a identificação do operador do registro do laboratório. | Janela panorâmica de cirurgia e formulário em um painel com borda. | A moldura delimita melhor o formulário em monitores largos. |
+| Manual · Biblioteca visual | Começar pelo produto que se reconhece. | Superfície Cortex e fotografias aprovadas do módulo ND-01 fechado e da órtese verde-petróleo. | Produtos levam ao download da imagem exibida. |
+| **Login · Janela (recomendada)** | Uma janela de movimento acompanha um formulário compacto. | Janela de marcha com 68% da área útil e formulário centralizado na área restante, sobre preto. | Em celular entra o pôster estático; todos os campos ficam juntos. |
+| Login · Bancada | Separar a identificação do operador do registro do laboratório. | Janela de cirurgia com 65% da área útil e formulário centralizado em um painel Cortex. | A cor do painel identifica a área de acesso em monitores largos. |
 
 [Índice a 390 px](capturas/indice-390.jpg) · [Índice a 1440 px](capturas/indice-1440.jpg) · [Índice a 1920 px](capturas/indice-1920.jpg)
 
@@ -16,6 +16,26 @@ Na raiz de brand, execute `node scripts/servir.mjs` e abra a rota `/propostas/`.
 [Janela a 390 px](capturas/janela-390.jpg) · [Janela a 1440 px](capturas/janela-1440.jpg) · [Janela a 1920 px](capturas/janela-1920.jpg)
 
 [Bancada a 390 px](capturas/bancada-390.jpg) · [Bancada a 1440 px](capturas/bancada-1440.jpg) · [Bancada a 1920 px](capturas/bancada-1920.jpg)
+
+## Revisão das quatro interfaces
+
+O Índice conserva a foto de EEG ao lado das oito tarefas e a busca no topo. A Biblioteca parte dos produtos, com imagem e download na mesma ação. O verde Cortex marca superfícies e o Synapse identifica ações. O rodapé das quatro telas reúne o contato em corpo compacto.
+
+O manual usa NeuroDynamics Brand e o SSO usa NeuroDynamics Auth. Os quatro arquivos em media/brand-*.svg e media/auth-*.svg são as exportações da NRO Letra Regular 0.5 na prancha de assinaturas. A largura disponível no cabeçalho determina a composição. Nos logins, o formulário fica no centro do espaço à direita; a janela de vídeo tem controle de pausa e a descrição da imagem fica no texto alternativo. Em celular, economia de dados ou movimento reduzido, a mesma área mostra uma foto aprovada.
+
+### Origem das fotos
+
+Consulta somente de leitura feita em 9 de dezembro de 2026 pela função pública fotos_banco_publico do SOMA com `node scripts/fotos.mjs --sem-geradas --json`. A consulta retornou 129 registros. As cinco URLs usadas vieram desse retorno. A galeria das propostas mostra essa seleção e permite baixar cada arquivo local. O crédito de todas as cinco imagens é NeuroDynamics.
+
+| ID público no banco | Aplicação |
+|---|---|
+| neurodynamics/hero-eeg-perfil | Índice e galeria |
+| neurodynamics/nd01-fechado-luz | Biblioteca e galeria |
+| neurodynamics/ortese-teal | Biblioteca e galeria |
+| neurodynamics/hero-corredor-protese | Janela e galeria |
+| neurodynamics/hero-cirurgia | Bancada e galeria |
+
+[Galeria em celular](capturas/galeria-390.jpg) · [Galeria em desktop](capturas/galeria-1440.jpg) · [Visão das quatro propostas](capturas/propostas-1440.jpg)
 
 ## Tipografia proposta
 
@@ -34,7 +54,7 @@ No Chromium, a partir das respectivas homes, seguindo links visíveis no desktop
 | Abrir o banco de fotos | 1 | 1 |
 | Abrir a paleta | 2 | 1 |
 
-A consulta de fotos por termo dentro do banco depende do serviço de fotos. A contagem acima se encerra ao abrir o banco. A direção Biblioteca oferece ainda duas fotos de produto que podem ser baixadas da primeira tela.
+Na revisão, a galeria de cinco fotos abre em um clique e o download exige mais um. Na Biblioteca, cada uma das duas fotos de produto também pode ser baixada em um clique na primeira tela.
 
 Busca por teclado, Escape para limpar, link de salto, controle mostrar/ocultar senha, formulário local e links de destino exercitados em Chromium. As propostas foram verificadas em 320, 390, 1440 e 1920 px. As imagens de revisão estão em capturas/.
 
