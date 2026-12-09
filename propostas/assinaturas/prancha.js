@@ -7,6 +7,7 @@ const direcoes = [
 const produto = document.querySelector('#produto');
 const direcao = document.querySelector('#direcao');
 for (const p of assinaturas.platforms) produto.add(new Option(p.name, p.id));
+produto.value = 'soma';
 direcao.add(new Option('Conforme o espaço', 'auto'));
 for (const d of direcoes) direcao.add(new Option(d.nome, d.id));
 direcao.value = 'auto';
@@ -18,14 +19,14 @@ fonte.load();
 function assinatura(p, d, tema, exportar = false) {
   const linha = d.id === 'linha';
   const escala = desenho.maiuscula / p.top;
-  // Mede a tinta até o ponto mais baixo do nome, inclusive o j de Projects.
-  const lado = desenho.segundaBase - p.bottom * escala - desenho.topoMarca;
+  // O quadrado acompanha o corpo das letras. A descendente permanece na área do SVG.
+  const lado = desenho.segundaBase - p.bodyBottom * escala - desenho.topoMarca;
   const eixo = lado + desenho.intervalo;
   const inicio = linha ? desenho.fim + 65 : eixo;
   const x = inicio - p.left * escala;
   const y = linha ? desenho.base : desenho.segundaBase - desenho.topoMarca;
   const w = Math.ceil(Math.max(linha ? desenho.fim : eixo + desenho.fim - desenho.eixoN, x + p.width * escala));
-  const h = linha ? desenho.quadrado : lado;
+  const h = linha ? desenho.quadrado : y - p.bottom * escala;
   const tinta = tema === 'dark' ? 'white' : 'black';
   const nome = exportar
     ? '<g transform="translate('+x+' '+y+') scale('+escala+' '+(-escala)+')" fill="'+tinta+'">' +

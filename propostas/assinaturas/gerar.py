@@ -13,7 +13,7 @@ FONT = TTFont(ROOT / 'assets/v1/nro-letra.ttf')
 GLYPHS = FONT.getGlyphSet()
 CMAP = FONT.getBestCmap()
 PLATFORMS = [
-    ('studio', 'Studio'), ('broadcaster', 'Broadcaster'), ('portal', 'Portal do Membro'),
+    ('studio', 'Studio'), ('broadcaster', 'Broadcaster'), ('soma', 'SOMA'),
     ('projects', 'Projects'), ('docs', 'Docs'), ('brand', 'Brand'),
     ('auth', 'Auth'), ('patrimonio', 'Patrimônio'),
 ]
@@ -36,9 +36,11 @@ def word(id_, name):
             outlines.append([advance, pen.getCommands()])
         advance += glyph.width
     bottom = min(FONT['glyf'][CMAP[ord(c)]].yMin for c in name if c != ' ')
+    # A base óptica acompanha o corpo das letras, com espaço extra para a cauda do j.
+    body_bottom = min(FONT['glyf'][CMAP[ord(c)]].yMin for c in name if c not in ' jgpqy')
     first = FONT['glyf'][CMAP[ord(name[0])]]
     return dict(id=id_, name=name, width=advance, left=first.xMin,
-                top=first.yMax, bottom=bottom, positions=positions, outlines=outlines)
+                top=first.yMax, bottom=bottom, bodyBottom=body_bottom, positions=positions, outlines=outlines)
 
 def official(filename):
     svg = ET.parse(ROOT / 'assets' / filename)

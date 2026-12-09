@@ -20,7 +20,7 @@ from fontTools.svgLib.path import parse_path
 # Largura de desenho e linhas centrais. O espaço lateral é somado na exportação.
 LETRAS = {
     'A': (10, 'M0 0 4.5 13.7 Q5 15 5.5 13.7 L10 0 M2 5.5 H8'),
-    'B': (9.1, 'M0 .25 V13.75 Q2.25 14.1 4.65 14.1 Q8.9 14.1 8.9 10.5 Q8.9 7.1 4.55 7.1 H0 M4.55 7.1 Q9.1 7.1 9.1 3.65 Q9.1 -.08 4.65 -.08 Q2.3 -.08 0 .25'),
+    'B': (9.1, 'M0 .25 V13.75 Q2.25 14.1 4.65 14.1 Q8.9 14.1 8.9 10.5 Q8.9 7.1 4.55 7.1 Q9.1 7.1 9.1 3.65 Q9.1 -.08 4.65 -.08 Q2.3 -.08 0 .25 Z M0 7.1 H4.55'),
     'C': (10, 'M10 12.3 Q8.5 14 5.5 14 Q0 14 0 7 Q0 0 5.5 0 Q8.5 0 10 1.8'),
     'D': (9.9, 'M0 .3 V13.7 Q2.1 14.2 4.1 14.2 Q9.9 14.2 9.9 7 Q9.9 -.1 4.1 -.1 Q2 -.1 0 .3 Z'),
     'E': (8, 'M8 14 H0 V0 H8 M0 7.1 H6.7'),
@@ -143,10 +143,10 @@ sub.kernTable = {(cmap[ord(a)], cmap[ord(b)]): v for (a,b),v in pairs.items()}
 kern.kernTables = [sub]
 font.font['kern'] = kern
 font.setupHorizontalHeader(ascent=920,descent=-260)
-font.setupNameTable({'familyName':'NRO Letra','styleName':'Regular','fullName':'NRO Letra Regular','psName':'NROLetra-Regular','version':'Version 0.3','uniqueFontIdentifier':'NRO Letra Regular 0.3'})
+font.setupNameTable({'familyName':'NRO Letra','styleName':'Regular','fullName':'NRO Letra Regular','psName':'NROLetra-Regular','version':'Version 0.4','uniqueFontIdentifier':'NRO Letra Regular 0.4'})
 font.setupOS2(sTypoAscender=920,sTypoDescender=-260,usWinAscent=920,usWinDescent=260,usWeightClass=400)
 font.setupPost()
-font.font['head'].fontRevision = 0.3
+font.font['head'].fontRevision = 0.4
 font.font.recalcTimestamp = False
 font.font['head'].created = font.font['head'].modified = 3847737600
 font.save(destino/'nro-letra.ttf')
