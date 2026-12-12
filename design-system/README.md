@@ -126,7 +126,9 @@ artes da marca entram como data URI, em vez de `<link>` e `<img src>`. É
 duplicação deliberada, e o `build.mjs` existe justamente para que essa
 duplicação nunca saia do lugar.
 
-As fontes (Archivo, Instrument Sans, Instrument Serif e IBM Plex Mono) vêm do
+NRO Serif é o tipo próprio de texto. Os desenhos e o gerador estão em `tipo/serif/`; o TTF variável e o WOFF2 ficam em `assets/v1/` do repositório brand.
+
+As fontes Archivo, Instrument Serif e IBM Plex Mono vêm do
 Google Fonts por `<link>`, e o `build.mjs` mantém esse link igual em todos os
 previews. Se o
 ambiente de renderização bloquear a requisição, a pilha de fallback assume e o

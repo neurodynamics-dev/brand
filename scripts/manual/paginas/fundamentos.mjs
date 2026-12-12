@@ -98,14 +98,14 @@ function cor() {
 /* ---------- tipografia ---------- */
 function tipografia() {
   const corpo =
-    sec('operacional', 'Modo operacional', `<p>O padrão: interfaces, canais digitais e toda a marca. Tudo em <b>Archivo</b> nos títulos e rótulos, <b>Instrument Sans</b> no texto corrido e <b>IBM Plex Mono</b> só em códigos e dados.</p>`
+    sec('operacional', 'Modo operacional', `<p>O padrão: interfaces, canais digitais e toda a marca. Tudo em <b>Archivo</b> nos títulos e rótulos, <b>NRO Serif</b> no texto corrido e <b>IBM Plex Mono</b> só em códigos e dados.</p>`
       + `<div class="m-esp"><small>Archivo, 500 a 700, títulos</small><span class="a">O próximo movimento.</span></div>`
-      + `<div class="m-esp"><small>Instrument Sans, 400 e 500, texto</small><span class="b">Pesquisa e desenvolvimento de ferramentas para a saúde. Clareza, cuidado e precisão em cada decisão.</span></div>`
+      + `<div class="m-esp"><small>NRO Serif, peso variável de 400 a 700</small><span class="b">Pesquisa e desenvolvimento de ferramentas para a saúde. Clareza, cuidado e precisão em cada decisão.</span></div>`
       + `<div class="m-esp"><small>IBM Plex Mono, códigos e dados</small><span class="c">NRO-PUB-002, 1.284, 0,94, ${C('cortex').primary}</span></div>`
       + tabela(['Papel', 'Fonte', 'Especificação'], [
         ['Display e títulos', 'Archivo 600', 'tracking −.025em no display, −.015em nos títulos; display com entrelinha 1,02'],
         ['Rótulos e eyebrows', 'Archivo 600, caixa alta', '9,5 a 11,5px, tracking .12 a .18em (.14em por padrão)'],
-        ['Texto corrido', 'Instrument Sans 400 e 500', '15px, entrelinha 1,65; secundário no mesmo peso, um tom mais claro'],
+        ['Texto corrido', 'NRO Serif 400 e 500', '15px, entrelinha 1,65; secundário no mesmo peso, um tom mais claro'],
         ['Dados e códigos', 'IBM Plex Mono', 'números em tabelas, leituras, hex, códigos de documento'],
         ['Números grandes', 'Archivo 300', 'widgets e quiosques']])
       + `<p>Escala: display <span class="mono" style="font-family:var(--fm)">clamp(40px, 6,8vw, 88px)</span>, h1 <span style="font-family:var(--fm)">clamp(36px, 6vw, 72px)</span>, h2 <span style="font-family:var(--fm)">clamp(26px, 3,8vw, 42px)</span>, texto 15px, pequeno 13,5px, rótulo 11px.</p>`)
@@ -115,7 +115,7 @@ function tipografia() {
     + sec('executivo', 'Modo executivo', `<p>Para ocasiões formais específicas: certificados, relatórios formais, convites, apresentações formais e cartões de visita. <b>Instrument Serif</b>, regular ou itálico e nunca em negrito, para títulos, nomes, numerais e citações; <b>Archivo Light 300</b> no corpo (10,5pt na impressão); Archivo 400 e 500 em rótulos e códigos.</p>`
       + `<div class="m-esp serif"><small>Instrument Serif</small><span class="a">Conhecimento que ganha alcance.</span><span class="b">Uma linguagem editorial para documentos de caráter formal.</span></div>`
       + assimEvite('Certificado, relatório formal, convite, cartão de visita.', 'Interface de produto, redes sociais, canais digitais ou este manual como voz principal.'))
-    + sec('licenca', 'Uso e licença', `<p>Archivo, Instrument Sans, Instrument Serif e IBM Plex Mono vêm do Google Fonts, sob a licença SIL Open Font License. O texto é sempre alinhado à esquerda, nunca justificado (centralizado só em peças específicas, como o certificado clássico).</p>`);
+    + sec('licenca', 'Uso e licença', `<p>NRO Serif é a família de texto da NeuroDynamics. <a href="/propostas/serif/">Experimente o desenho e os pesos</a>. Baixe a <a href="/assets/v1/nro-serif.ttf" download>fonte variável para instalação</a> ou a <a href="/assets/v1/nro-serif.woff2" download>versão web</a>. Archivo, Instrument Serif e IBM Plex Mono vêm do Google Fonts, sob a licença SIL Open Font License. O texto é sempre alinhado à esquerda, nunca justificado (centralizado só em peças específicas, como o certificado clássico).</p>`);
   return pagina(pg(3, { corpo, toc: [['operacional', 'Operacional'], ['hierarquia', 'Hierarquia'], ['mono', 'O papel do mono'], ['executivo', 'Executivo'], ['licenca', 'Licença']] }));
 }
 

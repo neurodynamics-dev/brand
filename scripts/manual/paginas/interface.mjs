@@ -18,7 +18,7 @@ const BASE = `<!doctype html>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Minha tela | NeuroDynamics</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="ds/tokens.css">
 <link rel="stylesheet" href="ds/neuro.css">
 <link rel="stylesheet" href="ds/casca.css"><!-- só se usar o cabeçalho e o rodapé dos sites -->
@@ -45,7 +45,7 @@ function comecar() {
         ['<span style="font-family:var(--fm)">formal.css</span>', 'Só para documentos no modo executivo', baixar('/design-system/formal.css')]]))
     + sec('base', 'Uma página base', `<p>Interfaces são sempre escuras: Void na página, painéis elevados, com o cabeçalho único no alto. Comece por aqui e troque o conteúdo.</p>` + bloco(BASE, 'Copiar página'))
     + sec('tema', 'Tema claro', `<p>Opcional, por escolha de quem usa. Marque o <span style="font-family:var(--fm)">&lt;html data-tema="claro"&gt;</span>: os papéis de cor trocam e os componentes não mudam. O Synapse deixa de ser texto e linha e vira Axon.</p>`)
-    + sec('fontes', 'Fontes', `<p>Archivo, Instrument Sans e IBM Plex Mono vêm do Google Fonts (licença SIL Open Font License). Use o link da página base.</p>`);
+    + sec('fontes', 'Fontes', `<p>O corpo usa NRO Serif, carregada localmente pelo CSS de tokens. Archivo e IBM Plex Mono vêm do Google Fonts (licença SIL Open Font License). Use o link da página base.</p>`);
   return pagina(pg(0, { corpo, toc: [['arquivos', 'Os arquivos'], ['base', 'Página base'], ['tema', 'Tema claro'], ['fontes', 'Fontes']] }));
 }
 
@@ -57,7 +57,7 @@ function regras() {
       'Synapse é raro: foco, o único CTA sólido e marcas pequenas (barra da aba, contador de pendência). Nunca preenchimento de seleção, estado, área grande ou banda de família.',
       'Brilho, desfoque, gradiente, vidro e transparência: só no conjunto primário. As outras famílias são chapadas.',
       'Cores funcionais (Nominal, Caution, Critical, Signal, Idle) só para estados. Nunca identidade ou decoração.',
-      'Archivo em títulos e rótulos, Instrument Sans no texto, Plex Mono só em códigos e dados.',
+      'Archivo em títulos e rótulos, NRO Serif no texto, Plex Mono só em códigos e dados.',
       'Sem formato pílula, sem emoji, sem ponto médio, sem travessão como separador.',
       'Ações utilitárias só com ícone; rótulo sempre visível nos campos.',
       'Alvos de toque de 44px ou mais no celular. Respeite a preferência por movimento reduzido.']))
@@ -69,7 +69,7 @@ function regras() {
     + sec('feedback', 'Feedback', lista(['Toast para confirmação passageira (4,2 s), nunca para uma decisão. Diálogo para decisões. Alerta dentro da página.', 'Estado vazio sempre com uma ação. Esqueleto quando se sabe a forma; giro quando não se sabe.', 'Cor sozinha nunca carrega significado: junte texto ou ícone.']))
     + sec('checklist', 'Checklist de entrega', tabela(['Violação', 'Correção'], [
       ['Synapse em seleção, status, área grande ou banda', 'Seleção quieta (9% e tinta); cor funcional para estado; cor da família na banda'],
-      ['Plex Mono em rótulo, eyebrow, navegação ou título', 'Archivo 600 caixa alta para rótulos; Instrument Sans para texto'],
+      ['Plex Mono em rótulo, eyebrow, navegação ou título', 'Archivo 600 caixa alta para rótulos; NRO Serif para texto'],
       ['Ponto médio, travessão ou barra como separador', 'Vírgula, quebra de linha, vão ou elementos separados'],
       ['Chip, tag ou botão em formato pílula', 'Chip de 6px, tag de 5px, botão de 4px'],
       ['Brilho ou gradiente em cor secundária ou funcional', 'Só o conjunto primário; o resto é chapado'],
@@ -139,7 +139,7 @@ Construa a tela [NOME] para [Portal do Membro | ERP | site], usando o CSS existe
 Ação principal: [VERBO]. Ela recebe o único botão sólido Synapse.
 Template de página: [Lista | Objeto | Fluxo | Painel | Leitura | Ajustes | Área de trabalho].
 
-Regras: modo operacional (Archivo, Instrument Sans, Plex Mono só em dados); interface escura; Synapse só em foco e no CTA; estados com o conjunto funcional; textos em português do Brasil, em caixa de frase; sem emoji, ponto médio ou travessão como separador.
+Regras: modo operacional (Archivo, NRO Serif, Plex Mono só em dados); interface escura; Synapse só em foco e no CTA; estados com o conjunto funcional; textos em português do Brasil, em caixa de frase; sem emoji, ponto médio ou travessão como separador.
 
 Entregue um arquivo HTML que roda sozinho e o resultado do checklist de entrega.`],
   ['corrigir-tela', 'Corrigir uma tela', `Leia o arquivo interface-rules.md do design system da NeuroDynamics.
