@@ -12,6 +12,15 @@ for (const m of MODULOS) {
 const gravar = (rel, html) => { const f = path.join(raiz, rel); mkdirSync(path.dirname(f), { recursive: true }); writeFileSync(f, html); };
 for (const p of paginas) gravar(p.arquivo || (p.rota === '/' ? 'index.html' : `${p.rota.slice(1)}/index.html`), p.html);
 
+// índice da busca da home: título de cada página e as seções do índice dela
+const busca = [];
+for (const p of paginas) {
+  if (!p.titulo || p.arquivo) continue;
+  busca.push({ t: p.titulo, h: p.rota });
+  for (const [id, t] of p.toc || []) busca.push({ t, p: p.titulo, h: `${p.rota}#${id}` });
+}
+gravar('site/busca.json', JSON.stringify(busca));
+
 // endereços antigos continuam funcionando
 const REDIR = { marca: '/fundamentos/marca', cores: '/fundamentos/cor', tipografia: '/fundamentos/tipografia', escrita: '/fundamentos/redacao', elementos: '/fundamentos/elementos', galeria: '/aplicacoes' };
 for (const [de, para] of Object.entries(REDIR)) {

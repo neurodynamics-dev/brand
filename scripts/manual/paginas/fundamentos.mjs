@@ -25,6 +25,7 @@ function marca() {
 }
 
 /* ---------- assinaturas ---------- */
+const PLATAFORMAS = [['brand', 'Brand'], ['studio', 'Studio'], ['soma', 'SOMA'], ['broadcaster', 'Broadcaster'], ['projects', 'Projects'], ['docs', 'Docs'], ['auth', 'Auth'], ['patrimonio', 'Patrimônio']];
 const marcaTile = (img, nome, desc, fundo) => `<div class="m-marca"><div class="pano ${fundo}"><img src="/assets/${img}" alt="${esc(nome)}" loading="lazy"></div><div class="info"><b>${esc(nome)}</b><span>${desc}</span></div></div>`;
 function assinaturas() {
   const corpo =
@@ -40,10 +41,13 @@ function assinaturas() {
     + sec('selo', 'Selo solene', `<p>A onda dentro de uma coroa de louros, para certificados, diplomas e atos oficiais. Axon sobre papel claro, ou branco sobre Cortex.</p>`
       + `<div class="m-marcas">${marcaTile('seal-axon.png', 'Selo Axon', 'Sobre papel claro.', 'claro')}${marcaTile('seal-white.png', 'Selo branco', 'Sobre Cortex.', 'cortex')}</div>`)
     + sec('sting', 'Sting', `<p>Em vídeo, a assinatura é o sting: a logo sobre um fundo limpo, sincronizada a quatro notas de piano, em 7,27 s. Uma vez por vídeo, de preferência no encerramento, sempre o arquivo pronto. Os vídeos e as regras estão em <a href="/aplicacoes/sting">Aplicações, Sting</a>.</p>`)
+    + sec('plataformas', 'Assinaturas de plataforma', `<p>Cada plataforma da equipe assina com o logotipo completo NeuroDynamics® seguido do nome dela, em NRO Letra regular. Em linha quando há largura; em coluna nas telas estreitas. A versão para fundo claro é preta, a para fundo escuro é branca. Oncolink e o site de seleção têm identidade própria e ficam de fora.</p>`
+      + `<div class="i-plats">${PLATAFORMAS.map(([k, n]) => `<article class="i-plat"><div class="i-plat-pre"><img src="/assets/v1/${k}/${k}-linha-fundo-claro.svg" alt="NeuroDynamics ${esc(n)}" loading="lazy"></div><div class="i-plat-pre escuro"><img src="/assets/v1/${k}/${k}-linha-fundo-escuro.svg" alt="" loading="lazy"></div><h3>${esc(n)}</h3><ul class="i-plat-arq">${['linha', 'coluna'].flatMap(v => ['claro', 'escuro'].map(f => `<li><a href="/assets/v1/${k}/${k}-${v}-fundo-${f}.svg" download>${v === 'linha' ? 'Linha' : 'Coluna'}, fundo ${f}</a></li>`)).join('')}</ul></article>`).join('')}</div>`
+      + `<p><a class="btn ghost mini" href="/assets/v1/assinaturas-plataformas.zip" download>Baixar as 32 assinaturas (ZIP, SVG)</a></p>`)
     + sec('colocacao', 'Onde a marca aparece', `<p>O logo não vai em toda página. Em apresentações, aparece só na capa e na contracapa; as páginas de conteúdo levam o rodapé (nome da apresentação, número da página e “Proprietário e confidencial”), sem logo. Uma marca por lugar.</p>`
       + assimEvite('Logo legível, sem texto ou fotografia por baixo.', 'Logo sobre imagem carregada, ou repetido em todas as páginas.')
       + pendente('Tamanho mínimo (em mm e em px) e a unidade da área de proteção ainda não foram definidos pelo responsável pela marca. Sugestão em estudo: usar a altura do ícone quadrado como unidade. Enquanto isso, preserve espaço livre ao redor e confira a leitura no tamanho final.'));
-  return pagina(pg(1, { corpo, toc: [['imagotipo', 'Imagotipo'], ['icone', 'Ícone quadrado'], ['simbolo', 'Símbolo'], ['onda', 'Onda branca'], ['selo', 'Selo solene'], ['sting', 'Sting'], ['colocacao', 'Onde aparece']] }));
+  return pagina(pg(1, { corpo, toc: [['imagotipo', 'Imagotipo'], ['icone', 'Ícone quadrado'], ['simbolo', 'Símbolo'], ['onda', 'Onda branca'], ['selo', 'Selo solene'], ['sting', 'Sting'], ['plataformas', 'Assinaturas de plataforma'], ['colocacao', 'Onde aparece']] }));
 }
 
 /* ---------- cor ---------- */
