@@ -25,4 +25,4 @@ O raio compartilhado de 4 px vem dos campos do login e se aplica a imagens, cont
 
 ## PRs em rascunho
 
-[Auth e ativos compartilhados](https://github.com/neurodynamics-dev/brand/pull/34) · [SOMA](https://github.com/neurodynamics-dev/membro/pull/83) · [Studio](https://github.com/matheusmarcondes1/studio/pull/3) · [Broadcaster](https://github.com/matheusmarcondes1/broadcast-software/pull/4) · [Site](https://github.com/neurodynamics-dev/website/pull/19) · [Projects](https://github.com/neurodynamics-dev/projects/pull/3) · [Docs](https://github.com/neurodynamics-dev/docs/pull/2).
+[Auth e ativos compartilhados](https://github.com/neurodynamics-dev/brand/pull/36) · [SOMA](https://github.com/neurodynamics-dev/membro/pull/83) · [Studio](https://github.com/matheusmarcondes1/studio/pull/3) · [Broadcaster](https://github.com/matheusmarcondes1/broadcast-software/pull/4) · [Site](https://github.com/neurodynamics-dev/website/pull/19) · [Projects](https://github.com/neurodynamics-dev/projects/pull/3) · [Docs](https://github.com/neurodynamics-dev/docs/pull/2).
