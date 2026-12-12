@@ -102,9 +102,12 @@ main:focus{outline:none}
 /* ---------- assinaturas de plataforma ---------- */
 .i-plats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px;margin:var(--s5) 0}
 .i-plat{border-top:1px solid var(--i-linha);padding-top:12px}
-.i-plat-pre{display:flex;align-items:center;justify-content:center;height:88px;padding:0 18px;background:var(--panel);border:1px solid var(--line)}
+.i-plat-pre{display:flex;align-items:center;justify-content:flex-start;height:88px;padding:0 18px;background:var(--panel);border:1px solid var(--line)}
 .i-plat-pre.escuro{background:var(--i-noite);border-color:var(--i-noite);margin-top:6px}
 .i-plat-pre img{max-width:100%;height:22px;width:auto}
 .i-plat h3{margin:12px 0 4px;font-family:var(--fd);font-weight:400;font-size:1.25rem;letter-spacing:-.02em}
 .i-plat-arq{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 12px;font-size:.84rem}
 .i-plat-arq a{display:inline-flex;align-items:center;min-height:40px}
+
+/* Nada centralizado: logos e prévias alinham à esquerda, como o texto. */
+.m-marca .pano{justify-content:flex-start}
