@@ -1,24 +1,38 @@
-import { pagina, esc, EMAIL } from '../layout.mjs';
-const portas = [
-  ['/imprensa', 'Vou citar ou divulgar a NeuroDynamics', 'Textos prontos, logos e como escrever o nome.'],
-  ['/aplicacoes', 'Vou produzir uma peça', 'Documentos, apresentações, redes sociais e crachás, com o modelo certo para cada uso.'],
-  ['/interface', 'Vou construir um site ou sistema', 'Tokens, componentes, padrões de página e prompts para modelos de linguagem.'],
-  ['/fundamentos', 'Quero entender a marca', 'Marcas, cor, tipografia, elementos gráficos e escrita.'],
+import { pagina, esc } from '../layout.mjs';
+
+/* Índice: a capa com uma foto aprovada, a busca e os destinos do manual,
+   tudo na primeira tela. A busca lê /site/busca.json (gerado pelo montar). */
+const destinos = [
+  ['/fundamentos/assinaturas', 'Logos', ['/assets/logo-imagotipo-black.svg', 'Baixar SVG', 'Baixar o imagotipo preto em SVG']],
+  ['/fundamentos/cor', 'Cores'],
+  ['/fundamentos/tipografia', 'Tipografia'],
+  ['/fundamentos/assinaturas#plataformas', 'Assinaturas'],
+  ['/fundamentos/elementos', 'Elementos'],
+  ['/fundamentos/redacao', 'Escrita'],
+  ['/aplicacoes', 'Aplicações'],
+  ['/fotos', 'Fotos'],
+  ['/downloads', 'Downloads'],
+  ['/interface', 'Interface'],
+  ['/imprensa', 'Imprensa'],
+  ['/fundamentos', 'Todos os fundamentos'],
 ];
-const rapidos = [
-  ['/assets/logo-imagotipo-white.png', 'Imagotipo branco', 'PNG, para fundos escuros'],
-  ['/assets/logo-imagotipo-black.png', 'Imagotipo preto', 'PNG, para fundos claros'],
-  ['/design-system/tokens.css', 'Tokens CSS', 'Cores, tipo, espaço e forma'],
-  ['/design-system/neuro.css', 'Componentes CSS', 'Para interfaces escuras'],
-  ['/downloads', 'Todos os downloads', 'Logos, wallpapers, modelos'],
-];
+
 export default function () {
-  const hero = `<header class="m-hero"><div class="m-wrap"><span class="eyebrow">Manual da marca</span><h1>O que você veio fazer?</h1>
-    <p class="m-lead">A NeuroDynamics desenvolve ferramentas de tecnologia para a saúde, no LABBIO, Escola de Engenharia da UFMG. Escolha o caminho e encontre regras, exemplos e arquivos.</p></div></header>`;
-  const corpo = `<div class="m-portas">${portas.map(([h, t, d], i) => `<a class="m-porta" href="${h}"><span class="n">0${i + 1}</span><h2>${esc(t)}</h2><p>${esc(d)}</p><span class="seta">Abrir →</span></a>`).join('')}</div>
-    <section class="m-sec" id="rapidos"><h2>Downloads rápidos</h2><div class="m-rapidos">${rapidos.map(([h, t, d]) => `<a class="m-tile" href="${h}"${/\.(png|css)$/.test(h) ? ' download' : ''}><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div></section>
-    <section class="m-sec" id="versao"><h2>Versão e aprovação</h2>
-      <p>Manual versão 3, outubro de 2026. Fala em português; as seções de imprensa trazem também inglês e francês.</p>
-      <aside class="m-pend"><b>Pendente</b><p>Quem aprova peças novas e o fluxo de aprovação ainda dependem do responsável pela marca. Enquanto isso, fale com <a href="mailto:${EMAIL}">${EMAIL}</a>.</p></aside></section>`;
-  return pagina({ rota: '/', titulo: 'Manual da marca', descricao: 'Tudo para usar a marca NeuroDynamics com segurança: imprensa, peças, interfaces e fundamentos.', hero, corpo });
+  const itens = destinos.map(([h, t, baixar]) => baixar
+    ? `<div class="i-dest i-dest-duplo" data-busca="${esc(t)}"><a href="${h}">${esc(t)}</a><a class="i-baixar" href="${baixar[0]}" download aria-label="${esc(baixar[2])}">${esc(baixar[1])} <span aria-hidden="true">↓</span></a></div>`
+    : `<a class="i-dest" href="${h}" data-busca="${esc(t)}">${esc(t)}<span aria-hidden="true">→</span></a>`).join('');
+  const hero = `<div class="i-wrap i-home">
+  <section class="i-capa" aria-labelledby="i-titulo">
+    <div class="i-capa-tx"><h1 id="i-titulo">Manual da marca</h1>
+      <p>Regras, arquivos e exemplos para usar a marca NeuroDynamics.</p>
+      <a class="i-capa-link" href="/fundamentos/assinaturas#plataformas">Ver assinaturas <span aria-hidden="true">→</span></a></div>
+    <div class="i-capa-foto"><img src="/downloads/banco/hero-eeg-perfil.jpg" alt="Pessoa de perfil com a touca de EEG acesa, em fundo escuro" width="1920" height="1080" fetchpriority="high"></div>
+  </section>
+  <div class="i-busca" role="search"><label for="i-q" class="i-sr">Buscar no manual</label>
+    <input id="i-q" type="search" placeholder="Buscar no manual" autocomplete="off" spellcheck="false" aria-controls="i-res" aria-describedby="i-dica"><kbd id="i-dica" aria-label="Atalho: barra">/</kbd></div>
+  <nav class="i-destinos" id="i-destinos" aria-label="Destinos do manual">${itens}</nav>
+  <ol class="i-res" id="i-res" hidden></ol>
+  <p class="i-vazio" id="i-vazio" role="status" aria-live="polite"></p>
+</div>`;
+  return pagina({ rota: '/', titulo: 'Manual da marca', descricao: 'Regras, arquivos e exemplos para usar a marca NeuroDynamics: logos, cores, tipografia, assinaturas, aplicações e downloads.', hero, corpo: '', classe: 'i-pg-home' });
 }

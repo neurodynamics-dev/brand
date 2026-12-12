@@ -48,3 +48,38 @@
   var limpar = document.getElementById('m-limpar'); if (limpar) limpar.addEventListener('click', function () { ativo = {}; if (busca) busca.value = ''; $$('[data-grupo]').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); aplicar(); });
   aplicar();
 })();
+
+/* Índice da home: busca no manual (títulos e seções), atalho "/" e Escape. */
+(function () {
+  var q = document.getElementById('i-q'); if (!q) return;
+  var dest = document.getElementById('i-destinos'), res = document.getElementById('i-res'), vazio = document.getElementById('i-vazio');
+  var base = [], pronto = false;
+  var norm = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); };
+  var carregar = function () {
+    if (pronto) return Promise.resolve();
+    return fetch('/site/busca.json').then(function (r) { return r.json(); }).then(function (j) { base = j; pronto = true; }).catch(function () { pronto = true; });
+  };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var filtrar = function () {
+    var t = norm(q.value);
+    if (!t) { dest.hidden = false; res.hidden = true; res.innerHTML = ''; vazio.textContent = ''; return; }
+    var termos = t.split(/\s+/);
+    var achou = base.filter(function (x) { var alvo = norm(x.t + ' ' + (x.p || '')); return termos.every(function (w) { return alvo.indexOf(w) > -1; }); })
+      .sort(function (a, b) { return (norm(a.t).indexOf(termos[0]) === 0 ? 0 : 1) - (norm(b.t).indexOf(termos[0]) === 0 ? 0 : 1) || (a.p ? 1 : 0) - (b.p ? 1 : 0); })
+      .slice(0, 16);
+    dest.hidden = true; res.hidden = !achou.length;
+    res.innerHTML = achou.map(function (x) { return '<li><a href="' + esc(x.h) + '"><span>' + esc(x.t) + (x.p ? '<small>' + esc(x.p) + '</small>' : '') + '</span><span aria-hidden="true">→</span></a></li>'; }).join('');
+    vazio.textContent = achou.length ? achou.length + (achou.length === 1 ? ' resultado' : ' resultados') : 'Nada encontrado. Tente outra palavra ou abra Downloads.';
+  };
+  q.addEventListener('focus', carregar);
+  q.addEventListener('input', function () { carregar().then(filtrar); });
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { q.value = ''; filtrar(); }
+    if (e.key === 'Enter') { var a = res.querySelector('a'); if (a && !res.hidden) { e.preventDefault(); location.href = a.getAttribute('href'); } }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    var el = document.activeElement; if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+    e.preventDefault(); q.focus();
+  });
+})();
