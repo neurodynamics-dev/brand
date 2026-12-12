@@ -53,7 +53,7 @@ function comecar() {
 function regras() {
   const corpo =
     sec('naonegociavel', 'O que não se negocia', lista([
-      'Void na página, Painel nos cartões; cartões com borda de 1px e raio de 18px. Sem sombra para elevar.',
+      'Void na página, Painel nos cartões; cartões com borda de 1px e raio de 4px. Sem sombra para elevar.',
       'Synapse é raro: foco, o único CTA sólido e marcas pequenas (barra da aba, contador de pendência). Nunca preenchimento de seleção, estado, área grande ou banda de família.',
       'Brilho, desfoque, gradiente, vidro e transparência: só no conjunto primário. As outras famílias são chapadas.',
       'Cores funcionais (Nominal, Caution, Critical, Signal, Idle) só para estados. Nunca identidade ou decoração.',
@@ -71,7 +71,7 @@ function regras() {
       ['Synapse em seleção, status, área grande ou banda', 'Seleção quieta (9% e tinta); cor funcional para estado; cor da família na banda'],
       ['Plex Mono em rótulo, eyebrow, navegação ou título', 'Archivo 600 caixa alta para rótulos; Instrument Sans para texto'],
       ['Ponto médio, travessão ou barra como separador', 'Vírgula, quebra de linha, vão ou elementos separados'],
-      ['Chip, tag ou botão em formato pílula', 'Chip de 6px, tag de 5px, botão de 11px'],
+      ['Chip, tag ou botão em formato pílula', 'Chip de 6px, tag de 5px, botão de 4px'],
       ['Brilho ou gradiente em cor secundária ou funcional', 'Só o conjunto primário; o resto é chapado'],
       ['Duas famílias de matiz numa superfície', 'Uma família mais neutros'],
       ['Hex, raio ou fonte escritos à mão', 'Token (var(--axon), var(--r), var(--fd))'],
@@ -100,7 +100,7 @@ function componentes() {
       + par('Segmentado', `<div class="seg" role="group" aria-label="Situação"><button class="on" aria-pressed="true">Todos</button><button aria-pressed="false">Publicados</button><button aria-pressed="false">Arquivados</button></div>`, `<div class="seg" role="group" aria-label="Situação">\n  <button class="on" aria-pressed="true">Todos</button>\n  <button aria-pressed="false">Publicados</button>\n</div>`))
     + sec('status', 'Chips, pills e alertas', par('Chip e pills', `<span class="chip on">Escolhido</span><span class="chip">Opção</span><span class="pill p-ok"><span class="dt dt-ok"></span>Ativo</span><span class="pill p-warn"><span class="dt dt-warn"></span>Pendente</span>`, `<span class="chip on">Escolhido</span>\n<span class="pill p-ok"><span class="dt dt-ok"></span>Ativo</span>`)
       + par('Alerta', `<div class="alerta a-vital"><span class="ic" aria-hidden="true">✓</span><div><b>Reporte enviado</b><p>As publicações entram no feed da equipe.</p></div></div>`, `<div class="alerta a-vital">\n  <span class="ic" aria-hidden="true">✓</span>\n  <div><b>Reporte enviado</b><p>As publicações entram no feed.</p></div>\n</div>`))
-    + sec('superficies', 'Cartão, métrica e banda', par('Cartão', `<div class="card" style="min-width:260px"><h3>Atividade</h3><p class="muted">Borda de 1px, raio de 18px.</p></div>`, `<div class="card">\n  <h3>Atividade</h3>\n  <p>Borda de 1px, raio de 18px.</p>\n</div>`)
+    + sec('superficies', 'Cartão, métrica e banda', par('Cartão', `<div class="card" style="min-width:260px"><h3>Atividade</h3><p class="muted">Borda de 1px, raio de 4px.</p></div>`, `<div class="card">\n  <h3>Atividade</h3>\n  <p>Borda de 1px, raio de 4px.</p>\n</div>`)
       + par('Métrica', `<div class="metricas"><div class="metrica"><span class="rot">Membros ativos</span><span class="val">42</span></div><div class="metrica"><span class="rot">Presença média</span><span class="val">0,94</span></div></div>`, `<div class="metrica">\n  <span class="rot">Membros ativos</span>\n  <span class="val">42</span>\n</div>`))
     + sec('feedback', 'Vazio e esqueleto', par('Estado vazio, com ação', `<div class="vazio" style="flex:1;min-width:260px"><p>Nenhuma atividade com esse filtro.</p><button class="btn ghost mini">Limpar filtros</button></div>`, `<div class="vazio">\n  <p>Nenhuma atividade com esse filtro.</p>\n  <button class="btn ghost mini">Limpar filtros</button>\n</div>`))
     + sec('mais', 'E o resto', `<p>Também existem Diálogo, Toast, Progresso, Tabela de dados, Barras, Widget, Menu lateral e o cabeçalho único de tela. Eles estão no CSS (<span style="font-family:var(--fm)">neuro.css</span>) e nos cartões de referência do design system.</p>`);

@@ -123,10 +123,10 @@ function tipografia() {
 function elementos() {
   const corpo =
     sec('fundo', 'Fundo expressivo', `<p>Void na página, Painel nos cartões. A grade técnica de fundo e o blob de Cortex e Axon dão profundidade a superfícies do conjunto primário: cabeçalho, quiosque, capa. Brilho, desfoque e gradiente só em Cortex.</p>`)
-    + sec('superficie', 'Superfície', `<p>Borda de 1px, raio de 18px e preenchimento de 3% de branco. Sem sombra decorativa para elevar cartões: a elevação é borda e superfície.</p>`
+    + sec('superficie', 'Superfície', `<p>Borda de 1px, raio de 4px e preenchimento de 3% de branco. Sem sombra decorativa para elevar cartões: a elevação é borda e superfície.</p>`
       + assimEvite('Cartão com borda de 1px sobre o Void.', 'Sombra pesada para “levantar” o cartão.'))
     + sec('banda', 'Banda de família', `<p>Uma família por banda, botão na mesma família, ícone grande e discreto na borda direita, por trás do texto. Nunca em Synapse. Só onde o conjunto primário não está em uso.</p>`)
-    + sec('formas', 'Formas', tabela(['Elemento', 'Raio'], [['Botões e campos', '11px'], ['Cartões (base)', '18px'], ['Bandas e painéis grandes', '24px'], ['Chips', '6px, cerca de 26px de altura'], ['Pills de status e tags', '5px'], ['Contadores', '4px'], ['Registro formal', '2px']]) + `<p>Não existe formato pílula: nada interativo é uma pílula. Avatares e blobs podem ser círculos.</p>`
+    + sec('formas', 'Formas', tabela(['Elemento', 'Raio'], [['Imagens, botões e campos', '4px'], ['Cartões, widgets, bandas e painéis', '4px'], ['Chips', '6px, cerca de 26px de altura'], ['Pills de status e tags', '5px'], ['Contadores', '4px'], ['Registro formal', '2px']]) + `<p>Não existe formato pílula: nada interativo é uma pílula. Avatares e blobs podem ser círculos.</p>`
       + assimEvite('Seleção neutra, texto legível, foco em Synapse.', 'Todos os controles preenchidos em Synapse.'))
     + sec('padroes', 'Padrões', `<p>Rede, ondas, circuito e pulso transformam a linguagem neural em fundos. Cada um existe em desktop, celular, tablet e videochamada (veja em <a href="/downloads">Downloads</a>).</p>`
       + grade(['mesh:Rede', 'waves:Ondas', 'circuit:Circuito', 'pulse:Pulso'].map(x => { const [k, n] = x.split(':'); return `<figure class="m-fig"><img src="/assets/manual/wall-${k}.jpg" alt="Padrão ${n}" loading="lazy"><figcaption>${n}</figcaption></figure>`; })))
@@ -134,7 +134,7 @@ function elementos() {
       'Texto à esquerda, números à direita, em mono. Linhas a 8%, cabeçalho a 16%, sem zebra.',
       'Um gráfico usa uma família. Barras de proporção usam os quatro tons dela.',
       'Comparações curtas em traços discretos (1,5px de traço e 4,5px de vão, pontas retas), nunca preenchimentos arredondados que viram elipses.',
-      'Fotografia retangular, ou com raio de 18px, sem filtros. Em peças formais, só fotos fornecidas; sem duotone nem recorte ornamental.'])
+      'Fotografia na interface com raio de 4px, sem filtros. Em peças formais, só fotos fornecidas; sem duotone nem recorte ornamental.'])
       + `<p>Movimento: de 0,15 a 0,25 segundo, sem quique. A preferência por movimento reduzido sempre prevalece.</p>`);
   return pagina(pg(4, { corpo, toc: [['fundo', 'Fundo'], ['superficie', 'Superfície'], ['banda', 'Banda'], ['formas', 'Formas'], ['padroes', 'Padrões'], ['dados', 'Dados e imagens']] }));
 }

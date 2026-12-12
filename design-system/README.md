@@ -8,6 +8,10 @@ que o Claude consulta quando gera qualquer interface para a equipe.
 Não substitui a página de brand: ela continua sendo a referência pública e a
 central de assets. Isto aqui é a versão que a ferramenta lê.
 
+### Cantos de superfícies
+
+O raio padrão de imagens, miniaturas, cartões, widgets, campos e seus contornos é **4 px**. Use `var(--r)` nas plataformas com o design system e `var(--nd-radius-surface)` no pacote de identidade v1. Imagens dentro de um cartão podem herdar o recorte do contêiner. Avatares circulares, símbolos de marca e marcas de escala mantêm sua geometria.
+
 ## O que tem dentro
 
 ```
