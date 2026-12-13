@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NRO Serif · Prova tipográfica</title>
+<style>
+@font-face{font-family:"NRO Serif";src:url("../../assets/v1/nro-serif.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{--papel:#efebe3;--tinta:#211c18;--regua:#b9afa5;--foco:#00594f;--editorial:"NRO Serif",Georgia,serif;--ui:system-ui,sans-serif;--raio:4px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--editorial)}
+main{max-width:75rem;margin:auto;padding:clamp(1.25rem,5vw,5rem)}
+header,footer,.controles,.legenda{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{border-bottom:1px solid var(--regua);padding-bottom:1rem}
+h1{font:500 1.05rem var(--ui);margin:0}
+a{color:inherit;text-underline-offset:.2em}
+header a,label,output,.legenda,footer{font:400 .875rem/1.4 var(--ui)}
+a,button{display:inline-flex;align-items:center;min-height:44px}
+.amostra{margin:.26em 0 .28em;font-size:clamp(4.9rem,16vw,13rem);line-height:1.08;letter-spacing:0;font-weight:var(--peso,400);overflow-wrap:anywhere}
+.controles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:46rem;gap:1.5rem;margin-bottom:2.2rem}
+label span,.legenda{display:block;margin-bottom:.4rem}
+input[type=text]{width:100%;height:44px;font:inherit;border:1px solid var(--regua);border-radius:var(--raio);background:transparent;color:inherit;padding:0 .7rem}
+input[type=range]{width:100%;height:44px;accent-color:var(--tinta);margin:0}
+:focus-visible{outline:2px solid var(--foco);outline-offset:3px}
+.linhas{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem 3rem;border-block:1px solid var(--regua);padding:1.6rem 0}
+.linhas p{margin:.35em 0 0;font-weight:var(--peso,400)}
+.corpo{font-size:1.25rem;line-height:1.45;max-width:35ch}
+.alfabeto{font-size:clamp(1.35rem,2.45vw,2rem);line-height:1.28;overflow-wrap:anywhere}
+footer{margin-top:1rem}
+@media(max-width:42rem){.linhas,.controles{grid-template-columns:1fr}.controles{gap:.6rem}.linhas{gap:1.4rem}}
+</style>
+<main>
+<header><h1>NRO Serif</h1><a href="../../assets/v1/nro-serif.ttf" download>Baixar a fonte TTF</a></header>
+<p class="amostra" id="amostra" lang="en">Shape</p>
+<div class="controles">
+<label><span>Texto da prova</span><input id="texto" type="text" maxlength="80" value="Shape"></label>
+<label><span>Peso <output for="peso" id="valor">400</output></span><input id="peso" type="range" min="400" max="700" step="1" value="400"></label>
+</div>
+<section class="linhas" aria-label="Provas de leitura">
+<div><span class="legenda">Texto corrido</span><p class="corpo">A forma de uma letra muda com a escala. Em “pesquisa”, o olho acompanha o ritmo das curvas. Em “direção”, a cedilha e o til pedem seu próprio espaço.</p></div>
+<div><span class="legenda">Caracteres</span><p class="alfabeto">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 · ação · cœur · forêt</p></div>
+</section>
+<footer><span>NeuroDynamics · Tipografia</span><a href="../../assets/v1/nro-serif.woff2" download>Baixar a fonte web</a></footer>
+</main>
+<script>
+const texto=document.querySelector('#texto'), peso=document.querySelector('#peso');
+texto.addEventListener('input',()=>{document.querySelector('#amostra').textContent=texto.value;});
+peso.addEventListener('input',()=>{document.documentElement.style.setProperty('--peso',peso.value);document.querySelector('#valor').value=peso.value;});
+</script></html>

@@ -102,14 +102,14 @@ function cor() {
 /* ---------- tipografia ---------- */
 function tipografia() {
   const corpo =
-    sec('operacional', 'Modo operacional', `<p>O padrão: interfaces, canais digitais e toda a marca. Tudo em <b>Archivo</b> nos títulos e rótulos, <b>Instrument Sans</b> no texto corrido e <b>IBM Plex Mono</b> só em códigos e dados.</p>`
+    sec('operacional', 'Modo operacional', `<p>O padrão: interfaces, canais digitais e toda a marca. Tudo em <b>Archivo</b> nos títulos e rótulos, <b>NRO Serif</b> no texto corrido e <b>IBM Plex Mono</b> só em códigos e dados.</p>`
       + `<div class="m-esp"><small>Archivo, 500 a 700, títulos</small><span class="a">O próximo movimento.</span></div>`
-      + `<div class="m-esp"><small>Instrument Sans, 400 e 500, texto</small><span class="b">Pesquisa e desenvolvimento de ferramentas para a saúde. Clareza, cuidado e precisão em cada decisão.</span></div>`
+      + `<div class="m-esp"><small>NRO Serif, peso variável de 400 a 700</small><span class="b">Pesquisa e desenvolvimento de ferramentas para a saúde. Clareza, cuidado e precisão em cada decisão.</span></div>`
       + `<div class="m-esp"><small>IBM Plex Mono, códigos e dados</small><span class="c">NRO-PUB-002, 1.284, 0,94, ${C('cortex').primary}</span></div>`
       + tabela(['Papel', 'Fonte', 'Especificação'], [
         ['Display e títulos', 'Archivo 600', 'tracking −.025em no display, −.015em nos títulos; display com entrelinha 1,02'],
         ['Rótulos e eyebrows', 'Archivo 600, caixa alta', '9,5 a 11,5px, tracking .12 a .18em (.14em por padrão)'],
-        ['Texto corrido', 'Instrument Sans 400 e 500', '15px, entrelinha 1,65; secundário no mesmo peso, um tom mais claro'],
+        ['Texto corrido', 'NRO Serif 400 e 500', '15px, entrelinha 1,65; secundário no mesmo peso, um tom mais claro'],
         ['Dados e códigos', 'IBM Plex Mono', 'números em tabelas, leituras, hex, códigos de documento'],
         ['Números grandes', 'Archivo 300', 'widgets e quiosques']])
       + `<p>Escala: display <span class="mono" style="font-family:var(--fm)">clamp(40px, 6,8vw, 88px)</span>, h1 <span style="font-family:var(--fm)">clamp(36px, 6vw, 72px)</span>, h2 <span style="font-family:var(--fm)">clamp(26px, 3,8vw, 42px)</span>, texto 15px, pequeno 13,5px, rótulo 11px.</p>`)
@@ -119,7 +119,7 @@ function tipografia() {
     + sec('executivo', 'Modo executivo', `<p>Para ocasiões formais específicas: certificados, relatórios formais, convites, apresentações formais e cartões de visita. <b>Instrument Serif</b>, regular ou itálico e nunca em negrito, para títulos, nomes, numerais e citações; <b>Archivo Light 300</b> no corpo (10,5pt na impressão); Archivo 400 e 500 em rótulos e códigos.</p>`
       + `<div class="m-esp serif"><small>Instrument Serif</small><span class="a">Conhecimento que ganha alcance.</span><span class="b">Uma linguagem editorial para documentos de caráter formal.</span></div>`
       + assimEvite('Certificado, relatório formal, convite, cartão de visita.', 'Interface de produto, redes sociais, canais digitais ou este manual como voz principal.'))
-    + sec('licenca', 'Uso e licença', `<p>Archivo, Instrument Sans, Instrument Serif e IBM Plex Mono vêm do Google Fonts, sob a licença SIL Open Font License. O texto é sempre alinhado à esquerda, nunca justificado (centralizado só em peças específicas, como o certificado clássico).</p>`);
+    + sec('licenca', 'Uso e licença', `<p>NRO Serif é a família de texto da NeuroDynamics. <a href="/propostas/serif/">Experimente o desenho e os pesos</a>. Baixe a <a href="/assets/v1/nro-serif.ttf" download>fonte variável para instalação</a> ou a <a href="/assets/v1/nro-serif.woff2" download>versão web</a>. Archivo, Instrument Serif e IBM Plex Mono vêm do Google Fonts, sob a licença SIL Open Font License. O texto é sempre alinhado à esquerda, nunca justificado (centralizado só em peças específicas, como o certificado clássico).</p>`);
   return pagina(pg(3, { corpo, toc: [['operacional', 'Operacional'], ['hierarquia', 'Hierarquia'], ['mono', 'O papel do mono'], ['executivo', 'Executivo'], ['licenca', 'Licença']] }));
 }
 
@@ -127,10 +127,10 @@ function tipografia() {
 function elementos() {
   const corpo =
     sec('fundo', 'Fundo expressivo', `<p>Void na página, Painel nos cartões. A grade técnica de fundo e o blob de Cortex e Axon dão profundidade a superfícies do conjunto primário: cabeçalho, quiosque, capa. Brilho, desfoque e gradiente só em Cortex.</p>`)
-    + sec('superficie', 'Superfície', `<p>Borda de 1px, raio de 18px e preenchimento de 3% de branco. Sem sombra decorativa para elevar cartões: a elevação é borda e superfície.</p>`
+    + sec('superficie', 'Superfície', `<p>Borda de 1px, raio de 4px e preenchimento de 3% de branco. Sem sombra decorativa para elevar cartões: a elevação é borda e superfície.</p>`
       + assimEvite('Cartão com borda de 1px sobre o Void.', 'Sombra pesada para “levantar” o cartão.'))
     + sec('banda', 'Banda de família', `<p>Uma família por banda, botão na mesma família, ícone grande e discreto na borda direita, por trás do texto. Nunca em Synapse. Só onde o conjunto primário não está em uso.</p>`)
-    + sec('formas', 'Formas', tabela(['Elemento', 'Raio'], [['Botões e campos', '11px'], ['Cartões (base)', '18px'], ['Bandas e painéis grandes', '24px'], ['Chips', '6px, cerca de 26px de altura'], ['Pills de status e tags', '5px'], ['Contadores', '4px'], ['Registro formal', '2px']]) + `<p>Não existe formato pílula: nada interativo é uma pílula. Avatares e blobs podem ser círculos.</p>`
+    + sec('formas', 'Formas', tabela(['Elemento', 'Raio'], [['Imagens, botões e campos', '4px'], ['Cartões, widgets, bandas e painéis', '4px'], ['Chips', '6px, cerca de 26px de altura'], ['Pills de status e tags', '5px'], ['Contadores', '4px'], ['Registro formal', '2px']]) + `<p>Não existe formato pílula: nada interativo é uma pílula. Avatares e blobs podem ser círculos.</p>`
       + assimEvite('Seleção neutra, texto legível, foco em Synapse.', 'Todos os controles preenchidos em Synapse.'))
     + sec('padroes', 'Padrões', `<p>Rede, ondas, circuito e pulso transformam a linguagem neural em fundos. Cada um existe em desktop, celular, tablet e videochamada (veja em <a href="/downloads">Downloads</a>).</p>`
       + grade(['mesh:Rede', 'waves:Ondas', 'circuit:Circuito', 'pulse:Pulso'].map(x => { const [k, n] = x.split(':'); return `<figure class="m-fig"><img src="/assets/manual/wall-${k}.jpg" alt="Padrão ${n}" loading="lazy"><figcaption>${n}</figcaption></figure>`; })))
@@ -138,7 +138,7 @@ function elementos() {
       'Texto à esquerda, números à direita, em mono. Linhas a 8%, cabeçalho a 16%, sem zebra.',
       'Um gráfico usa uma família. Barras de proporção usam os quatro tons dela.',
       'Comparações curtas em traços discretos (1,5px de traço e 4,5px de vão, pontas retas), nunca preenchimentos arredondados que viram elipses.',
-      'Fotografia retangular, ou com raio de 18px, sem filtros. Em peças formais, só fotos fornecidas; sem duotone nem recorte ornamental.'])
+      'Fotografia na interface com raio de 4px, sem filtros. Em peças formais, só fotos fornecidas; sem duotone nem recorte ornamental.'])
       + `<p>Movimento: de 0,15 a 0,25 segundo, sem quique. A preferência por movimento reduzido sempre prevalece.</p>`);
   return pagina(pg(4, { corpo, toc: [['fundo', 'Fundo'], ['superficie', 'Superfície'], ['banda', 'Banda'], ['formas', 'Formas'], ['padroes', 'Padrões'], ['dados', 'Dados e imagens']] }));
 }

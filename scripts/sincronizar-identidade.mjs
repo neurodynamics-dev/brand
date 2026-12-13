@@ -22,7 +22,7 @@ for (const [pasta, perfil] of destinos) {
   const destino = resolve(raiz, pasta, 'identidade/v1');
   const arquivos = perfil === 'desktop' ? [] : readdirSync(join(origem, perfil)).map(nome => [join(origem, perfil, nome), nome]);
   if (pasta !== '../selecao') {
-    for (const nome of ['identity.css', 'logo.svg', 'nro-letra.woff2']) arquivos.push([join(origem, nome), nome]);
+    for (const nome of ['identity.css', 'logo.svg', 'nro-letra.woff2', 'nro-serif.woff2']) arquivos.push([join(origem, nome), nome]);
   }
   const assinatura = assinaturas[pasta];
   if (assinatura) {
@@ -40,3 +40,9 @@ for (const [pasta, perfil] of destinos) {
     else if (!readFileSync(de).equals(readFileSync(para))) throw new Error('Cópia divergente: ' + para);
   }
 }
+
+const android = resolve(raiz, '../broadcast-software/android/app/src/main/res/font/nro_serif.ttf');
+const corpo = join(origem, 'nro-serif.ttf');
+if (conferir) {
+  if (!readFileSync(corpo).equals(readFileSync(android))) throw new Error('Cópia divergente: ' + android);
+} else copyFileSync(corpo, android);

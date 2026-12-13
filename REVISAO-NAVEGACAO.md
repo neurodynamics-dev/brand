@@ -17,6 +17,12 @@ O recorte desta rodada cobre o início do SOMA, a navegação e a busca do Studi
 
 Os cenários de membro e Studio usaram as bases simuladas dos próprios repositórios. O Broadcaster usou o simulador local. A interface de controle em um aparelho físico e a operação em transmissão real ainda precisam de validação. As três interfaces foram conferidas em 320, 390, 1440 e 1920 px. A NRO Letra aprovada foi sincronizada também nas cópias do site, Projects e Docs. A decisão sobre o desenho das páginas dessas plataformas fica para a rodada correspondente.
 
+## Tipografia, cantos e medidores de áudio
+
+A NRO Serif substitui a Instrument Sans no texto das interfaces desta rodada. Os contornos originais cobrem 293 caracteres e os pesos de 400 a 700. A prova permite digitar uma frase e variar o peso. A conferência no navegador verificou a fonte efetivamente renderizada no site, Brand, proposta de Auth, SOMA, Studio, Broadcaster, Projects e Docs, incluindo a largura de 320 px. O Android recebeu o arquivo TrueType. A compilação nativa ficou pendente porque o download do Gradle não estava disponível. [Abrir a prova](propostas/serif/index.html)
+
+O raio compartilhado de 4 px vem dos campos do login e se aplica a imagens, contornos e painéis. No Broadcaster, os medidores de áudio usam traços e mantêm o indicador de pico separado. A verificação com áudio simulado cobriu silêncio e níveis distintos nos canais esquerdo e direito.
+
 ## PRs em rascunho
 
-[Auth e ativos compartilhados](https://github.com/neurodynamics-dev/brand/pull/34) · [SOMA](https://github.com/neurodynamics-dev/membro/pull/83) · [Studio](https://github.com/matheusmarcondes1/studio/pull/3) · [Broadcaster](https://github.com/matheusmarcondes1/broadcast-software/pull/4) · [Site](https://github.com/neurodynamics-dev/website/pull/19) · [Projects](https://github.com/neurodynamics-dev/projects/pull/3) · [Docs](https://github.com/neurodynamics-dev/docs/pull/2).
+[Auth e ativos compartilhados](https://github.com/neurodynamics-dev/brand/pull/36) · [SOMA](https://github.com/neurodynamics-dev/membro/pull/83) · [Studio](https://github.com/matheusmarcondes1/studio/pull/3) · [Broadcaster](https://github.com/matheusmarcondes1/broadcast-software/pull/4) · [Site](https://github.com/neurodynamics-dev/website/pull/19) · [Projects](https://github.com/neurodynamics-dev/projects/pull/3) · [Docs](https://github.com/neurodynamics-dev/docs/pull/2).

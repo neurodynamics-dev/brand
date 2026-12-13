@@ -1,3 +1,4 @@
 /* Webfonts from Google Fonts. Archivo 300 to 700 and IBM Plex Mono come from the brand.
-   Instrument Serif is the formal display serif (headlines, names, quotes). Instrument Sans is the primary set body text. */
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap');
+   Instrument Serif is the formal display serif (headlines, names, quotes). NRO Serif is the primary set body text. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
+@font-face { font-family: "NRO Serif"; src: url(../../../assets/v1/nro-serif.woff2) format("woff2"); font-style: normal; font-weight: 400 700; font-display: swap; }

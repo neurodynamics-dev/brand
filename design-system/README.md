@@ -8,6 +8,10 @@ que o Claude consulta quando gera qualquer interface para a equipe.
 Não substitui a página de brand: ela continua sendo a referência pública e a
 central de assets. Isto aqui é a versão que a ferramenta lê.
 
+### Cantos de superfícies
+
+O raio padrão de imagens, miniaturas, cartões, widgets, campos e seus contornos é **4 px**. Use `var(--r)` nas plataformas com o design system e `var(--nd-radius-surface)` no pacote de identidade v1. Imagens dentro de um cartão podem herdar o recorte do contêiner. Avatares circulares, símbolos de marca e marcas de escala mantêm sua geometria.
+
 ## O que tem dentro
 
 ```
@@ -122,7 +126,9 @@ artes da marca entram como data URI, em vez de `<link>` e `<img src>`. É
 duplicação deliberada, e o `build.mjs` existe justamente para que essa
 duplicação nunca saia do lugar.
 
-As fontes (Archivo, Instrument Sans, Instrument Serif e IBM Plex Mono) vêm do
+NRO Serif é o tipo próprio de texto. Os desenhos e o gerador estão em `tipo/serif/`; o TTF variável e o WOFF2 ficam em `assets/v1/` do repositório brand.
+
+As fontes Archivo, Instrument Serif e IBM Plex Mono vêm do
 Google Fonts por `<link>`, e o `build.mjs` mantém esse link igual em todos os
 previews. Se o
 ambiente de renderização bloquear a requisição, a pilha de fallback assume e o
