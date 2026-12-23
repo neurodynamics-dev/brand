@@ -1,0 +1,260 @@
+{
+ "rotas": {
+  "membro": [
+   "/",
+   "/agenda",
+   "/agenda/mes",
+   "/agenda/novo",
+   "/agenda/config",
+   "/atividades",
+   "/okrs",
+   "/projetos",
+   "/projetos/novo",
+   "/projetos/trabalhos",
+   "/projetos/alocacao",
+   "/arquivos",
+   "/arquivos/visao",
+   "/arquivos/templates",
+   "/arquivos/revisoes",
+   "/arquivos/config",
+   "/patrimonio",
+   "/patrimonio/novo",
+   "/patrimonio/etiquetas",
+   "/studio",
+   "/studio/calendario",
+   "/studio/ideias",
+   "/studio/criar",
+   "/studio/modelos",
+   "/marca",
+   "/marca/assinatura",
+   "/equipe",
+   "/equipe/quadro",
+   "/equipe/4",
+   "/equipe/presenca",
+   "/equipe/feed",
+   "/equipe/reporte",
+   "/treinamentos",
+   "/treinamentos/todos",
+   "/treinamentos/certificados",
+   "/treinamentos/config",
+   "/servicos",
+   "/servicos/pedidos",
+   "/servicos/declaracao",
+   "/servicos/eventos",
+   "/servicos/cofre",
+   "/servicos/ouvidoria",
+   "/servicos/afastamento",
+   "/servicos/aproveitamento",
+   "/servicos/recadastro",
+   "/selecao",
+   "/selecao/candidatos",
+   "/selecao/agenda",
+   "/selecao/avaliacao",
+   "/admin",
+   "/admin/contas",
+   "/admin/relatorios",
+   "/admin/auditoria",
+   "/admin/site",
+   "/versoes"
+  ],
+  "projects": [
+   "/",
+   "/minhas",
+   "/horas",
+   "/carga",
+   "/pessoas/42",
+   "/config",
+   "/p/EQUIO",
+   "/p/EQUIO/gantt",
+   "/p/EQUIO/quadro",
+   "/p/EQUIO/recursos",
+   "/p/EQUIO/horas",
+   "/p/EQUIO/riscos",
+   "/p/EQUIO/status",
+   "/p/EQUIO/ajustes",
+   "/p/TRB-5",
+   "/t/EQU-7"
+  ]
+ },
+ "familias": {
+  "botao": {
+   "seletor": ".btn",
+   "ve": [
+    "altura",
+    "raio",
+    "tipo"
+   ]
+  },
+  "botaoDeIcone": {
+   "seletor": ".icbtn,.icon-btn",
+   "ve": [
+    "altura",
+    "raio"
+   ]
+  },
+  "botaoSemClasse": {
+   "seletor": "button:not(.btn):not(.icbtn):not(.icon-btn):not(.seg button):not(.abas button):not(.nav1 button):not(.chip):not(.pill):not(.nro-select-button):not(#hd *):not(.lateral *)",
+   "ve": [
+    "altura",
+    "raio",
+    "tipo"
+   ]
+  },
+  "campo": {
+   "seletor": "input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color])",
+   "ve": [
+    "altura",
+    "raio",
+    "tipo"
+   ]
+  },
+  "areaDeTexto": {
+   "seletor": "textarea",
+   "ve": [
+    "raio",
+    "tipo"
+   ]
+  },
+  "select": {
+   "seletor": "select:not([hidden]),.nro-select-button",
+   "ve": [
+    "altura",
+    "raio",
+    "tipo"
+   ]
+  },
+  "marcador": {
+   "seletor": "input[type=checkbox],input[type=radio]",
+   "ve": [
+    "altura",
+    "raio"
+   ]
+  },
+  "secoes": {
+   "seletor": ".nav1 > a,.nav1 > button",
+   "ve": [
+    "altura",
+    "raio",
+    "tipo"
+   ]
+  },
+  "abas": {
+   "seletor": ".abas > *",
+   "ve": [
+    "altura",
+    "raio",
+    "tipo"
+   ]
+  },
+  "segmentado": {
+   "seletor": ".seg > *",
+   "ve": [
+    "altura",
+    "raio",
+    "tipo"
+   ]
+  },
+  "chip": {
+   "seletor": ".chip",
+   "ve": [
+    "altura",
+    "raio",
+    "tipo"
+   ]
+  },
+  "pill": {
+   "seletor": ".pill",
+   "ve": [
+    "altura",
+    "raio",
+    "tipo"
+   ]
+  },
+  "codigo": {
+   "seletor": ".tag,.cod,.md-cod",
+   "ve": [
+    "tipo"
+   ]
+  },
+  "contador": {
+   "seletor": ".nav1 .n",
+   "ve": [
+    "altura",
+    "raio"
+   ]
+  },
+  "avatar": {
+   "seletor": ".av",
+   "ve": [
+    "altura",
+    "raio"
+   ]
+  },
+  "cartao": {
+   "seletor": ".card,.painel,.metrica,.widget,.kb-card",
+   "ve": [
+    "raio",
+    "fundo"
+   ]
+  },
+  "aviso": {
+   "seletor": ".alerta,.aviso-box",
+   "ve": [
+    "raio",
+    "fundo"
+   ]
+  },
+  "vazio": {
+   "seletor": ".vazio,.empty",
+   "ve": [
+    "raio",
+    "fundo"
+   ]
+  },
+  "titulo": {
+   "seletor": "h2,h3,h4",
+   "ve": [
+    "tipo"
+   ]
+  },
+  "eyebrow": {
+   "seletor": ".eyebrow",
+   "ve": [
+    "tipo"
+   ]
+  },
+  "rotulo": {
+   "seletor": "label,.rot",
+   "ve": [
+    "tipo"
+   ]
+  },
+  "cabecalhoDeTabela": {
+   "seletor": "th",
+   "ve": [
+    "tipo"
+   ]
+  },
+  "celulaDeTabela": {
+   "seletor": "td",
+   "ve": [
+    "tipo"
+   ]
+  },
+  "progresso": {
+   "seletor": ".progresso,.barra",
+   "ve": [
+    "altura",
+    "raio"
+   ]
+  },
+  "itemDeMenu": {
+   "seletor": ".lt-item,.lt-filho",
+   "ve": [
+    "altura",
+    "raio",
+    "tipo"
+   ]
+  }
+ }
+}

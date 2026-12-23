@@ -15,6 +15,7 @@ O servidor usa `127.0.0.1:8766` e resolve os mesmos endereços sem `.html` do Gi
 - Design system: `design-system/tokens.css`, `neuro.css`, `casca.css`, `casca.js`, `formal.css`, `select.*`; regras em `design-system/v3/` (ver `design-system/DIRETRIZES.md`).
 - Cabeçalho e rodapé: saem de `design-system/casca.js`, os mesmos dos outros sites. Depois de mudar a casca ou os capítulos, rode `node scripts/montar.mjs`, que gera todas as páginas do manual.
 - Consumidores: `node scripts/distribuir.mjs` copia o design system para `ds/` em membro, website, selecao e projects, e para `public/ds/` no studio (que tem build); `node scripts/auditar.mjs <pasta>` roda o checklist de interface.
+- Novo visual das plataformas (fases, referências, inventário do Portal do Membro e do Projects): `sistema-visual/`; a medição roda com `node scripts/inventario/medir.mjs`.
 - Templates de peças: `templates/`. Dados pessoais dos exemplos são fictícios.
 
 ## Gerar imagens e conferir
