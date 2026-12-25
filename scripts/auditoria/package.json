@@ -1,0 +1,16 @@
+{
+  "name": "nro-auditoria",
+  "private": true,
+  "type": "module",
+  "description": "Os auditores das interfaces da NeuroDynamics: marca, acesso e carga. O marca.mjs não precisa de nada instalado; os de navegador precisam destes três pacotes.",
+  "scripts": {
+    "testar": "node --test testes/*.test.mjs",
+    "membro": "node tudo.mjs --app membro",
+    "projects": "node tudo.mjs --app projects"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0"
+  }
+}

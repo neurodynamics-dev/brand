@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><title>Página dos testes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<style>
+  /* Uma página com um erro de cada tipo, para provar que o auditor vê, e o par certo ao lado. */
+  @font-face{font-family:Teste;src:url(nada.woff2)}
+  body{margin:0;padding:16px;font:15px/1.5 sans-serif;color:#0B1210;background:#fff}
+  .fraco{color:#aaa}
+  .sem-foco:focus-visible{outline:none}
+  .miudo{width:20px;height:20px;padding:0}
+  .miudo-certo{position:relative;width:20px;height:20px;padding:0;margin:16px}
+  .miudo-certo::after{content:'';position:absolute;inset:-14px}
+  .corta{height:24px;width:180px;overflow:hidden;white-space:nowrap}
+  .larga{width:900px;height:10px}
+  .gira{width:20px;height:20px;animation:gira 1s linear infinite}
+  @keyframes gira{to{transform:rotate(1turn)}}
+  .escondido{position:absolute;left:-9999px}
+  .janela{position:fixed;inset:20% auto auto 20%;background:#fff;border:1px solid;padding:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Erros de propósito</h1>
+  <div id="tela"></div>
+</main>
+<script>
+const TELAS = {
+  '#/errada': `<p class="fraco">Texto apagado demais para ler com calma</p>
+    <button class="sem-foco">Sem marca de foco</button> <button class="miudo">x</button>
+    <input type="text"> <div class="corta">Um texto comprido</div> <div class="larga"></div><div class="gira">o</div>
+    <a href="#/errada" class="escondido">Fora da tela</a>
+    <button id="abre" onclick="document.getElementById('falsa').hidden=false">Abrir a janela falsa</button>
+    <div id="falsa" class="janela" role="dialog" hidden><button>Dentro</button></div>`,
+  '#/certa': `<p>Texto legível</p><button style="min-height:44px">Com marca de foco</button> <button class="miudo-certo" aria-label="Fechar"></button>
+    <label for="n">Nome</label> <input id="n" type="text" style="min-height:44px"> <div>Um texto comprido</div>
+    <button id="abre" style="min-height:44px" onclick="document.getElementById('boa').showModal()">Abrir a janela boa</button>
+    <dialog id="boa" aria-label="Boa"><button style="min-height:44px">Dentro</button> <button style="min-height:44px" onclick="this.closest('dialog').close()">Fechar</button></dialog>`,
+  '#/pula': '<p>Um parágrafo que muda de lugar depois de aberto.</p>'.repeat(12)
+};
+document.getElementById('tela').innerHTML = TELAS[location.hash] || '';
+if (location.hash === '#/certa') { document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1'; document.title = 'Certa | Testes'; }
+/* só pula bem depois de pintar: o navegador não conta o pulo nos 500 ms depois de a janela mudar de tamanho, e a emulação de celular faz isso ao abrir */
+if (location.hash === '#/pula') new PerformanceObserver((l, o) => { o.disconnect(); setTimeout(() => { const d = document.createElement('div'); d.style.height = '500px'; document.querySelector('main').prepend(d); }, 700); }).observe({ type: 'paint', buffered: true });
+</script>
+</body>
+</html>

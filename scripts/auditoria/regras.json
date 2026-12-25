@@ -1,0 +1,91 @@
+{
+  "//": "As regras do marca.mjs. 'seletores' dizem onde o que é proibido no resto pode aparecer. Mudou a biblioteca? Mude aqui.",
+  "escala": [
+    12,
+    13,
+    15,
+    18,
+    22
+  ],
+  "minimo": 12,
+  "raios": [
+    "0",
+    "4px",
+    "6px",
+    "50%"
+  ],
+  "movimento": {
+    "maximo": 220
+  },
+  "synapse": "#CEDC00",
+  "seletores": {
+    "synapse": "confirma\\b",
+    "serifa": "humano|vazio|\\bempty|n-feito|ok-page|saudacao|resultado",
+    "flutua": "dialog|janela|folha|modal|menu|popover|picker|voo|gaveta|toast|recado|dica|paleta|arrast|drag|flutua|sino-painel|listbox|\\[open\\]|::backdrop",
+    "estado": ":hover|:focus|:active|\\.open\\b|\\.aberta?\\b|:checked|\\[aria-expanded",
+    "codigo": "cod|code|pre\\b|kbd|samp|prot|tag|hash|sha|mono|tok|json|totp|senha"
+  },
+  "caixaAlta": "codigo|cod\\b|sigla|totp|data-codigo",
+  "vocabulario": [
+    {
+      "re": "\\btickets?\\b|\\bchamados?\\b(?! de| por| pelo| pela)",
+      "use": "pedido"
+    },
+    {
+      "re": "\\bsubme(?:t|ti)\\w*|\\bsubmiss(?:ão|ões)\\b",
+      "use": "enviar, envio"
+    },
+    {
+      "re": "\\bcli(?:que|car|cando) (?:aqui|no|na|nos|nas|em|sobre)\\b",
+      "use": "o que acontece: \"Abra a ficha\", \"Escolha uma pessoa\""
+    },
+    {
+      "re": "\\bsaiba mais\\b|\\bveja mais\\b|\\bleia mais\\b",
+      "use": "o que a pessoa vai ver: \"Ver os prazos\""
+    },
+    {
+      "re": "\\bdelet(?:ar|ado|ada|e|ou)\\b",
+      "use": "excluir"
+    },
+    {
+      "re": "\\b(?:des)?log(?:ar|ue|ado|ada|ou)\\b|\\bfa(?:zer|ça) login\\b",
+      "use": "entrar, sair"
+    },
+    {
+      "re": "\\bo+ps\\b|\\bopa\\b",
+      "use": "o que houve e o que fazer"
+    },
+    {
+      "re": "\\balgo deu errado\\b|\\berro (?:desconhecido|inesperado|interno)\\b|\\bocorreu um erro\\b",
+      "use": "o que houve e o que fazer"
+    },
+    {
+      "re": "\\bcom sucesso\\b",
+      "use": "só o fato: \"Acesso concedido\""
+    },
+    {
+      "re": "\\btem certeza\\b",
+      "use": "o que vai acontecer: \"Excluir a conta? A senha some para todos.\""
+    },
+    {
+      "re": "\\bpor (?:favor|gentileza)\\b|\\bfavor (?:informar|preencher|verificar|entrar)\\b",
+      "use": "o pedido direto: \"Informe o motivo.\""
+    },
+    {
+      "re": "\\binfelizmente\\b",
+      "use": "só o fato"
+    },
+    {
+      "re": "\\b(?:on|off)boarding\\b",
+      "use": "entrada, saída"
+    },
+    {
+      "re": "\\bworkflows?\\b",
+      "use": "fluxo"
+    },
+    {
+      "re": "\\bdashboards?\\b",
+      "use": "painel"
+    }
+  ]
+}

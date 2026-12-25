@@ -3,7 +3,7 @@
 @layer blocos{
 
 /* ---------- ícone ---------- */
-.ic,.n-ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ic,.n-ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter}
 .n-ic.p{width:16px;height:16px}.n-ic.g{width:24px;height:24px}
 
 /* ---------- botão ----------
@@ -16,7 +16,7 @@
   cursor:pointer;user-select:none;box-shadow:none;transition:background var(--rapido),border-color var(--rapido),color var(--rapido),transform var(--rapido)}
 .btn:hover{--b-fundo:var(--toque-2);transform:none;box-shadow:none}
 .btn:active{transform:translateY(1px)}
-.btn svg{width:17px;height:17px;flex:none;stroke-width:1.6}
+.btn svg{width:20px;height:20px;flex:none}
 .btn.solid{--b-fundo:var(--tinta);--b-tx:var(--papel);--b-linha:var(--tinta)}
 .btn.solid:hover{--b-fundo:color-mix(in oklab,var(--tinta) 84%,var(--fundo));--b-linha:var(--b-fundo)}
 .btn.ghost,.btn.linha{--b-linha:var(--linha-2)}
@@ -27,13 +27,13 @@
 .btn.perigo:hover,.btn.danger:hover{--b-fundo:var(--erro-fundo);--b-linha:var(--erro)}
 .btn.perigo.solid{--b-fundo:var(--erro);--b-tx:var(--folha);--b-linha:var(--erro)}
 .btn.mini,.btn.sm{min-height:30px;padding:0 10px;font-size:var(--t-menor);gap:6px}
-.btn.mini svg{width:15px;height:15px}
+.btn.mini svg{width:16px;height:16px}
 .btn.grande{min-height:48px;padding:0 20px;font-size:var(--t-guia)}
 .btn.cheio{width:100%}
 .btn.so-ic,.icon-btn,.icbtn,.n-bic{padding:0;width:var(--alvo);height:var(--alvo);min-height:0;display:inline-flex;align-items:center;justify-content:center;
   flex:none;border-radius:var(--raio);border:1px solid transparent;background:transparent;color:var(--tinta-3);cursor:pointer;transition:background var(--rapido),color var(--rapido)}
 .icon-btn:hover,.icbtn:hover,.n-bic:hover,.btn.so-ic:hover{background:var(--toque-2);color:var(--tinta)}
-.icon-btn svg,.icbtn svg,.n-bic svg{width:18px;height:18px}
+.icon-btn svg,.icbtn svg,.n-bic svg{width:20px;height:20px}
 .btn.mini.so-ic,.icbtn.sm,.n-bic.p{width:30px;height:30px}
 .btn[disabled],.btn.disabled,.btn[aria-disabled="true"],.icon-btn[disabled],.icbtn[disabled],.n-bic[disabled]{opacity:.42;cursor:not-allowed;pointer-events:none}
 .btn[aria-busy="true"]{pointer-events:none;color:transparent;position:relative}
@@ -84,7 +84,7 @@ select[multiple]{background-image:none;padding-right:12px}
 .n-opcao{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:start;padding:14px 4px;border-bottom:1px solid var(--linha);cursor:pointer;transition:background var(--rapido)}
 .n-opcao:hover{background:var(--toque)}
 .n-opcao input{grid-row:span 2;margin-top:2px}
-.n-opcao b{font-weight:500}
+.n-opcao b{font-weight:500;font-size:var(--t-base)}
 .n-opcao small{grid-column:2;font-size:var(--t-menor);color:var(--tinta-3)}
 .n-opcao .n-fim{grid-row:1;grid-column:3;font-size:var(--t-menor);color:var(--tinta-3)}
 .n-opcao:has(input:checked){background:var(--toque-2)}
@@ -158,10 +158,8 @@ span.chip{min-height:0;padding:2px 8px;border-color:var(--linha)}
 .n-pessoa>span:last-child{min-width:0;display:flex;flex-direction:column;line-height:1.3}
 .n-pessoa b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .n-pessoa small{font-size:var(--t-menor);color:var(--tinta-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.n-pessoas{display:inline-flex;align-items:center}
-.n-pessoas .n-retrato{box-shadow:0 0 0 2px var(--fundo)}
-.n-pessoas .n-retrato+.n-retrato{margin-left:-6px}
-.n-pessoas .mais{margin-left:8px;font-size:var(--t-menor);color:var(--tinta-3)}
+.n-pessoas{display:inline-flex;align-items:center;gap:3px}
+.n-pessoas .mais{margin-left:5px;font-size:var(--t-menor);color:var(--tinta-3)}
 
 /* ---------- lista de linhas ---------- */
 .n-lista{display:flex;flex-direction:column;border-top:1px solid var(--linha)}
