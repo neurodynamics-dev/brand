@@ -1,26 +1,33 @@
 {
   "//": "As regras do marca.mjs. 'seletores' dizem onde o que é proibido no resto pode aparecer. Mudou a biblioteca? Mude aqui.",
   "escala": [
+    11,
     12,
     13,
     15,
-    18,
-    22
+    17,
+    21
   ],
-  "minimo": 12,
+  "minimo": 11,
   "raios": [
     "0",
-    "4px",
     "6px",
-    "50%"
+    "9px",
+    "10px",
+    "12px",
+    "14px",
+    "18px",
+    "22px",
+    "50%",
+    "999px"
   ],
   "movimento": {
     "maximo": 220
   },
   "synapse": "#CEDC00",
   "seletores": {
-    "synapse": "confirma\\b",
-    "serifa": "humano|vazio|\\bempty|n-feito|ok-page|saudacao|resultado",
+    "synapse": "confirma\\b|n-n\\b|agora|vivo|destaque",
+    "serifa": "(?!)",
     "flutua": "dialog|janela|folha|modal|menu|popover|picker|voo|gaveta|toast|recado|dica|paleta|arrast|drag|flutua|sino-painel|listbox|\\[open\\]|::backdrop",
     "estado": ":hover|:focus|:active|\\.open\\b|\\.aberta?\\b|:checked|\\[aria-expanded",
     "codigo": "cod|code|pre\\b|kbd|samp|prot|tag|hash|sha|mono|tok|json|totp|senha"
