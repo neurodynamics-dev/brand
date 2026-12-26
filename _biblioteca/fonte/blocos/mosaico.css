@@ -4,6 +4,7 @@
 .n-mosaico>.n-mz{min-height:164px;display:flex;flex-direction:column;position:relative}
 .n-mz>header{gap:10px;justify-content:flex-start;margin-bottom:var(--e3)}
 .n-mz>header h2{flex:1;min-width:0}.n-mz>header h2 a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n-mz :is(p,b,small) a{text-decoration:none;border:0}.n-mz :is(p,b,small) a:hover{text-decoration:underline;text-underline-offset:.2em}
 /* o bloco inteiro abre; o que há dentro dele fica por cima */
 .n-mz>header h2 a::after{content:'';position:absolute;inset:0;border-radius:var(--raio-g)}
 .n-mz :is(a,button):not(header h2 a){position:relative;z-index:1}
@@ -35,6 +36,6 @@
 .n-mz-l .erro{color:var(--erro)}
 .n-mz-zero{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:0;padding:2px 4px;font-size:var(--t-menor);color:var(--tinta-3)}.n-mz-zero svg{width:15px;height:15px;color:var(--ok)}
 @media (max-width:1180px){.n-mosaico>.n-mz{grid-column:span 6!important;grid-row:auto!important}.n-mosaico>.n-mz.g{grid-column:1/-1!important}.n-mosaico>.n-mz:last-of-type:nth-of-type(even){grid-column:1/-1!important}}
-@media (max-width:560px){.n-mosaico>.n-mz{min-height:138px;padding:14px}.n-mosaico>.n-mz.m,.n-mosaico>.n-mz.l{grid-column:1/-1!important}.n-mz.p .n-mz-op{display:none}.n-mz.p>header .n-quadro{display:none}
-  .n-mz-l>li{padding:9px 10px}.n-mz-n{font-size:32px}.n-mz.p .n-mz-n{flex-wrap:wrap;gap:0 6px}}
+@media (max-width:560px){.n-mosaico>.n-mz{min-height:138px;padding:14px}.n-mosaico>.n-mz.m,.n-mosaico>.n-mz.l{grid-column:1/-1!important}.n-mosaico>.n-mz.impar{grid-column:1/-1!important}.n-mz.p .n-mz-op{display:none}.n-mz.p>header h2 a{white-space:normal}.n-mz.p>header .n-quadro{display:none}
+  .n-mz-l>li{padding:9px 10px}.n-mz-l small{white-space:normal}.n-mz-n{font-size:32px}.n-mz.p .n-mz-n{flex-wrap:wrap;gap:0 6px}}
 }

@@ -124,7 +124,7 @@ span.chip{min-height:0;padding:2px 8px;border-color:var(--linha)}
 .seg>*:focus-visible,.n-recorte>*:focus-visible{outline-offset:-3px}
 
 /* ---------- seções da tela: a atual é uma folha ---------- */
-.nav1,.abas,.n-secoes{display:flex;gap:4px;margin:0 0 var(--e4) calc(var(--e3)*-1);padding:0;border:0;border-radius:0;background:none;overflow-x:auto;scrollbar-width:none;max-width:calc(100% + var(--e3));width:auto}
+.nav1,.abas,.n-secoes{display:flex;gap:4px;margin:0 0 var(--e4);padding:0;border:0;border-radius:0;background:none;overflow-x:auto;scrollbar-width:none;max-width:100%;width:auto}
 .nav1 a,.nav1 button,.abas a,.abas button,.n-secoes a,.n-secoes button{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:var(--alvo);padding:0 13px;border:0;border-radius:var(--raio);background:none;
   color:var(--tinta-3);font-family:var(--f-texto);font-size:var(--t-base);font-weight:450;letter-spacing:0;text-transform:none;white-space:nowrap;transition:color var(--rapido),background var(--rapido)}
 .nav1 a:hover,.abas a:hover,.abas button:hover,.n-secoes a:hover,.n-secoes button:hover{color:var(--tinta);background:var(--toque)}

@@ -26,23 +26,30 @@
     return { vivos, vaos:VAOS[vivos.length] || [], zerados:blocos.filter(b => b && b.n === 0 && b.zero) };
   }
   const bloco = (b, v, i, total, fixo) => { const f = forma(v, i);
-    return `<section class="n-widget n-mz ${f}${i === 0 ? ' luz' : ''}${b.classe ? ' ' + b.classe : ''}" id="mz-${esc(b.id)}" data-mz="${esc(b.id)}" style="grid-column:span ${v}${i === 0 && total > 2 ? ';grid-row:span 2' : ''}" aria-labelledby="mz-${esc(b.id)}-t">
+    return `<section class="n-widget n-mz ${f}${i === 0 ? ' luz' : ''}${b.classe ? ' ' + b.classe : ''}${b.tom && i ? ' tom-' + b.tom : ''}${b.impar ? ' impar' : ''}" id="mz-${esc(b.id)}" data-mz="${esc(b.id)}" style="grid-column:span ${v}${i === 0 && total > 2 ? ';grid-row:span 2' : ''}" aria-labelledby="mz-${esc(b.id)}-t">
       <header>${b.icone ? UI.quadro(b.icone, { classe:'p' }) : ''}<h2 id="mz-${esc(b.id)}-t">${b.href ? `<a href="${esc(b.href)}">${esc(b.titulo)}</a>` : esc(b.titulo)}</h2><button type="button" class="n-bic p n-mz-op" data-mz-op="${esc(b.id)}" aria-haspopup="menu" aria-label="Opções de ${esc(b.titulo)}">${UI.ic('opcoes')}</button></header>
       ${b.corpo(f)}</section>`; };
   function mosaico(el, blocos, { rotulo = '', fixo = null, aoFixar, vazioHtml = '' } = {}) {
     if (!el) return;
     const { vivos, vaos, zerados } = arrumar(blocos, fixo);
+    /* no celular os pequenos andam aos pares: se sobra um, ele ocupa a linha */
+    const ps = vivos.filter((b, i) => forma(vaos[i], i) === 'p'); vivos.forEach(b => { b.impar = ps.length % 2 === 1 && b === ps.at(-1); });
     const lista = zerados.map(b => b.zero), html = (vivos.length ? vivos.map((b, i) => bloco(b, vaos[i], i, vivos.length, fixo)).join('') : vazioHtml)
       + (lista.length ? `<p class="n-mz-zero">${UI.ic('visto')}<span>Em dia: ${esc(lista.length > 1 ? `${lista.slice(0, -1).join(', ')} e ${lista.at(-1)}` : lista[0])}.</span></p>` : '');
     el._mz = { blocos, op:{ rotulo, fixo, aoFixar, vazioHtml } };
     if (el._mzHtml === html) return;
     const antes = new Map([...el.querySelectorAll('[data-mz]')].map(x => [x.dataset.mz, x.getBoundingClientRect()]));
+    const enchia = new Map([...el.querySelectorAll('[data-mz] .n-onda')].map(x => [x.closest('[data-mz]').dataset.mz, +x.dataset.v]));
     /* o foco volta para o mesmo lugar do mesmo bloco */
     const foco = el.contains(document.activeElement) ? document.activeElement : null, dono = foco?.closest('[data-mz]'), k = dono ? [...dono.querySelectorAll('a,button')].indexOf(foco) : -1;
     el.classList.add('n-mosaico'); el.setAttribute('role', 'group'); if (rotulo) el.setAttribute('aria-label', rotulo);
     el.innerHTML = html; el._mzHtml = html;
     if (dono) { const d = el.querySelector(`[data-mz="${CSS.escape(dono.dataset.mz)}"]`), a = d?.querySelectorAll('a,button'); (a?.[Math.min(k, a.length - 1)])?.focus({ preventScroll:true }); }
-    if (!antes.size || matchMedia('(prefers-reduced-motion:reduce)').matches || document.hidden) return;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches || document.hidden) return;
+    /* a frente sai de onde estava: resolver uma coisa faz a superfície encher */
+    el.querySelectorAll('[data-mz] .n-onda').forEach(x => { const de = enchia.get(x.closest('[data-mz]').dataset.mz) ?? 0, ate = +x.dataset.v; if (de === ate) return;
+      x.firstElementChild.animate([{ transform:`translateX(calc(${de * 100}% - 100% + 7px))` }, { transform:`translateX(calc(${ate * 100}% - 100% + 7px))` }], { duration:900, easing:'cubic-bezier(.2,.7,.2,1)' }); });
+    if (!antes.size) return;
     el.querySelectorAll('[data-mz]').forEach(x => { const a = antes.get(x.dataset.mz), d = x.getBoundingClientRect();
       if (!a) return x.animate([{ opacity:0, transform:'scale(.97)' }, { opacity:1, transform:'none' }], { duration:260, easing:'cubic-bezier(.2,.7,.2,1)' });
       const dx = a.left - d.left, dy = a.top - d.top; if (Math.abs(dx) + Math.abs(dy) < 2) return;

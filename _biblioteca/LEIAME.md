@@ -54,6 +54,7 @@ Com React, as classes são as mesmas. O componente devolve o mesmo HTML.
 8. **Todo fim tem próximo passo.** Vazio, erro e sucesso.
 
 9. **Quatro cantos.** 14, 10, 8 e 5 px (`--raio-g`, `--raio-m`, `--raio`, `--raio-p`). Pílula só em `UI.escolhas({ varias:true })`, como grupos de acesso.
+10. **A onda é uma conta.** `UI.onda` enche até a proporção certa e a conta vai escrita ao lado. Sem total, não há onda. É a linha de onda da marca com um serviço.
 
 ## Ligação com a marca
 

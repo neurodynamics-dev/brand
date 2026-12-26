@@ -49,11 +49,14 @@
               coluna:'a_fazer',                    // a de quem não escolheu
               aoCriar: async (texto, { coluna, grupo }) => criou,
               previa: texto => html,               // o que foi entendido, enquanto se escreve
+              ajuda:'@pessoa, #etiqueta',          // antes de escrever
               mais: (texto, { coluna, grupo }) => …  }   // abre o formulário inteiro
 
    Agrupar (faixas no quadro, blocos na lista):
-     agrupar: [{ chave:'pessoa', nome:'Pessoa', de: c => ({ chave, nome, ordem, html }),
+     agrupar: [{ chave:'pessoa', nome:'Pessoa', de: c => ({ chave, nome, ordem, html,
+                                                                  recolhe }),   // nasce fechado
                  move:true,                        // arrastar entre grupos também vale
+                 // de(c, lista) também diz se é a lista
                  ordenar:(a, b) => … }]
 
    Barra: busca { exemplo, texto:c => … }, filtros (iguais aos de UI.tabela),
@@ -96,7 +99,7 @@
   const coluna = (t, k) => t.c.colunas.find(c => c.chave === k);
   const agrupador = t => (t.c.agrupar || []).find(a => a.chave === t.e.agrupar) || null;
   const SEM = { chave:'', nome:'Sem grupo', ordem:1e9 };
-  function grupoDe(t, x, a = agrupador(t)) { if (!a) return null; const s = t.sobre.get(idDe(t, x))?.grupo; return s !== undefined ? t.grupos.get(s) || SEM : a.de(x) || SEM; }
+  function grupoDe(t, x, a = agrupador(t)) { if (!a) return null; const s = t.sobre.get(idDe(t, x))?.grupo; return s !== undefined ? t.grupos.get(s) || SEM : a.de(x, emLista(t)) || SEM; }
   const emLista = t => t.e.modo === 'lista' || (estreita() && !!agrupador(t));
   const move = (t, x, k) => !!t.c.aoMover && (!t.c.podeMover || !!t.c.podeMover(x, k));
   const recolhida = (t, c) => estreita() && !emLista(t) ? false : c.recolhe ? !t.e.abertas.has(c.chave) : t.e.fechadas.has(c.chave);
@@ -129,13 +132,13 @@
   function linha(t, x) {
     const id = idDe(t, x), d = t.c.cartao(x), c = coluna(t, colDe(t, x)), pode = move(t, x, colDe(t, x));
     return `<li class="${junta('n-kan-linha', d.alerta && 'trava', d.apagado && 'apagado', t.novos.has(id) && 'novo')}" data-id="${esc(id)}">${pode ? `<button type="button" class="n-bic p" data-n-menu data-dica="${esc(c?.nome || '')}" aria-label="Etapa: ${esc(c?.nome || '')}. Mudar a etapa de ${esc(oNome(t, x))}">${marca(c) || ic('opcoes')}</button>` : `<span class="n-kan-est" data-dica="${esc(c?.nome || '')}">${marca(c)}<span class="sr">${esc(c?.nome || '')}</span></span>`}
-      <span class="n-kan-tx">${nome(t, d)}<span class="n-kan-sub">${d.codigo ? `<span class="n-cod">${esc(d.codigo)}</span>` : ''}${c ? `<span>${esc(c.nome)}</span>` : ''}${d.de ? `<span>${esc(d.de)}</span>` : ''}${d.alerta ? `<span class="atencao">${esc(d.alerta)}</span>` : ''}</span></span>
+      <span class="n-kan-tx">${nome(t, d)}<span class="n-kan-sub">${d.codigo ? `<span class="n-cod">${esc(d.codigo)}</span>` : ''}${c && agrupador(t) ? `<span>${esc(c.nome)}</span>` : ''}${d.de ? `<span>${esc(d.de)}</span>` : ''}${d.alerta ? `<span class="atencao">${esc(d.alerta)}</span>` : ''}</span></span>
       <span class="n-kan-fim">${etiquetas(d.etiquetas, 2)}${sinais(d.sinais)}${nivel(d)}${prazo(d)}</span><span class="n-kan-quem">${gente(d)}</span></li>`;
   }
 
   /* ---------- a coluna, as faixas, a lista ---------- */
   const compositor = (t, k, g) => { const o = t.compor; if (!o || o.coluna !== k || (o.grupo ?? '') !== (g ?? '')) return ''; const c = t.c.criar;
-    return `<form class="n-kan-compor" data-n-compor><textarea rows="1" aria-label="${esc(c.texto || 'Novo cartão')}" placeholder="${esc(c.exemplo || 'O que precisa ser feito')}">${esc(o.texto || '')}</textarea><div class="n-kan-previa" aria-live="polite">${o.texto && c.previa ? c.previa(o.texto) : ''}</div><div class="n-acoes"><button class="btn mini solid">Criar</button>${c.mais ? '<button type="button" class="btn mini" data-n-mais-campos>Mais campos</button>' : ''}<button type="button" class="n-bic p" data-n-descompor aria-label="Fechar">${ic('fechar')}</button></div></form>`; };
+    return `<form class="n-kan-compor" data-n-compor><textarea rows="1" aria-label="${esc(c.texto || 'Novo cartão')}" placeholder="${esc(c.exemplo || 'O que precisa ser feito')}">${esc(o.texto || '')}</textarea><div class="n-kan-previa" aria-live="polite">${o.texto && c.previa ? c.previa(o.texto) : esc(c.ajuda || '')}</div><div class="n-acoes"><button class="btn mini solid">Criar</button>${c.mais ? '<button type="button" class="btn mini" data-n-mais-campos>Mais campos</button>' : ''}<button type="button" class="n-bic p" data-n-descompor aria-label="Fechar">${ic('fechar')}</button></div></form>`; };
   const conta = (c, n) => !n && !c.limite ? '' : `<span class="${junta('n-kan-n', c.limite && n > c.limite && 'passou')}">${c.limite ? `${n} de ${c.limite}` : n}</span>`;
   const cria = (t, c) => t.c.criar && (c.criar ?? !c.recolhe) && (!t.c.criar.pode || t.c.criar.pode(c.chave));
   const cabeca = (t, c, n, { sozinha } = {}) => { const fecha = recolhida(t, c), podeFechar = n > 0 && (c.recolhe || fecha);
@@ -154,8 +157,8 @@
       ${agrupados(t, itens, a).map(g => { const p = porColuna(t, g.itens); return `<section class="n-kan-faixa" aria-label="${esc(`${g.nome}, ${g.itens.length}`)}"><header>${g.html || `<b>${esc(g.nome)}</b>`}<span class="n-kan-n">${g.itens.length}</span></header><div class="n-kan-grade">${t.c.colunas.map(c => celula(t, c, p.get(c.chave), g.chave, true)).join('')}</div></section>`; }).join('')}</div>`; }
   function comoLista(t, itens, a) {
     const gs = a ? agrupados(t, itens, a) : (() => { const p = porColuna(t, itens); return t.c.colunas.map(c => ({ chave:c.chave, nome:c.nome, col:c, itens:p.get(c.chave) })).filter(g => g.itens.length); })(), cc = t.compor;
-    return `${cc ? `<div class="n-kan-compor-solto">${compositor(t, cc.coluna, cc.grupo)}</div>` : ''}<div class="n-kan-lista">${gs.map(g => { const fecha = g.col && recolhida(t, g.col), ate = t.e.ate[g.chave] || t.c.porVez || 60;
-      return `<section class="n-kan-grupo" aria-label="${esc(`${g.nome}, ${g.itens.length}`)}"><header>${g.html || `<b>${g.col ? marca(g.col) : ''}${esc(g.nome)}</b>`}${g.col ? conta(g.col, g.itens.length) : `<span class="n-kan-n">${g.itens.length}</span>`}${g.col?.recolhe || fecha ? `<button type="button" class="n-bic p" data-n-dobra="${esc(g.chave)}" aria-expanded="${!fecha}" aria-label="${fecha ? 'Mostrar' : 'Recolher'} ${esc(g.nome)}">${ic(fecha ? 'expandir' : 'recolher')}</button>` : ''}</header>${fecha ? '' : `<ul role="list">${g.itens.slice(0, ate).map(x => linha(t, x)).join('')}</ul>${g.itens.length > ate ? `<button type="button" class="btn mini ghost" data-n-mais="${esc(g.chave)}">Mostrar mais ${Math.min(g.itens.length - ate, t.c.porVez || 60)}</button>` : ''}`}</section>`; }).join('')}</div>`; }
+    return `${cc ? `<div class="n-kan-compor-solto">${compositor(t, cc.coluna, cc.grupo)}</div>` : ''}<div class="n-kan-lista">${gs.map(g => { const fecha = g.col ? recolhida(t, g.col) : g.recolhe && !t.e.abertas.has('g:' + g.chave), ate = t.e.ate[g.chave] || t.c.porVez || 60;
+      return `<section class="n-kan-grupo" aria-label="${esc(`${g.nome}, ${g.itens.length}`)}"><header>${g.html || `<b>${g.col ? marca(g.col) : ''}${esc(g.nome)}</b>`}${g.col ? conta(g.col, g.itens.length) : `<span class="n-kan-n">${g.itens.length}</span>`}${g.col?.recolhe || g.recolhe || fecha ? `<button type="button" class="n-bic p" data-n-dobra="${esc((g.col ? '' : 'g:') + g.chave)}" aria-expanded="${!fecha}" aria-label="${fecha ? 'Mostrar' : 'Recolher'} ${esc(g.nome)}">${ic(fecha ? 'expandir' : 'recolher')}</button>` : ''}</header>${fecha ? '' : `<ul role="list">${g.itens.slice(0, ate).map(x => linha(t, x)).join('')}</ul>${g.itens.length > ate ? `<button type="button" class="btn mini ghost" data-n-mais="${esc(g.chave)}">Mostrar mais ${Math.min(g.itens.length - ate, t.c.porVez || 60)}</button>` : ''}`}</section>`; }).join('')}</div>`; }
   const esqueleto = t => `<div class="n-kan-grade" aria-hidden="true" style="--n-kan-cols:repeat(${Math.min(4, t.c.colunas?.length || 4)},minmax(var(--n-kan-larga),1fr))">${[2, 3, 1, 2].slice(0, Math.min(4, t.c.colunas?.length || 4)).map(n => `<div class="n-kan-col"><span class="n-esq n-kan-esq-t"></span>${'<span class="n-esq n-kan-esq"></span>'.repeat(n)}</div>`).join('')}</div>`;
 
   /* ---------- a barra ---------- */
@@ -164,7 +167,7 @@
     const base = passar(t, true), ats = (c.atalhos || []).map(a => ({ ...a, n:base.filter(a.passa).length })).filter(a => a.n || a.chave === e.atalho), temFiltro = c.filtros?.length || ats.length;
     return `<div class="n-kan-barra">${c.busca ? `<div class="n-busca">${ic('buscar')}<input type="search" data-n-busca value="${esc(e.busca)}" placeholder="${esc(c.busca.exemplo || 'Buscar')}" aria-label="${esc(c.busca.rotulo || c.busca.exemplo || 'Buscar')}" autocomplete="off"></div>` : ''}
       ${temFiltro ? `<button type="button" class="btn ghost n-kan-filtra" data-n-filtra aria-label="Filtrar" aria-expanded="${!!t.aberta}">${ic('filtrar')}<span>Filtrar</span>${ativos ? `<span class="n-kan-n">${ativos}</span>` : ''}</button><div class="${junta('n-kan-filtros', t.aberta && 'aberta')}">${(c.filtros || []).map(f => UI.filtro({ nome:f.nome, valor:e.filtros[f.chave], opcoes:[['', f.todos || 'Todos'], ...f.opcoes], dados:`data-n-filtro="${esc(f.chave)}"` })).join('')}${ats.map(a => `<button type="button" class="${junta('n-escolha n-kan-atalho', a.tom)}" data-n-atalho="${esc(a.chave)}" aria-pressed="${a.chave === e.atalho}">${esc(a.nome)}<span>${a.n}</span></button>`).join('')}</div>` : ''}
-      <div class="n-kan-modos">${c.barraHtml || ''}${modos.length > 1 ? `<div class="n-recorte" role="group" aria-label="Ver como">${[['quadro', 'Quadro'], ['lista', 'Lista']].map(([k, n]) => `<button type="button" data-n-modo="${k}" aria-pressed="${e.modo === k}">${ic(k)}<span>${n}</span></button>`).join('')}</div>` : ''}<button type="button" class="btn ghost" data-n-exibir aria-haspopup="menu" aria-label="Exibir">${ic('ajustes')}<span>${esc(agrupador(t) ? 'Por ' + agrupador(t).nome.toLowerCase() : 'Exibir')}</span></button></div></div>`;
+      <div class="n-kan-modos">${c.barraHtml || ''}${modos.length > 1 ? `<div class="n-recorte" role="group" aria-label="Ver como">${[['quadro', 'Quadro'], ['lista', 'Lista']].map(([k, n]) => `<button type="button" data-n-modo="${k}" aria-pressed="${e.modo === k}" aria-label="${n}" data-dica="${n}">${ic(k)}</button>`).join('')}</div>` : ''}<button type="button" class="btn ghost" data-n-exibir aria-haspopup="menu" aria-label="Exibir" data-dica="Agrupar e exibir">${ic('ajustes')}${agrupador(t) ? `<span>${esc('Por ' + agrupador(t).nome.toLowerCase())}</span>` : ''}</button></div></div>`;
   }
 
   /* ---------- desenhar: guarda foco e rolagem, e mostra de onde cada um veio ---------- */
@@ -315,12 +318,12 @@
     el.addEventListener('focusout', ev => { if (t.mao?.tecla && !el.contains(ev.relatedTarget) && ev.relatedTarget) pousar(t, false); }, op);
     el.addEventListener('submit', ev => { const f = ev.target.closest('[data-n-compor]'); if (f) { ev.preventDefault(); criarAgora(t, f); } }, op);
     let espera; el.addEventListener('input', ev => { const a = ev.target; if (a.matches('[data-n-busca]')) { t.e.busca = a.value; clearTimeout(espera); espera = setTimeout(() => { t.e.ate = {}; desenhar(t, true); t.c.aoFiltrar?.(t.e); }, t.itens.length > 300 ? 120 : 0); }
-      else if (a.closest('[data-n-compor]')) { t.compor.texto = a.value; crescer(a); if (t.c.criar.previa) a.closest('[data-n-compor]').querySelector('.n-kan-previa').innerHTML = a.value.trim() ? t.c.criar.previa(a.value) : ''; } }, op);
+      else if (a.closest('[data-n-compor]')) { t.compor.texto = a.value; crescer(a); if (t.c.criar.previa) a.closest('[data-n-compor]').querySelector('.n-kan-previa').innerHTML = a.value.trim() ? t.c.criar.previa(a.value) : esc(t.c.criar.ajuda || ''); } }, op);
     el.addEventListener('change', ev => { const f = ev.target.dataset?.nFiltro; if (f) { t.e.filtros[f] = ev.target.value; filtrou(t); } }, op);
     el.addEventListener('click', ev => { const a = ev.target.closest('a,button'); if (!a || !el.contains(a)) return; const d = a.dataset;
       if (a.matches('.n-cobre')) { const x = itemDe(t, a.closest('[data-id]').dataset.id); if (t.c.aoAbrir && !(ev.metaKey || ev.ctrlKey || ev.shiftKey)) { ev.preventDefault(); t.c.aoAbrir(x, a); } return; }
       if (d.nMenu != null) return menuDe(t, a); if (d.nExibir != null) return exibir(t, a); if (d.nModo) return mudar(t, { modo:d.nModo });
-      if (d.nDobra != null) { const c = coluna(t, d.nDobra), s = c.recolhe ? t.e.abertas : t.e.fechadas; s.has(c.chave) ? s.delete(c.chave) : s.add(c.chave); guardar(t); return desenhar(t); }
+      if (d.nDobra != null) { const k = d.nDobra, c = coluna(t, k), s = !c || c.recolhe ? t.e.abertas : t.e.fechadas; s.has(k) ? s.delete(k) : s.add(k); guardar(t); return desenhar(t); }
       if (d.nCria != null) return t.compor?.coluna === d.nCria ? (t.compor = null, desenhar(t)) : compor(t, d.nCria); if (d.nDescompor != null) { t.compor = null; return desenhar(t); } if (d.nMaisCampos != null) { const o = t.compor; t.compor = null; desenhar(t); return t.c.criar.mais(o.texto, { coluna:o.coluna, grupo:o.grupo ?? null }); }
       if (d.nEtapa != null) return irPara(t, d.nEtapa); if (d.nMais != null) { t.e.ate[d.nMais] = (t.e.ate[d.nMais] || t.c.porVez || 60) + (t.c.porVez || 60); return desenhar(t, true); }
       if (d.nAtalho != null) { t.e.atalho = t.e.atalho === d.nAtalho ? '' : d.nAtalho; return filtrou(t); } if (d.nLimpa != null) { t.e.busca = ''; t.e.filtros = {}; t.e.atalho = ''; filtrou(t); return el.querySelector('[data-n-busca]')?.focus(); }

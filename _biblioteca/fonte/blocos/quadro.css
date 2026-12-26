@@ -10,12 +10,13 @@
 :root[data-tema="escuro"] .n-kan{--n-kan-fundo:color-mix(in srgb,var(--fundo) 62%,var(--superficie));--n-kan-folha:var(--miolo)}
 
 /* ---------- a barra ---------- */
-.n-kan-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:var(--e4)}
-.n-kan-barra .n-busca{flex:0 1 240px}
-.n-kan-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.n-kan-barra{display:flex;align-items:flex-start;gap:8px;margin-bottom:var(--e4)}
+.n-kan-barra>*{min-height:42px}
+.n-kan-barra .n-busca{flex:0 1 200px}
+.n-kan-filtros{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
 .n-kan-filtra{display:none}
 .n-kan-modos{display:flex;align-items:center;gap:8px;margin-left:auto}
-.n-kan-modos .n-recorte svg{width:17px;height:17px}
+.n-kan-modos .n-recorte button{padding-inline:11px}.n-kan-modos .n-recorte svg{width:18px;height:18px}
 .n-kan-atalho{min-height:var(--alvo);border-radius:var(--raio)}
 .n-kan-atalho span{font-variant-numeric:tabular-nums;font-weight:600}
 .n-kan-atalho.erro:not([aria-pressed="true"]) span{color:var(--erro)}.n-kan-atalho.atencao:not([aria-pressed="true"]) span{color:var(--atencao)}
@@ -34,7 +35,7 @@
 .n-kan-limite{padding:0 8px 6px;font-size:var(--t-nota);color:var(--atencao)}
 .n-kan-col.vazia .n-kan-cab h3>span:first-of-type{color:var(--tinta-3);font-weight:450}
 .n-kan-col.vazia{background:color-mix(in srgb,var(--n-kan-fundo) 55%,transparent)}
-.n-kan-cartoes{position:relative;display:flex;flex-direction:column;gap:6px;min-height:0;max-height:max(360px,calc(100dvh - 290px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:var(--raio)}
+.n-kan-cartoes{position:relative;display:flex;flex-direction:column;gap:6px;min-height:0;max-height:max(360px,calc(100dvh - 330px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:var(--raio)}
 .n-kan-cab+.n-kan-cartoes:not(:empty),.n-kan-limite+.n-kan-cartoes{margin-top:2px}
 .n-kan-col.fechada .n-kan-cartoes>li{display:none}
 .n-kan-col.fechada.alvo .n-kan-cartoes>li:is(.vaga,.na-mao){display:flex}
@@ -148,7 +149,7 @@
 /* ---------- celular: uma coluna por vez ---------- */
 @media (max-width:760px){
   .n-kan{padding:12px 0}.n-kan-barra,.n-kan-lista,.n-kan [data-n-corpo]>:is(.n-vazio,.n-nota,.n-kan-compor-solto){margin-inline:12px}
-  .n-kan-barra{margin-bottom:8px}.n-kan-barra .n-busca{flex:1 1 0}
+  .n-kan-barra{flex-wrap:wrap;align-items:center;margin-bottom:8px}.n-kan-barra .n-busca{flex:1 1 0}
   .n-kan-filtra{display:inline-flex}:is(.n-kan-filtra,.n-kan-modos>.btn)>span:not(.n-kan-n){display:none}.n-kan-modos .n-recorte{display:none}
   .n-kan-filtros{display:none;order:5;flex:1 1 100%}.n-kan-filtros.aberta{display:flex}
   .n-kan-filtros .n-filtro{flex:1 1 40%}.n-kan-filtros .n-filtro select{max-width:none;flex:1}

@@ -43,7 +43,7 @@
     const mx = Math.max(empilha ? Math.max(...somas) : Math.max(0, ...series.flatMap(s => s.valores.map(v => v || 0))), meta ? meta.v : 0), { topo, marcas } = eixo(mx), d = lerDica(pontos, series, un, meta), nx = nomesX(pontos);
     /* um número só: o último que já aconteceu */
     const fim = series.length === 1 ? (series[0].previsto != null ? series[0].previsto : pontos.length) - 1 : empilha ? pontos.length - 1 : -1;
-    return moldura('col', rotulo, `${legenda(series)}<div class="n-g-area" role="group" aria-label="${esc(rotulo)}">${plano(marcas, topo, meta, un)}
+    return moldura('colunas', rotulo, `${legenda(series)}<div class="n-g-area" role="group" aria-label="${esc(rotulo)}">${plano(marcas, topo, meta, un)}
       <div class="n-g-cols${empilha ? ' pilha' : ''}" style="--n:${pontos.length}">${pontos.map((p, i) => `<div class="n-g-col" tabindex="${i ? -1 : 0}" role="img" data-gd="${d(i)}" aria-label="${esc(`${p}: ${series.map(s => `${series.length > 1 ? s.nome + ' ' : ''}${num(s.valores[i])}`).join(', ')}`)}">
         ${series.map((s, k) => `<i class="${s.previsto != null && i >= s.previsto ? 'prev' : ''}" style="${cor(s, k)};height:${(val(s, i) / topo * 100).toFixed(2)}%">${i === fim && (!empilha || k === series.length - 1) ? `<b>${esc(num(empilha ? somas[i] : s.valores[i]))}</b>` : ''}</i>`).join('')}</div>`).join('')}</div></div>
       <div class="n-g-x" aria-hidden="true" style="--n:${pontos.length}">${nx.map(p => `<span>${esc(p)}</span>`).join('')}</div>`, tabela ? tabDados(pontos, series, un) : '', { altura });
