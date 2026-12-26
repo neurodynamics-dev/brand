@@ -2,7 +2,7 @@
 @layer blocos{
 :has(>n-pintura){position:relative;isolation:isolate;overflow:hidden}
 .noite{color:var(--tinta)}
-n-pintura{--no:color-mix(in srgb,var(--p4) 46%,#020605);--su:var(--superficie);--pintura-noite:0;
+n-pintura{--no:color-mix(in srgb,var(--p4) 46%,#020605);--su:var(--superficie);--pintura-noite:0;--pintura-texto:0;
   position:absolute;inset:0;z-index:-1;display:block;border-radius:inherit;overflow:hidden;pointer-events:none;
   background:linear-gradient(100deg,var(--p1),var(--p2))} /* auditar: ok, a pintura da casa sem WebGL: só tons da família */
 :root[data-tema="escuro"] n-pintura:not([dia]),n-pintura[noite],:is(.luz,.noite) n-pintura{--pintura-noite:1;background:linear-gradient(100deg,var(--no),var(--p4))} /* auditar: ok, o mesmo, no escuro */

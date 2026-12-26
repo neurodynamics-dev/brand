@@ -3,7 +3,7 @@
 .n-mosaico{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--vao);align-items:stretch;margin:0 0 var(--vao)}
 .n-mosaico>.n-mz{min-height:164px;display:flex;flex-direction:column;position:relative}
 .n-mz>header{gap:10px;justify-content:flex-start;margin-bottom:var(--e3)}
-.n-mz>header h2{flex:1;min-width:0}.n-mz>header h2 a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n-mz>header h2{flex:1;min-width:0}.n-mz>header h2 a{display:block;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
 .n-mz :is(p,b,small) a{text-decoration:none;border:0}.n-mz :is(p,b,small) a:hover{text-decoration:underline;text-underline-offset:.2em}
 /* o bloco inteiro abre; o que há dentro dele fica por cima */
 .n-mz>header h2 a::after{content:'';position:absolute;inset:0;border-radius:var(--raio-g)}
@@ -14,10 +14,11 @@
 @media (hover:none){.n-mz .n-mz-op{opacity:1}}
 .luz .n-mz-op{color:var(--tinta-2)}
 .luz>header .n-quadro{background:rgba(255,255,255,.16);color:#fff}
+.n-mz.luz>n-pintura{--pintura-texto:2}
 /* nos blocos claros a pintura nasce da própria superfície: só o que é luz tem cor */
 .n-mz:not(.luz) .n-mz-arte n-pintura{--p1:var(--superficie);--no:var(--superficie);background:none}
 /* as fitas ocupam o que sobra do bloco, sem passar por trás de texto nenhum */
-.n-mz-arte{position:relative;flex:1;min-height:72px;margin:var(--e2) calc(var(--dentro)*-1) calc(var(--dentro)*-1);border-radius:0 0 var(--raio-g) var(--raio-g);pointer-events:none}
+.n-mz-arte{position:relative;flex:1;min-height:72px;margin:var(--e2) calc(1px - var(--dentro)) calc(1px - var(--dentro));border-radius:0 0 calc(var(--raio-g) - 1px) calc(var(--raio-g) - 1px);pointer-events:none}
 .n-mz:has(>.n-mz-arte)>.n-mz-pe{margin-top:0}
 /* o número do bloco */
 .n-mz-n{display:flex;align-items:baseline;gap:8px;font-family:var(--f-titulo);font-weight:var(--peso-numero);font-size:36px;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
@@ -37,7 +38,7 @@
 .n-mz-l{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:var(--e4)}
 .n-mz-l>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 12px;padding:9px 9px 9px 12px;border-radius:var(--raio-m);background:var(--miolo)}
 .n-mz-l b{display:block;font-weight:500;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.n-mz-l small{display:block;font-size:var(--t-menor);color:var(--tinta-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n-mz-l small{display:block;font-size:var(--t-menor);line-height:1.35;color:var(--tinta-2);text-wrap:pretty}
 .n-mz-l .erro{color:var(--erro)}
 .n-mz-zero{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:0;padding:2px 4px;font-size:var(--t-menor);color:var(--tinta-3)}.n-mz-zero svg{width:15px;height:15px;color:var(--ok)}
 @media (max-width:1180px){.n-mosaico>.n-mz{grid-column:span 6!important;grid-row:auto!important}.n-mosaico>.n-mz.g{grid-column:1/-1!important}.n-mosaico>.n-mz:last-of-type:nth-of-type(even){grid-column:1/-1!important}}
