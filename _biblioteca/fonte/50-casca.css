@@ -117,6 +117,7 @@ button.n-marca:hover{background:var(--toque-2)}
 /* rodapé de uma linha */
 .n-rodape{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:var(--e4);padding:0 6px;font-size:var(--t-menor);color:var(--tinta-3);max-width:var(--largura);width:100%}
 .n-rodape a{min-height:32px;display:inline-flex;align-items:center}
+@media (pointer:coarse){.n-rodape a{min-height:44px}}
 .n-rodape a:hover{color:var(--tinta)}
 
 /* menu da conta: quem é, no alto; a aparência, na própria linha */

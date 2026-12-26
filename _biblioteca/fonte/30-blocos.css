@@ -39,7 +39,7 @@
 .btn[disabled],.btn.disabled,.btn[aria-disabled="true"],.icon-btn[disabled],.icbtn[disabled],.n-bic[disabled]{opacity:.42;cursor:not-allowed;pointer-events:none}
 .btn[aria-busy="true"]{pointer-events:none;color:transparent;position:relative}
 .btn[aria-busy="true"]::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--b-tx);border-right-color:transparent;animation:n-gira .8s linear infinite}
-@media (pointer:coarse){.btn.mini,.btn.sm{min-height:40px;padding:0 14px}.btn.mini.so-ic,.icbtn.sm,.n-bic.p{width:44px;height:44px}}
+@media (pointer:coarse){.btn.mini,.btn.sm{min-height:44px;padding:0 14px}.btn.mini.so-ic,.icbtn.sm,.n-bic.p{width:44px;height:44px}}
 .acts,.n-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:var(--e5)}
 .n-acoes{margin:0}
 
@@ -51,6 +51,8 @@
 input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea,.sel,.n-campo{
   width:100%;min-height:calc(var(--alvo) + 6px);padding:8px 12px;border:1px solid var(--linha-campo);border-radius:var(--raio);background-color:var(--folha);color:var(--tinta);
   font-family:var(--f-texto);font-size:var(--t-base);line-height:1.4;outline:none;transition:border-color var(--rapido),box-shadow var(--rapido)}
+/* no toque, 16 px: com menos que isso o iPhone amplia a tela sozinho ao entrar no campo */
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea,.sel,.n-campo{font-size:16px}}
 textarea{min-height:96px;resize:vertical;line-height:1.5;field-sizing:content;max-height:50vh}
 input:hover:not(:disabled),select:hover:not(:disabled),textarea:hover:not(:disabled){border-color:var(--tinta)}
 input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,select:focus,textarea:focus,.sel:focus-visible,.n-campo:focus-within{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento);background-color:var(--folha);outline:none}
@@ -118,10 +120,11 @@ span.chip{min-height:0;padding:2px 8px;border-color:var(--linha)}
 .seg>*,.n-recorte>*{display:inline-flex;align-items:center;gap:6px;min-height:calc(var(--alvo) - 6px);padding:0 13px;border:0;border-radius:var(--raio-p);background:transparent;color:var(--tinta-3);
   font-family:var(--f-texto);font-size:var(--t-menor);font-weight:500;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer;transition:background var(--rapido),color var(--rapido)}
 .seg>*:hover,.n-recorte>*:hover{color:var(--tinta)}
-.seg>.on,.seg>[aria-pressed="true"],.seg>[aria-selected="true"],.n-recorte>.on,.n-recorte>[aria-pressed="true"]{background:var(--folha);color:var(--tinta);box-shadow:0 1px 2px rgba(11,18,16,.12)}
-:root[data-tema="escuro"] :is(.seg,.n-recorte)>:is(.on,[aria-pressed="true"],[aria-selected="true"]){background:var(--linha-2)}
-.luz :is(.seg,.n-recorte)>:is(.on,[aria-pressed="true"],[aria-selected="true"]){background:#fff;color:var(--cortex)}
+.seg>.on,.seg>[aria-pressed="true"],.seg>[aria-selected="true"],.n-recorte>.on,.n-recorte>[aria-pressed="true"],.n-recorte>[aria-checked="true"]{background:var(--folha);color:var(--tinta);box-shadow:0 1px 2px rgba(11,18,16,.12)}
+:root[data-tema="escuro"] :is(.seg,.n-recorte)>:is(.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){background:var(--linha-2)}
+.luz :is(.seg,.n-recorte)>:is(.on,[aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){background:#fff;color:var(--cortex)}
 .seg>*:focus-visible,.n-recorte>*:focus-visible{outline-offset:-3px}
+@media (pointer:coarse){.seg>*,.n-recorte>*{min-height:44px}}
 
 /* ---------- seções da tela: a atual é uma folha ---------- */
 .nav1,.abas,.n-secoes{display:flex;gap:4px;margin:0 0 var(--e4);padding:0;border:0;border-radius:0;background:none;overflow-x:auto;scrollbar-width:none;max-width:100%;width:auto}
