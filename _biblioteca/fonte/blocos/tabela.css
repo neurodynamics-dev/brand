@@ -3,6 +3,7 @@
    celular cada linha vira um item de lista. */
 @layer blocos{
 .n-tab{min-width:0}
+.n-tab-lote{display:contents}   /* a barra do lote gruda embaixo enquanto a tabela passa */
 .n-tab-barra .n-busca{flex:1 1 240px;max-width:360px}
 .n-tab-meio>.n-tabela{table-layout:auto}
 .n-tab .n-tabela thead th{position:sticky;top:var(--alto,0px);z-index:5}
@@ -90,7 +91,7 @@
 }
 
 /* ---------- pessoas por sistemas ---------- */
-.n-cruza{max-height:min(76dvh,860px);overflow:auto;padding:8px var(--dentro) 0;background:var(--superficie);border-radius:var(--raio-g);scrollbar-width:thin}
+.n-cruza{position:relative;max-height:min(76dvh,860px);overflow:auto;padding:8px var(--dentro) 0;background:var(--superficie);border-radius:var(--raio-g);scrollbar-width:thin}
 .n-cruza:focus-visible{outline-offset:2px}
 /* dentro de uma superfície ela não tem a sua, e vai até a borda da de fora */
 :is(.n-superficie,.n-widget,.n-secao:not(.solta)) .n-cruza{background:none;border-radius:0;padding:0;margin-right:calc(var(--dentro)*-1)}

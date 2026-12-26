@@ -16,6 +16,8 @@
   --ion:#5BBFB0; --neuron:#5AA65E; --glia:#8AA894; --retina:#3456E3; --nexo:#5A4ED4; --dendrito:#A78BFA;
   --lumen:#FFD91A; --ritmo:#FF9B5E; --impulso:#FF4F61; --plexo:#FF70A6; --iris:#D676EB;
 
+  /* o que a pintura usa quando ninguém em volta diz a família: claro, médio, primário, escuro e a vizinha */
+  --p1:var(--cortex-claro); --p2:var(--cortex-medio); --p3:#2FA08F; --p4:var(--cortex-escuro); --p5:var(--ion);
   /* os quatro tons de cada família, como no manual: claro, médio, primário (acima) e escuro */
   --cortex-claro:#E3EFEC; --cortex-medio:#A9CCC4; --cortex-escuro:#00352F;
   --ion-claro:#D9F7F2; --ion-medio:#93E8DB; --ion-escuro:#0B4F48;
@@ -154,18 +156,18 @@
 /* ---------- o tom de um assunto ----------
    Uma família por assunto, a mesma em todo o sistema: quem vê a cor já sabe
    do que se trata. tf é o fundo, tt o que se escreve nele, tc a marca cheia. */
-.tom-cortex{--tf:var(--cortex-claro);--tt:var(--cortex-escuro);--tc:var(--axon)}
-.tom-ion{--tf:var(--ion-claro);--tt:var(--ion-escuro);--tc:var(--ion)}
-.tom-neuron{--tf:var(--neuron-claro);--tt:var(--neuron-escuro);--tc:var(--neuron)}
-.tom-glia{--tf:var(--glia-claro);--tt:var(--glia-escuro);--tc:var(--glia)}
-.tom-retina{--tf:var(--retina-claro);--tt:var(--retina-escuro);--tc:var(--retina)}
-.tom-nexo{--tf:var(--nexo-claro);--tt:var(--nexo-escuro);--tc:var(--nexo)}
-.tom-dendrito{--tf:var(--dendrito-claro);--tt:var(--dendrito-escuro);--tc:var(--dendrito)}
-.tom-lumen{--tf:var(--lumen-claro);--tt:var(--lumen-escuro);--tc:var(--lumen)}
-.tom-ritmo{--tf:var(--ritmo-claro);--tt:var(--ritmo-escuro);--tc:var(--ritmo)}
-.tom-impulso{--tf:var(--impulso-claro);--tt:var(--impulso-escuro);--tc:var(--impulso)}
-.tom-plexo{--tf:var(--plexo-claro);--tt:var(--plexo-escuro);--tc:var(--plexo)}
-.tom-iris{--tf:var(--iris-claro);--tt:var(--iris-escuro);--tc:var(--iris)}
+.tom-cortex{--tf:var(--cortex-claro);--tt:var(--cortex-escuro);--tc:var(--axon);--p1:var(--cortex-claro);--p2:var(--cortex-medio);--p3:#2FA08F;--p4:var(--cortex-escuro);--p5:var(--ion)}
+.tom-ion{--tf:var(--ion-claro);--tt:var(--ion-escuro);--tc:var(--ion);--p1:var(--ion-claro);--p2:var(--ion-medio);--p3:var(--ion);--p4:var(--ion-escuro);--p5:var(--retina)}
+.tom-neuron{--tf:var(--neuron-claro);--tt:var(--neuron-escuro);--tc:var(--neuron);--p1:var(--neuron-claro);--p2:var(--neuron-medio);--p3:var(--neuron);--p4:var(--neuron-escuro);--p5:var(--lumen)}
+.tom-glia{--tf:var(--glia-claro);--tt:var(--glia-escuro);--tc:var(--glia);--p1:var(--glia-claro);--p2:var(--glia-medio);--p3:var(--glia);--p4:var(--glia-escuro);--p5:var(--neuron)}
+.tom-retina{--tf:var(--retina-claro);--tt:var(--retina-escuro);--tc:var(--retina);--p1:var(--retina-claro);--p2:var(--retina-medio);--p3:var(--retina);--p4:var(--retina-escuro);--p5:var(--dendrito)}
+.tom-nexo{--tf:var(--nexo-claro);--tt:var(--nexo-escuro);--tc:var(--nexo);--p1:var(--nexo-claro);--p2:var(--nexo-medio);--p3:var(--nexo);--p4:var(--nexo-escuro);--p5:var(--iris)}
+.tom-dendrito{--tf:var(--dendrito-claro);--tt:var(--dendrito-escuro);--tc:var(--dendrito);--p1:var(--dendrito-claro);--p2:var(--dendrito-medio);--p3:var(--dendrito);--p4:var(--dendrito-escuro);--p5:var(--plexo)}
+.tom-lumen{--tf:var(--lumen-claro);--tt:var(--lumen-escuro);--tc:var(--lumen);--p1:var(--lumen-claro);--p2:var(--lumen-medio);--p3:var(--lumen);--p4:var(--lumen-escuro);--p5:var(--ritmo)}
+.tom-ritmo{--tf:var(--ritmo-claro);--tt:var(--ritmo-escuro);--tc:var(--ritmo);--p1:var(--ritmo-claro);--p2:var(--ritmo-medio);--p3:var(--ritmo);--p4:var(--ritmo-escuro);--p5:var(--plexo)}
+.tom-impulso{--tf:var(--impulso-claro);--tt:var(--impulso-escuro);--tc:var(--impulso);--p1:var(--impulso-claro);--p2:var(--impulso-medio);--p3:var(--impulso);--p4:var(--impulso-escuro);--p5:var(--ritmo)}
+.tom-plexo{--tf:var(--plexo-claro);--tt:var(--plexo-escuro);--tc:var(--plexo);--p1:var(--plexo-claro);--p2:var(--plexo-medio);--p3:var(--plexo);--p4:var(--plexo-escuro);--p5:var(--iris)}
+.tom-iris{--tf:var(--iris-claro);--tt:var(--iris-escuro);--tc:var(--iris);--p1:var(--iris-claro);--p2:var(--iris-medio);--p3:var(--iris);--p4:var(--iris-escuro);--p5:var(--nexo)}
 :root[data-tema="escuro"] .tom-cortex,.noite .tom-cortex{--tf:color-mix(in srgb,var(--cortex-escuro) 72%,var(--superficie));--tt:var(--cortex-medio);--tc:var(--cortex-medio)}
 :root[data-tema="escuro"] .tom-ion,.noite .tom-ion{--tf:color-mix(in srgb,var(--ion-escuro) 72%,var(--superficie));--tt:var(--ion-medio)}
 :root[data-tema="escuro"] .tom-neuron,.noite .tom-neuron{--tf:color-mix(in srgb,var(--neuron-escuro) 72%,var(--superficie));--tt:var(--neuron-medio)}

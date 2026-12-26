@@ -1,0 +1,18 @@
+/* ---------- PINTURA (UI.pintura) ---------- */
+@layer blocos{
+:has(>n-pintura){position:relative;isolation:isolate;overflow:hidden}
+.noite{color:var(--tinta)}
+n-pintura{--no:color-mix(in srgb,var(--p4) 46%,#020605);--su:var(--superficie);--pintura-noite:0;
+  position:absolute;inset:0;z-index:-1;display:block;border-radius:inherit;overflow:hidden;pointer-events:none;
+  background:linear-gradient(100deg,var(--p1),var(--p2))} /* auditar: ok, a pintura da casa sem WebGL: só tons da família */
+:root[data-tema="escuro"] n-pintura:not([dia]),n-pintura[noite],:is(.luz,.noite) n-pintura{--pintura-noite:1;background:linear-gradient(100deg,var(--no),var(--p4))} /* auditar: ok, o mesmo, no escuro */
+/* o céu de cada hora, com as cores da casa */
+n-pintura[hora="dia"]{--p1:var(--ion-claro);--p2:var(--ion-medio);--p3:color-mix(in srgb,var(--ion) 74%,var(--retina))}
+n-pintura[hora="aurora"]{--p1:var(--ritmo-claro);--p2:var(--dendrito-medio);--p3:color-mix(in srgb,var(--retina) 58%,var(--dendrito-medio))}
+n-pintura[hora="poente"]{--p1:var(--ritmo-claro);--p2:var(--ritmo-medio);--p3:color-mix(in srgb,var(--dendrito) 52%,var(--plexo-medio))}
+n-pintura[hora="noite"]{--p1:var(--ion-medio);--p2:var(--ion);--p3:var(--retina);--no:color-mix(in srgb,var(--retina-escuro) 34%,#020605)}
+n-pintura canvas{display:block;width:100%;height:100%;opacity:0}
+n-pintura.pronta canvas{opacity:1}
+@media (forced-colors:active){n-pintura{display:none}}
+@media print{n-pintura{display:none}}
+}

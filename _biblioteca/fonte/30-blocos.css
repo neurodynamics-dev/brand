@@ -191,7 +191,7 @@ span.chip{min-height:0;padding:2px 8px;border-color:var(--linha)}
 /* a luz: a única área de cor da tela */
 .luz{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--raio-g);padding:var(--dentro);color:var(--tinta);min-width:0;
   background:radial-gradient(90% 120% at 100% 0%,#1F8074 0%,rgba(31,128,116,0) 62%),radial-gradient(90% 110% at 0% 100%,var(--cortex) 0%,rgba(0,53,47,0) 75%),var(--axon)} /* auditar: ok, a luz da casa: Cortex, Axon e Íon, uma por tela */
-.luz::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.5) .9px,transparent 1.3px) 0 0/9px 9px;-webkit-mask-image:radial-gradient(60% 80% at 92% 8%,#000,transparent);mask-image:radial-gradient(60% 80% at 92% 8%,#000,transparent);opacity:.5;pointer-events:none} /* auditar: ok, o meio-tom da luz */
+.luz:not(:has(>n-pintura))::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.5) .9px,transparent 1.3px) 0 0/9px 9px;-webkit-mask-image:radial-gradient(60% 80% at 92% 8%,#000,transparent);mask-image:radial-gradient(60% 80% at 92% 8%,#000,transparent);opacity:.5;pointer-events:none} /* auditar: ok, o meio-tom da luz */
 
 /* ---------- lista de linhas ---------- */
 .n-lista{display:flex;flex-direction:column}
