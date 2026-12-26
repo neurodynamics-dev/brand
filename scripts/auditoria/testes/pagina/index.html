@@ -27,6 +27,8 @@
   .tarja{display:inline-block;height:24px;padding:0 10px;border-radius:12px;background:#ddd}
   .bola{display:inline-block;width:24px;height:24px;border-radius:50%;background:#ddd}
   .etiqueta{display:block;width:90px;height:22px;border:1px solid #999}
+  .folha:has(>n-pintura){position:relative;isolation:isolate}n-pintura{display:block;position:absolute;inset:0;z-index:-1}
+  n-pintura i{display:block;height:100%;background:#eee;opacity:0;transition:opacity 420ms!important}n-pintura.pronta i{opacity:1}
   .lima{background:#CEDC00}.serifa{font-family:'NRO Serif',serif}
   .janela{position:fixed;inset:20% auto auto 20%;background:#fff;border:1px solid;padding:20px}
 </style>
@@ -54,14 +56,20 @@ const TELAS = {
     <p class="lima">Enfeite</p><p class="serifa">Título solene</p>
     <span class="tarja">Pílula</span> <i class="bola"></i>
     <div class="plano folha"><span class="etiqueta">Documento</span><h2>Título com rótulo em cima</h2></div>`,
+  '#/pintura-errada': `<div class="plano folha" id="a"><n-pintura cena="veu" v="0.7" style="background:#777"></n-pintura><n-pintura cena="fitas" style="background:#777"></n-pintura><p>Meta sem o valor</p></div>`,
+  /* o degradê serve ao texto claro; o desenho, que chega depois e esmaecendo, não */
+  '#/pintura-tarde': `<div class="plano folha"><n-pintura cena="seda" style="--pintura-texto:1;background:#123"><i></i></n-pintura><p style="color:#fff">Chega depois</p></div>`,
+  '#/pintura-certa': `<div class="plano folha"><n-pintura cena="veu" v="0.7" style="--pintura-texto:1;background:#123"></n-pintura><p style="color:#fff">Meta: 70%</p></div>`,
   '#/planos-certos': `<div class="plano folha">A<div class="plano miolo">Miolo na folha</div><div class="plano fio">Linha dentro</div></div>
     <button class="caixa" style="width:200px;height:60px">Botão com contorno</button>
     <div class="plano luz">Uma só</div><span class="n-n lima">3</span>
-    <div class="n-escolhas"><span class="tarja">Opção</span></div><i class="bola n-retrato"></i>
+    <div class="n-escolhas varias"><span class="tarja">Opção</span></div><i class="bola n-retrato"></i>
     <div class="plano folha"><h2>Título</h2><span class="etiqueta">Documento</span></div>`,
   '#/pula': '<p>Um parágrafo que muda de lugar depois de aberto.</p>'.repeat(12)
 };
+window.NRO = { pinturas: { avancar() {} } };
 document.getElementById('tela').innerHTML = TELAS[location.hash] || '';
+setTimeout(() => document.querySelectorAll('n-pintura').forEach(x => x.classList.add('pronta')), location.hash === '#/pintura-tarde' ? 2500 : 0);
 if (location.hash === '#/certa') { document.querySelector('meta[name=viewport]').content = 'width=device-width, initial-scale=1'; document.title = 'Certa | Testes'; }
 /* só pula bem depois de pintar: o navegador não conta o pulo nos 500 ms depois de a janela mudar de tamanho, e a emulação de celular faz isso ao abrir */
 if (location.hash === '#/pula') new PerformanceObserver((l, o) => { o.disconnect(); setTimeout(() => { const d = document.createElement('div'); d.style.height = '500px'; document.querySelector('main').prepend(d); }, 700); }).observe({ type: 'paint', buffered: true });

@@ -5,17 +5,17 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { auditarMarca, resumirMarca, novosDeMarca, REGRAS } from '../marca.mjs';
+import { paresNaLuz, auditarMarca, resumirMarca, novosDeMarca, REGRAS } from '../marca.mjs';
 
 /* o valor vem da biblioteca, como no auditor: o teste não quebra quando ele mudar */
 const RAIO_P = readFileSync(new URL('../../../_biblioteca/fonte/10-tokens.css', import.meta.url), 'utf8').match(/--raio-p:\s*(\w+)/)[1];
 const BIBLIOTECA = `:root{--tinta:#0B1210;--synapse:#CEDC00;--destaque:var(--synapse);--superficie:#FCFDFC;--miolo:#EFF3F1;--ritmo:#FF9B5E;--t-nota:12px;--t-micro:10px;--raio-g:22px;--r:7px;--pilula:999px;--r-chip:var(--pilula);--sombra:0 18px 48px rgba(0,0,0,.2);--f-solene:'NRO Serif',serif;--f-codigo:'IBM Plex Mono',monospace;--brilho:radial-gradient(red,blue)}
 .botao{color:var(--tinta)} .botao.principal{background:var(--tinta)} .linha .nome{color:var(--tinta)}`;
-function rodar(arquivos) {
+function rodar(arquivos, extra = {}) {
   const repo = mkdtempSync(join(tmpdir(), 'auditoria-'));
   try {
     for (const [n, t] of Object.entries({ 'ui/nro-ui.css': BIBLIOTECA, ...arquivos })) { mkdirSync(dirname(join(repo, n)), { recursive: true }); writeFileSync(join(repo, n), t); }
-    const app = { id: 'teste', nome: 'Teste', repo, estatico: { incluir: ['css', 'src', '*.js', '*.html'], ignorar: ['ui'], pecas: [], icones: ['icones.js'] }, biblioteca: ['ui/nro-ui.css'], bibliotecaAntiga: [], tokens: ['ui/nro-ui.css'] };
+    const app = { id: 'teste', nome: 'Teste', repo, estatico: { incluir: ['css', 'src', '*.js', '*.html'], ignorar: ['ui'], pecas: [], icones: ['icones.js'] }, biblioteca: ['ui/nro-ui.css'], bibliotecaAntiga: [], tokens: ['ui/nro-ui.css'], ...extra };
     const r = auditarMarca(app);
     return { ...r, app, regras: [...new Set(r.achados.map(a => a.regra))].sort() };
   } finally { rmSync(repo, { recursive: true }); }
@@ -35,12 +35,14 @@ const CASOS = [
   ['M02', () => css('.a{font-size:11px}'), () => css('.ev .h{font-family:var(--f-codigo);font-size:11px}')],
   ['M03', () => css('.a{font-size:14.5px}'), () => css('.a{font-size:15px}')],
   ['M04', () => css('.a{border-radius:7px}'), () => css('.a{border-radius:var(--raio-g)} .n-retrato{border-radius:50%} .c{border-radius:0 var(--raio-m) var(--raio-m) 0} .d{border-radius:var(--raio-p,8px)}')],
-  ['M04', () => css('.a{border-radius:var(--r)}'), () => css(`.a{border-radius:${RAIO_P}}`)],
+  ['M04', () => css('.a{border-radius:var(--r)}'), () => css('.a{border-radius:var(--raio-p)}')],
+  ['M04', () => css(`.a{border-radius:${RAIO_P}}`), () => css('.a{border-radius:0}')],
   ['M04', () => css('.botao-ic{border-radius:50%}'), () => css('.ponto{border-radius:50%} .spin{border-radius:50%}')],
-  ['M27', () => css('.etapa{border-radius:var(--pilula)}'), () => css('.n-escolhas label{border-radius:var(--pilula)} .n-escolha{border-radius:999px}')],
+  ['M27', () => css('.etapa{border-radius:var(--pilula)}'), () => css('.n-escolhas.varias label{border-radius:var(--pilula)}')],
+  ['M27', () => css('.n-escolhas label{border-radius:var(--pilula)}'), () => css('.n-escolhas.varias>*,.n-escolha:has(input[type=checkbox]){border-radius:999px}')],
   ['M27', () => css('.a{border-radius:999px}'), () => css('.a{border-radius:var(--raio-p)}')],
   ['M27', () => css('.a{height:18px;border-radius:var(--raio-g)}'), () => css('.a{height:60px;border-radius:var(--raio-p)}')],
-  ['M27', () => css('.x,.n-escolha{border-radius:var(--r-chip)}'), () => css('.n-escolha{border-radius:var(--r-chip)}')],
+  ['M27', () => css('.x,.n-escolhas.varias>*{border-radius:var(--r-chip)}'), () => css('.n-escolhas.varias>*{border-radius:var(--r-chip)}')],
   ['M28', () => js('const a = `<header><span class="n-tag">Procedimento</span><h1>${t}</h1></header>`'), () => js('const a = `<header><h1>${t}</h1><span class="n-tag">Procedimento</span></header>`; const b = `<div class="chip"><h2>x</h2></div>`')],
   ['M28', () => css('.doc .eyebrow{background:var(--miolo)}'), () => css('.doc .eyebrow{color:var(--tinta);background:none}')],
   ['M05', () => css('.a{background:linear-gradient(red,blue)}'), () => css('.a{background:linear-gradient(var(--tinta) 0 0) 0/40% 100% no-repeat}')],
@@ -63,6 +65,10 @@ const CASOS = [
   ['M16', () => js('const a = `<p>Conta criada — entre agora</p>`'), () => js("const a = v || '—'; const b = '<td>—</td>'; const c = '10h – 12h'")],
   ['M16', () => js('const a = `<b>${x}</b> — ${y}`'), () => js('const a = `<b>${x}</b>, ${y}`')],
   ['M17', () => js("toast('Submeter nova revisão')"), () => js("toast('Enviar nova revisão'); from('tickets')")],
+  ['M17', () => js("const a = '<h2>Pedir acesso</h2>'"), () => js("const a = '<h2>Solicitar acesso</h2>'; location.hash = '#/pedidos/novo'; function pedir(){} db.from('pedidos').select('pedido_id')")],
+  ['M17', () => js("const a = `<p>${s.nome} está sem dono</p>`"), () => js("const a = `<p>${s.nome} está sem responsável</p>`; const b = s.dono?.nome")],
+  ['M17', () => js("const a = '<button>Dar acesso</button>'"), () => js("const a = '<button>Conceder acesso</button><p>O portal pede a segunda etapa.</p>'")],
+  ['M17', () => js("toast('Usuário apagado.')"), () => js("toast('Conta excluída.'); const a = '<label>Usuário do GitHub</label>'")],
   ['M18', () => css(".a{font-family:'Archivo',sans-serif}"), () => css('.a{font-family:var(--f-titulo)}')],
   ['M19', () => css('.a{text-align:center}'), () => css('.a{text-align:left}')],
   ['M20', () => css('.a{transition:opacity .5s}'), () => css('.a{transition:opacity 200ms ease 1s}')],
@@ -81,7 +87,15 @@ for (const [i, [regra, errado, certo]] of CASOS.entries()) test(`${regra} (${i +
 });
 
 /* as que só se veem na tela aberta estão em navegador.test.mjs */
-test('toda regra tem caso', () => assert.deepEqual(Object.keys(REGRAS).filter(k => k !== 'M00' && REGRAS[k][4] !== 'tela' && !CASOS.some(c => c[0] === k)), []));
+test('toda regra tem caso', () => assert.deepEqual(Object.keys(REGRAS).filter(k => !['M00', 'M29'].includes(k) && REGRAS[k][4] !== 'tela' && !CASOS.some(c => c[0] === k)), []));
+test('M17: a palavra que só vale num sistema não é acusada nos outros', () => {
+  const texto = { 'x.js': "const a = '<b>Nova tarefa</b>'" };
+  assert.deepEqual(rodar(texto, { id: 'membro' }).regras, ['M17']);
+  assert.deepEqual(rodar(texto, { id: 'projects' }).regras, []);
+});
+test('M17: no cofre, usuário é o nome de entrar', () => {
+  assert.deepEqual(rodar({ 'mod-cofre.js': "const a = '<b>Usuário copiado.</b>'" }).regras, []);
+});
 test('a exceção com motivo cala; sem motivo, vira M00', () => {
   assert.deepEqual(css('.a{color:#123456} /* auditar: ok, cor do mapa oficial */'), []);
   assert.deepEqual(css('.a{color:#123456} /* auditar: ok */'), ['M00', 'M01']);
@@ -96,4 +110,11 @@ test('a linha de base cala o antigo, aponta o novo e aceita mudança de arquivo'
   assert.equal(novosDeMarca(mudou.achados, base).length, 0);
   const mais = rodar({ 'css/x.css': '.a{color:#123456}', 'css/z.css': '.a{color:#123456}\n.b{color:#654321}' });
   assert.deepEqual(novosDeMarca(mais.achados, base).map(a => `${a.arquivo}:${a.linha}`), ['css/z.css:1', 'css/z.css:2']);
+});
+
+test('M29: a cor de texto da luz é medida contra o verde e contra o fundo dela', () => {
+  const luz = erro => `:root{--axon:#00594F} .luz{--fundo:var(--axon);--miolo:rgba(255,255,255,.1);--tinta:#FFFFFF;--erro:${erro};--erro-fundo:rgba(255,255,255,.1)}`;
+  assert.deepEqual(paresNaLuz(luz('#B3231A')).map(x => [x.token, x.mal.length]), [['--erro', 3]]);
+  assert.deepEqual(paresNaLuz(luz('#FFC2BC')).map(x => x.mal.map(m => m.em)), [['--miolo', '--erro-fundo']]);
+  assert.deepEqual(paresNaLuz(luz('#FFD0CB')), []);
 });

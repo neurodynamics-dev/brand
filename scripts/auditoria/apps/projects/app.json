@@ -12,7 +12,6 @@
     "ignorar": [
       "node_modules",
       ".git",
-      "ds",
       "dist",
       "ui",
       "db",
@@ -29,18 +28,9 @@
     ]
   },
   "biblioteca": [
-    "ui/nro-ui.css",
     "public/ui/nro-ui.css"
   ],
-  "bibliotecaAntiga": [
-    "ds/neuro.css",
-    "ds/casca.css",
-    "ds/select.css"
-  ],
   "tokens": [
-    "ui/nro-ui.css",
-    "public/ui/nro-ui.css",
-    "ds/tokens.css",
-    "src/estilo/app.css"
+    "public/ui/nro-ui.css"
   ]
 }

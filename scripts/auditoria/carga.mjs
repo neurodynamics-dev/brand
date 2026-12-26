@@ -82,7 +82,7 @@ function modulosDe(app, orc) {
 
 export async function auditarCarga(app, op = {}) {
   const orc = app.orcamento; if (!orc) sair(`${app.id} não tem orcamento.json`);
-  const rotas = rotasDe(app, { ...op, rapido: !op.todas }), vezes = +(op.repetir || orc.repeticoes || 3);
+  const rotas = rotasDe(app, op), vezes = +(op.repetir || orc.repeticoes || 3);
   const nav = await abrirNavegador();
   /* aquece: baixa uma vez as fontes e a biblioteca de verdade que o stub substitui */
   const morno = await subir(app, {}), extra = orc.simulado || [];
@@ -91,9 +91,11 @@ export async function auditarCarga(app, op = {}) {
   morno.fechar();
 
   const vivo = await subir(app, { reescrever: true }), telas = [], js = [];
+  /* o peso não muda de uma vez para outra: basta uma, sem frear. O tempo muda: rede e processador freados, e a mediana. */
+  const comTempo = new Set(op.rotas?.length || op.todas ? rotas.map(r => r.rota) : orc.tempo || [rotas[0]?.rota]);
   for (const { rota } of rotas) {
-    const voltas = [];
-    for (let v = 0; v < vezes; v++) {
+    const voltas = [], freada = comTempo.has(rota);
+    for (let v = 0; v < (freada ? vezes : 1); v++) {
       const pedidos = new Map(); let cdp;
       const { p, ctx, erros } = await abrirRota(nav, app, vivo, { rota, tema: Object.values(app.rotas.temas)[0], largura: 390, altura: 844, toque: true, semMovimento: false, aoAbrir: async (p, ctx) => {
         await p.addInitScript(observar);
@@ -101,26 +103,29 @@ export async function auditarCarga(app, op = {}) {
         await cdp.send('Network.enable'); await cdp.send('Performance.enable');
         cdp.on('Network.requestWillBeSent', e => { if (/^http/.test(e.request.url)) pedidos.set(e.requestId, { url: e.request.url, tipo: e.type, bytes: 0 }); });
         cdp.on('Network.loadingFinished', e => { const x = pedidos.get(e.requestId); if (x) { x.bytes = e.encodedDataLength; x.fim = true; } });
+        if (!freada) return;
         await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: orc.rede.latencia_ms, downloadThroughput: orc.rede.baixa_kbps * 1000 / 8, uploadThroughput: orc.rede.sobe_kbps * 1000 / 8 });
         await cdp.send('Emulation.setCPUThrottlingRate', { rate: orc.cpu });
       } });
       try {
-        await assentar(p, 15_000, 900); await p.waitForTimeout(600);
+        await assentar(p, 15_000, freada ? 900 : 500); if (freada) await p.waitForTimeout(600);
         const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value]));
         const c = await p.evaluate(() => __carga); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-        const chegaram = [...pedidos.values()], soma = {}, fora = new Set();
+        const chegaram = [...pedidos.values()], soma = {}, fora = new Set(), arquivos = [];
         for (const x of chegaram) {
           const u = new URL(x.url), f = u.pathname.match(/^\/__fora\/([^/]+)(\/.*)$/);
           if (f) fora.add(f[1]); else if (u.origin !== vivo.base) { if (!/supabase\.co$/.test(u.hostname)) fora.add(u.hostname); continue; }
           const sim = f && real[f[2]] !== undefined;
-          soma[TIPOS[x.tipo] || 'outros'] = (soma[TIPOS[x.tipo] || 'outros'] || 0) + (sim ? real[f[2]] ?? x.bytes : x.bytes);
+          const tipo = TIPOS[x.tipo] || 'outros', bytes = sim ? real[f[2]] ?? x.bytes : x.bytes;
+          soma[tipo] = (soma[tipo] || 0) + bytes; arquivos.push({ nome: f ? `${f[1]}${decodeURIComponent(f[2])}` : decodeURIComponent(u.pathname).replace(/^\//, '') || 'index.html', tipo, kb: Math.round(bytes / KB * 10) / 10 });
         }
         const kb = k => Math.round((soma[k] || 0) / KB);
-        const meus = chegaram.filter(x => !/supabase\.co/.test(new URL(x.url).hostname));
+        /* a foto de fora, que aqui não chega, é tentada de novo com outra extensão: conta uma vez */
+        const tentou = new Set(), meus = chegaram.filter(x => { const u = new URL(x.url), k = u.origin + u.pathname.replace(/\.\w+$/, ''); if (/supabase\.co/.test(u.hostname)) return false; if (x.fim) return true; if (tentou.has(k)) return false; tentou.add(k); return true; });
         voltas.push({
           total_kb: Math.round(Object.values(soma).reduce((a, b) => a + b, 0) / KB), js_kb: kb('js'), css_kb: kb('css'), fontes_kb: kb('fontes'), imagens_kb: kb('imagens'), pedidos: meus.length,
-          script_ms: Math.round(m.ScriptDuration * 1000), lcp_ms: Math.round(c.lcp), cls: Math.round(c.cls * 1000) / 1000, bloqueio_ms: Math.round(c.longas),
-          terceiros: fora.size, _fora: [...fora], _lcp: c.alvo, _pulo: c.pulos.sort((a, b) => b[0] - a[0])[0]?.[1] || '', _maiores: meus.sort((a, b) => b.bytes - a.bytes).slice(0, 5).map(x => `${decodeURIComponent(new URL(x.url).pathname).split('/').pop()} ${br(x.bytes / KB)} KB`), _js: meus.filter(x => x.tipo === 'Script').map(x => new URL(x.url).pathname.split('/').pop()), ...(v === 0 ? await p.evaluate(imagensEFontes) : {}),
+          ...(freada ? { script_ms: Math.round(m.ScriptDuration * 1000), lcp_ms: Math.round(c.lcp), bloqueio_ms: Math.round(c.longas), cls: Math.round(c.cls * 1000) / 1000 } : {}),
+          terceiros: fora.size, _fora: [...fora], _lcp: c.alvo, _pulo: c.pulos.sort((a, b) => b[0] - a[0])[0]?.[1] || '', _maiores: [...arquivos].sort((a, b) => b.kb - a.kb).slice(0, 5).map(x => `${x.nome.split('/').pop()} ${br(x.kb)} KB`), _arquivos: arquivos.sort((a, b) => b.kb - a.kb), _js: meus.filter(x => x.tipo === 'Script').map(x => new URL(x.url).pathname.split('/').pop()), ...(v === 0 ? await p.evaluate(imagensEFontes) : {}),
         });
       } finally { await ctx.close(); }
     }
@@ -128,11 +133,13 @@ export async function auditarCarga(app, op = {}) {
     for (const k of Object.keys(voltas[0]).filter(k => typeof voltas[0][k] === 'number')) t[k] = mediana(voltas.map(x => x[k]));
     t.sem_dimensao = voltas[0].semDimensao.length; t.sem_display = voltas[0].semDisplay.length;
     t.notas = { lcp: voltas[0]._lcp, pulo: voltas[0]._pulo, maiores: voltas[0]._maiores, terceiros: voltas[0]._fora, imagens: [...new Set(voltas[0].semDimensao)], fontes: voltas[0].semDisplay };
+    /* a primeira tela traz a lista inteira; as outras, só o que baixam a mais */
+    const ja = new Set(telas[0]?.arquivos.map(a => a.nome)); t.arquivos = voltas[0]._arquivos.filter(a => !ja.has(a.nome));
     telas.push(t); op.aoMedir?.(t);
   }
   await nav.close(); vivo.fechar();
-  /* o que toda tela baixa é a abertura, não um módulo sob demanda */
-  const modulos = modulosDe(app, orc).filter(m => rotas.length < 2 || !js.every(j => j.has(m.arquivo)));
+  /* o que mais da metade das telas baixa é a abertura, não um módulo sob demanda */
+  const modulos = modulosDe(app, orc).filter(m => rotas.length < 2 || js.filter(j => j.has(m.arquivo)).length <= js.length / 2);
   return { telas, modulos, http2: vivo.http2 };
 }
 
@@ -142,7 +149,7 @@ export function acharDeCarga(app, r) {
   const orc = app.orcamento, l = [];
   for (const t of r.telas) for (const [codigo, [, medida, , , ]] of Object.entries(MEDIDAS)) {
     const lim = limiteDe(orc, t.rota, medida);
-    if (medida === 'modulo_kb' || lim === undefined || t[medida] <= lim) continue;
+    if (medida === 'modulo_kb' || lim === undefined || t[medida] === undefined || t[medida] <= lim) continue;
     const ruim = codigo === 'C08' ? t[medida] > 4000 : codigo === 'C09' ? t[medida] > .25 : lim > 0 && t[medida] > lim * 2;
     const detalhe = { C01: t.notas.maiores.slice(0, 3).join(', '), C08: t.notas.lcp && `o maior elemento é ${t.notas.lcp}`, C09: t.notas.pulo && `quem mais pula é ${t.notas.pulo}`, C12: t.notas.imagens.slice(0, 3).join(', '), C13: t.notas.fontes.join(', '), C14: t.notas.terceiros.join(', ') }[codigo];
     l.push({ codigo, gravidade: codigo === 'C14' ? 'sugestao' : ruim ? 'impede' : 'corrigir', rota: t.rota, medida, valor: t[medida], limite: lim, detalhe: detalhe || null });
@@ -158,7 +165,7 @@ export function novosDeCarga(app, achados, base) {
 export function resumirCarga(app, r) {
   const achados = acharDeCarga(app, r), notas = {};
   for (const g of new Set(Object.values(MEDIDAS).map(m => m[0]))) {
-    const cs = Object.entries(MEDIDAS).filter(([k, m]) => m[0] === g && k !== 'C14' && k !== 'C11'), usos = r.telas.length * cs.length;
+    const cs = Object.entries(MEDIDAS).filter(([k, m]) => m[0] === g && k !== 'C14' && k !== 'C11'), usos = r.telas.reduce((s, t) => s + cs.filter(([, m]) => t[m[1]] !== undefined).length, 0);
     const fora = achados.filter(a => cs.some(([k]) => k === a.codigo)).length;
     notas[g] = { nota: usos ? Math.round(100 * (1 - fora / usos)) / 10 : 10, fora, usos };
   }
@@ -178,7 +185,14 @@ if (process.argv[1]?.endsWith('carga.mjs')) {
     console.log(`\n${app.nome}, celular, ${app.orcamento.rede.nome}, processador ${app.orcamento.cpu} vezes mais lento\n`);
     console.log('rota'.padEnd(26) + cols.map(c => c[1].padStart(9)).join(''));
     console.log('orçamento'.padEnd(26) + cols.map(([k]) => br(app.orcamento.abertura[k], k === 'cls' ? 1 : 0).padStart(9)).join(''));
-    for (const t of r.telas) console.log(t.rota.padEnd(26) + cols.map(([k]) => (br(t[k], k === 'cls' ? 3 : 0) + (t[k] > limiteDe(app.orcamento, t.rota, k) ? '*' : '')).padStart(9)).join(''));
+    for (const t of r.telas) console.log(t.rota.padEnd(26) + cols.map(([k]) => (t[k] === undefined ? '' : br(t[k], k === 'cls' ? 3 : 0) + (t[k] > limiteDe(app.orcamento, t.rota, k) ? '*' : '')).padStart(9)).join(''));
+    const pri = r.telas[0], max = op.arquivos ? Infinity : 15;
+    if (pri) {
+      console.log(`\nO que ${pri.rota} baixa na primeira carga, por arquivo (KB, comprimido):`);
+      for (const a of pri.arquivos.slice(0, max)) console.log(`  ${br(a.kb, 1).padStart(7)}  ${a.tipo.padEnd(8)} ${a.nome}`);
+      const resto = pri.arquivos.slice(max); if (resto.length) console.log(`  ${br(resto.reduce((s, a) => s + a.kb, 0), 1).padStart(7)}  em mais ${resto.length} arquivos (--arquivos lista todos)`);
+      for (const t of r.telas.slice(1)) if (t.arquivos.length) console.log(`  ${t.rota}: mais ${br(t.arquivos.reduce((s, a) => s + a.kb, 0), 1)} KB em ${t.arquivos.length}: ${t.arquivos.slice(0, 4).map(a => `${a.nome.split('/').pop()} ${br(a.kb, 1)}`).join(', ')}`);
+    }
     console.log('\nMaiores módulos sob demanda (KB): ' + r.modulos.slice(0, 5).map(m => `${m.nome} ${br(m.kb)}`).join(', '));
     for (const k of Object.keys(MEDIDAS)) {
       const l = novos.filter(a => a.codigo === k); if (!l.length) continue;

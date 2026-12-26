@@ -17,7 +17,7 @@ import { gzipSync } from 'node:zlib';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { camadaAberta } from './na-pagina.mjs';
+import { camadaAberta, lerPontos, pinturasProntas, retangulosDoBloco, textosSobreImagem } from './na-pagina.mjs';
 import { BRAND, acharPacote, importarPacote, sair } from './base.mjs';
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.mp4': 'video/mp4', '.webm': 'video/webm' };
@@ -173,6 +173,36 @@ export async function assentar(p, limite = 6000, calma = 450) {
   }), { limite, calma });
   await p.evaluate(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]));
   await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+}
+
+/** Contraste do texto contra os pontos que estão de fato atrás dele, em vários instantes da pintura.
+    `passos`: o que mostrar antes de medir (cada aviso do carrossel), como expressões da página. */
+export async function contrasteNosPontos(p, { instantes = 3, passos = [], dentro } = {}) {
+  const leitora = await p.context().newPage(), piores = new Map(); let textos = 0, semDesenho = 0;
+  await p.bringToFront();
+  const capa = await p.addStyleTag({ content: '[data-aud-sobre].aud-sem-texto *,[data-aud-sobre].aud-sem-texto{-webkit-text-fill-color:transparent!important;text-shadow:none!important}' });
+  const contar = async () => p.evaluate(textosSobreImagem, dentro), vistos = new Set();
+  for (const passo of passos.length ? passos : [null]) {
+    if (passo) { await p.evaluate(passo); await p.waitForTimeout(250); }
+    for (const b of await contar()) {
+      const jaVisto = passo !== passos[0] && passo && await p.evaluate(i => { const e = document.querySelector(`[data-aud-sobre="${i}"]`), s = e.dataset.audMedido === '1'; return s; }, b.i);
+      if (jaVisto) continue;
+      const temPintura = await p.evaluate(i => { const e = document.querySelector(`[data-aud-sobre="${i}"]`); e.dataset.audMedido = '1'; return !!e.querySelector('n-pintura') && !!window.NRO?.pinturas?.avancar; }, b.i);
+      if (temPintura) semDesenho += await p.evaluate(pinturasProntas, { i: b.i, limite: 8000 });
+      for (let v = 0; v < (temPintura ? instantes : 1); v++) {
+        if (v) await p.evaluate(() => NRO.pinturas.avancar(6.3));
+        const m = await p.evaluate(retangulosDoBloco, b.i); if (!m?.textos.length || m.caixa.width < 4 || m.caixa.height < 4) break;
+        if (!v) textos += m.textos.length;
+        await p.evaluate(i => { document.querySelector(`[data-aud-sobre="${i}"]`).classList.add('aud-sem-texto'); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }, b.i);
+        const png = (await p.screenshot({ clip: m.caixa })).toString('base64');
+        await p.evaluate(i => document.querySelector(`[data-aud-sobre="${i}"]`).classList.remove('aud-sem-texto'), b.i);
+        const r = await leitora.evaluate(lerPontos, { png, ...m });
+        r.forEach((x, i) => { const t = m.textos[i], min = t.grande ? 3 : 4.5; if (!x || x.razao >= min) return; const k = `${b.nome}|${t.alvo}|${t.t}`, a = piores.get(k); if (!a || x.razao < a.razao) piores.set(k, { bloco: b.nome, alvo: t.alvo, texto: t.t, ...x, minimo: min }); });
+      }
+    }
+  }
+  await leitora.close(); await capa.evaluate(e => e.remove()); await p.evaluate(() => { document.querySelectorAll('[data-aud-sobre]').forEach(e => { delete e.dataset.audSobre; delete e.dataset.audMedido; }); scrollTo(0, 0); });
+  return { textos, semDesenho, piores: [...piores.values()].sort((a, b) => a.razao - b.razao) };
 }
 
 /** Abre a busca, um menu ou uma janela pelo teclado, a partir do botão. `abrir` é um seletor ou os seletores em sequência. */

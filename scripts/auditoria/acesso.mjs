@@ -9,7 +9,7 @@
 
    Uso, da raiz do brand:
      node scripts/auditoria/acesso.mjs --app membro
-     node scripts/auditoria/acesso.mjs --app membro --rapido       só as telas principais
+     node scripts/auditoria/acesso.mjs --app membro --todas        todas as telas, e não só as principais
      node scripts/auditoria/acesso.mjs --app membro --rotas /,/agenda --tema noite
      node scripts/auditoria/acesso.mjs --app projects --base ultima
    Opções: --json, --url http://localhost:8765 (um servidor no ar), --raiz <pasta>,
@@ -20,13 +20,14 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { argumentos, lista, sair, lerApp, lerBase, cabecalhoDoRelatorio, contar, br, plural, terminar, ROTULO } from './comum/base.mjs';
-import { abrirNavegador, subir, abrirRota, abrirCamada, assentar, emParalelo, axe, axePt } from './comum/navegador.mjs';
+import { abrirNavegador, subir, abrirRota, abrirCamada, assentar, emParalelo, axe, axePt, contrasteNosPontos } from './comum/navegador.mjs';
 import * as pagina from './comum/na-pagina.mjs';
 
 /* codigo: [grupo, gravidade, o que é, como corrigir] */
 export const VERIFICACOES = {
   A00: ['Funciona', 'impede', 'a tela não abriu ou deu erro', 'veja o erro do console na lista'],
   A01: ['Contraste', 'impede', 'texto com pouco contraste', 'use --tinta, --tinta-2 ou --tinta-3: passam em todos os fundos da biblioteca'],
+  A15: ['Contraste', 'impede', 'texto que some sobre a pintura ou a luz', 'suba --pintura-texto (1 ou 2) ou clareie a letra; em .luz use os tons dela'],
   A02: ['Nome e papel', 'impede', 'elemento sem nome ou com papel errado', 'rótulo à vista no campo, aria-label no botão que é só ícone'],
   A03: ['Teclado', 'impede', 'janela não recebe ou não prende o foco', 'use NRO.janela(): o <dialog> do navegador cuida disso'],
   A04: ['Teclado', 'corrigir', 'janela não fecha com Esc ou não devolve o foco', 'use NRO.janela() e abra a partir do botão'],
@@ -41,20 +42,25 @@ export const VERIFICACOES = {
   A13: ['Movimento', 'corrigir', 'movimento com "menos movimento" ligado', 'ponha a animação em @media (prefers-reduced-motion:no-preference)'],
   A14: ['Nome e papel', 'corrigir', 'o título da aba não diz a tela', 'troque document.title a cada rota: "Cofre | SOMA"'],
 };
+/* o nome não repete o que está escrito: atrapalha quem comanda por voz, não impede o uso */
+const MAIS_LEVE = new Set(['label-content-name-mismatch']);
 const DO_AXE = { minor: 'sugestao', moderate: 'corrigir', serious: 'impede', critical: 'impede' };
 const AXE_OPCOES = { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'], resultTypes: ['violations'], rules: { 'target-size': { enabled: true }, 'meta-viewport': { enabled: false } } };
 
-export function rotasDe(app, { rapido, rotas } = {}) {
+/** As telas a abrir: as pedidas, todas (--todas) ou as principais, que cabem em um minuto. */
+export function rotasDe(app, { todas: tudo, rotas } = {}) {
   const todas = app.rotas.rotas;
   if (rotas?.length) return rotas.map(r => todas.find(x => x.rota === r) || { rota: r });
-  return rapido ? todas.filter(r => r.principal) : todas;
+  return tudo ? todas : todas.filter(r => r.principal);
 }
 
 export async function auditarAcesso(app, op = {}) {
   const rotas = rotasDe(app, op), { temas, larguras } = app.rotas, axeJs = axe(), pt = axePt();
   const vistas = Object.entries(larguras).filter(([k]) => !op.largura || k === op.largura).flatMap(([vista, [w, h]]) => Object.keys(temas).filter(t => !op.tema || t === op.tema).map(tema => ({ vista, w, h, tema })));
+  /* sem --todas, o celular fica no primeiro tema: cabe em um minuto, e o contraste do segundo é conferido no computador */
+  if (!op.todas && !op.tema && !op.largura) for (let i = vistas.length; i--;) if (vistas[i].w < 700 && vistas[i].tema !== Object.keys(temas)[0]) vistas.splice(i, 1);
   const vivo = await subir(app, { url: op.url }), nav = await abrirNavegador();
-  const achados = [], telas = [], titulos = new Map(), primeiroTema = Object.keys(temas).find(t => !op.tema || t === op.tema);
+  let semDesenho = 0; const achados = [], telas = [], titulos = new Map(), primeiroTema = Object.keys(temas).find(t => !op.tema || t === op.tema);
   const por = (codigo, onde, x = {}) => achados.push({ codigo, gravidade: x.gravidade || VERIFICACOES[codigo][1], rota: onde.rota, vista: onde.vista, tema: onde.tema, regra: x.regra || null, alvo: x.alvo || null, n: x.n || 1, detalhe: x.detalhe || null });
 
   const medir = async ({ rota, vista, w, h, tema }) => {
@@ -77,8 +83,13 @@ export async function auditarAcesso(app, op = {}) {
         const codigo = x.regra === 'color-contrast' ? 'A01' : x.regra === 'target-size' ? 'A08' : 'A02', pares = {};
         if (codigo === 'A01') for (const n of x.nos) contar(pares, `${n.cor} em ${n.fundo} (${br(n.razao || 0, 2)})`);
         const maior = Object.entries(pares).sort((a, b) => b[1] - a[1])[0];
-        por(codigo, onde, { regra: x.regra, gravidade: codigo === 'A08' ? 'corrigir' : DO_AXE[x.impacto], n: x.nos.length, alvo: x.nos[0].alvo.slice(0, 110), detalhe: codigo === 'A01' ? `${maior[0]}${Object.keys(pares).length > 1 ? `, e mais ${Object.keys(pares).length - 1} pares` : ''}` : x.ajuda });
+        por(codigo, onde, { regra: x.regra, gravidade: codigo === 'A08' || MAIS_LEVE.has(x.regra) ? 'corrigir' : DO_AXE[x.impacto], n: x.nos.length, alvo: x.nos[0].alvo.slice(0, 110), detalhe: codigo === 'A01' ? `${maior[0]}${Object.keys(pares).length > 1 ? `, e mais ${Object.keys(pares).length - 1} pares` : ''}` : x.ajuda });
       }
+
+      /* sobre pintura e luz o axe não sabe dizer: mede os pontos da imagem */
+      const px = await contrasteNosPontos(p, { passos: (app.rotas.girar?.[rota] && await p.evaluate(app.rotas.girar[rota]).catch(() => [])) || [], instantes: +(op.instantes || 3) }), gp = {}; semDesenho += px.semDesenho;
+      for (const x of px.piores) (gp[x.alvo] ??= []).push(x);
+      for (const [alvo, l] of Object.entries(gp)) por('A15', onde, { alvo, n: l.length, detalhe: `"${l[0].texto}" em ${l[0].bloco}: ${br(l[0].razao, 2)} para ${br(l[0].minimo, 1)}, sobre ${l[0].fundo}` });
 
       const lado = await p.evaluate(pagina.rolagemLateral);
       if (lado) por('A12', onde, { alvo: lado.alvo, detalhe: `passa ${lado.sobra} px em ${w} px` });
@@ -132,14 +143,13 @@ export async function auditarAcesso(app, op = {}) {
   await emParalelo(fila, +(op.paginas || 3), medir);
 
   for (const [t, l] of titulos) if (l.length > 1) por('A14', { rota: l[0], vista: 'todas', tema: 'todos' }, { n: l.length, alvo: 'title', detalhe: `"${t}" em ${l.length} telas` });
-  /* busca, menus e janelas: uma por uma, em cada tema e largura */
+  /* busca, menus e janelas: em cada tema e largura */
   const janelas = (app.rotas.janelas || []).filter(j => !op.rotas?.length || op.rotas.includes(j.rota)), abertas = [];
-  for (const j of janelas) {
-    const partes = []; for (const v of vistas) partes.push(await conferirCamada(nav, app, vivo, j, { ...v, valor: temas[v.tema], primeiro: v.tema === primeiroTema }, por, axeJs, pt, op));
-    abertas.push({ nome: j.nome, rota: j.rota, conferida: partes.every(x => !x), ...(partes.find(Boolean) ? { motivo: partes.find(Boolean) } : {}) });
-  }
+  const vezes = janelas.flatMap(j => vistas.map(v => ({ j, v }))), motivos = new Map(janelas.map(j => [j, []]));
+  await emParalelo(vezes, +(op.paginas || 3), async ({ j, v }) => { motivos.get(j).push(await conferirCamada(nav, app, vivo, j, { ...v, valor: temas[v.tema], primeiro: v.tema === primeiroTema }, por, axeJs, pt, op)); });
+  for (const [j, l] of motivos) { const motivo = l.find(Boolean); abertas.push({ nome: j.nome, rota: j.rota, conferida: !motivo, ...(motivo ? { motivo } : {}) }); }
   await nav.close(); vivo.fechar();
-  return { achados, telas, janelas: abertas };
+  return { achados, telas, janelas: abertas, semDesenho };
 }
 
 /** Abre a camada pelo teclado e confere: recebe o foco, prende, fecha com Esc e devolve. Devolve o motivo quando não abriu. */
@@ -155,7 +165,7 @@ async function conferirCamada(nav, app, vivo, j, v, por, axeJs, pt, op) {
     if (!d.nome) por('A02', onde, { gravidade: 'corrigir', regra: 'janela-sem-nome', alvo: d.alvo, detalhe: 'sem aria-label nem aria-labelledby' });
     await p.evaluate(axeJs); await p.evaluate(`axe.configure({ locale: ${pt} })`);
     const r = await p.evaluate(([o, D]) => axe.run(D, o).then(r => r.violations.map(v => ({ regra: v.id, impacto: v.impact, n: v.nodes.length, alvo: v.nodes[0].target.flat().join(' '), ajuda: v.help, cor: v.nodes[0].any[0]?.data }))), [AXE_OPCOES, D]);
-    for (const x of r) por(x.regra === 'color-contrast' ? 'A01' : x.regra === 'target-size' ? 'A08' : 'A02', onde, { regra: x.regra, gravidade: x.regra === 'target-size' ? 'corrigir' : DO_AXE[x.impacto], n: x.n, alvo: x.alvo.slice(0, 110), detalhe: x.cor?.fgColor ? `${x.cor.fgColor} em ${x.cor.bgColor} (${br(x.cor.contrastRatio, 2)})` : x.ajuda });
+    for (const x of r) por(x.regra === 'color-contrast' ? 'A01' : x.regra === 'target-size' ? 'A08' : 'A02', onde, { regra: x.regra, gravidade: x.regra === 'target-size' || MAIS_LEVE.has(x.regra) ? 'corrigir' : DO_AXE[x.impacto], n: x.n, alvo: x.alvo.slice(0, 110), detalhe: x.cor?.fgColor ? `${x.cor.fgColor} em ${x.cor.bgColor} (${br(x.cor.contrastRatio, 2)})` : x.ajuda });
     if (v.primeiro) {
       const g = {}; for (const x of await p.evaluate(pagina.alvos, { minimo: celular ? 44 : 32, linha: 24, dentro: D })) (g[x.alvo] ??= []).push(x);
       for (const [alvo, l] of Object.entries(g)) por(celular ? 'A08' : 'A09', onde, { regra: celular ? 'alvo-44' : 'alvo-32', alvo, n: l.length, detalhe: `${l[0].w} x ${l[0].h} px${l[0].texto ? `, "${l[0].texto}"` : ''}` });
@@ -198,7 +208,7 @@ export function resumirAcesso(app, r) {
     const medidas = r.telas.filter(so).length, fora = [...ruins].filter(k => !k.includes(', ')).length; /* as camadas entram na lista, não na nota da tela */
     grupos[g] = { nota: medidas ? Math.max(0, Math.round(100 * (1 - Math.min(fora, medidas) / medidas)) / 10) : 10, fora: Math.min(fora, medidas), usos: medidas };
   }
-  return { ...cabecalhoDoRelatorio('acesso', app), telas: total, janelas: r.janelas.map(({ nome, conferida, motivo }) => ({ nome, conferida, ...(motivo ? { motivo } : {}) })), notas: grupos, porCodigo, chaves };
+  return { ...cabecalhoDoRelatorio('acesso', app), telas: total, ...(r.semDesenho ? { pinturasSemDesenho: r.semDesenho } : {}), janelas: r.janelas.map(({ nome, conferida, motivo }) => ({ nome, conferida, ...(motivo ? { motivo } : {}) })), notas: grupos, porCodigo, chaves };
 }
 /** Junta por código, regra e alvo: em quantas telas aparece e um exemplo. */
 export function agrupar(achados) {
@@ -217,7 +227,7 @@ export function novosDeAcesso(achados, base) {
 }
 
 if (process.argv[1]?.endsWith('acesso.mjs')) {
-  const op = argumentos(process.argv.slice(2), ['app', 'base', 'raiz', 'rotas', 'tema', 'largura', 'url', 'paginas', 'capturas', 'max']);
+  const op = argumentos(process.argv.slice(2), ['app', 'base', 'raiz', 'rotas', 'tema', 'largura', 'url', 'paginas', 'capturas', 'max', 'instantes']);
   if (op.verificacoes) { for (const [k, [g, grav, o, como]] of Object.entries(VERIFICACOES)) console.log(`${k}  ${ROTULO[grav].padEnd(9)} ${g.padEnd(13)} ${o}\n     ${como}`); process.exit(0); }
   const app = lerApp(op.app, op.raiz), base = lerBase(op.base, app.id, 'acesso');
   if (op.capturas) mkdirSync(op.capturas, { recursive: true });
@@ -233,6 +243,7 @@ if (process.argv[1]?.endsWith('acesso.mjs')) {
       if (l.length > max) console.log(`    e mais ${br(l.length - max)} (--max ${l.length})`);
     }
     for (const j of rel.janelas) if (!j.conferida) console.log(`\n    janela "${j.nome}" não conferida: ${j.motivo}`);
+    if (rel.pinturasSemDesenho) console.log(`\n    ${plural(rel.pinturasSemDesenho, 'pintura não desenhou', 'pinturas não desenharam')} em 8 s: o texto foi medido sobre o degradê do CSS`);
     console.log(`\n${app.nome}: ${plural(rel.telas, 'tela medida', 'telas medidas')}, ${plural(rel.janelas.filter(j => j.conferida).length, 'janela', 'janelas')}`);
     console.log('  ' + Object.entries(rel.notas).map(([n, x]) => `${n} ${br(x.nota, 1)}`).join('   '));
     console.log(falhas.length ? `  ${plural(falhas.length, 'falha', 'falhas')}${base ? ' além da linha de base' : ''}` : `  nada ${base ? 'novo ' : ''}que impeça ou peça correção`);

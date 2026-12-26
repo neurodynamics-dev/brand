@@ -123,7 +123,8 @@ export function movimento() {
 
 /** Guarda a aparência de tudo que recebe foco, antes de focar. */
 export function guardarRepouso() {
-  const olhar = e => { const c = getComputedStyle(e); return [c.outlineStyle === 'none' ? '' : `${c.outlineStyle}${c.outlineWidth}${c.outlineColor}`, c.boxShadow, c.borderTopColor + c.borderTopWidth + c.borderBottomColor + c.borderBottomWidth, c.backgroundColor, c.textDecorationLine].join('|'); };
+  document.activeElement?.blur(); /* a tela pode ter aberto com um campo já focado */
+  const olhar = e => { const c = getComputedStyle(e); return [c.outlineStyle === 'none' ? '' : `${c.outlineStyle}${c.outlineWidth}${c.outlineColor}`, c.boxShadow, c.borderTopColor + c.borderTopWidth + c.borderBottomColor + c.borderBottomWidth, c.backgroundColor, c.textDecorationLine, e.closest('svg') ? c.fill + c.stroke + c.strokeWidth : '', ...['::before', '::after'].map(p => { const x = getComputedStyle(e, p); return x.content === 'none' || x.content === 'normal' ? '' : `${x.outlineStyle}${x.outlineWidth}${x.boxShadow}${x.borderTopColor}${x.backgroundColor}`; })].join('|'); };
   const m = new WeakMap(); for (const e of document.body.querySelectorAll('*')) m.set(e, olhar(e));
   __aud.olhar = olhar; __aud.repouso = m; __aud.passou = [];
 }
@@ -165,7 +166,8 @@ export function marcaNaTela({ synapse, redondo, dentro }) {
   const CONTROLE = 'button,input,select,textarea,summary,kbd,.btn,.chip,.n-filtro,[role=tab],[role=option],[role^=menuitem]';
   const camada = e => e.matches('dialog,[role=dialog],[role=alertdialog],[role=menu],[popover]');
   const grande = e => { const q = caixa(e); return q.width >= 160 && q.height >= 48; };
-  const ehFolha = e => folha !== vazia && fundo(e) === folha && grande(e) && !e.matches(`td,th,${CONTROLE}`);
+  /* a barra que gruda repete a cor da folha para cobrir o que rola: não é outra folha */
+  const ehFolha = e => folha !== vazia && fundo(e) === folha && grande(e) && getComputedStyle(e).position !== 'sticky' && !e.matches(`td,th,${CONTROLE}`);
   /* um plano é o que dá começo e fim a um assunto: folha, miolo, luz, camada, ou qualquer fundo cheio que não seja a mesa */
   const plano = e => e.matches('.luz') || camada(e) || ![vazia, mesa].includes(fundo(e)) && grande(e);
   const acima = (e, teste) => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (teste(a)) return a; return null; };
@@ -204,9 +206,25 @@ export function marcaNaTela({ synapse, redondo, dentro }) {
   const eRedondo = new RegExp(redondo, 'i');
   for (const e of todos) {
     const c = getComputedStyle(e), q = caixa(e), t = c.borderTopLeftRadius, raio = t.endsWith('%') ? parseFloat(t) / 100 * Math.min(q.width, q.height) : parseFloat(t);
-    if (!raio || q.height < 14 || raio * 2 < q.height - .5 || !pintado(c) || e.matches('input[type=radio],input[type=checkbox]') || e.closest('.n-escolhas')) continue;
+    if (!raio || q.height < 14 || raio * 2 < q.height - .5 || !pintado(c) || e.matches('input[type=radio],input[type=checkbox]') || e.closest('.n-escolhas.varias,.n-escolha:has(input[type=checkbox])')) continue;
     if (q.width > q.height * 1.25) por('M27', nome(e), `raio ${Math.round(raio) > 99 ? 'de pílula' : Math.round(raio)} em ${Math.round(q.height)} px de altura`);
     else if (!eRedondo.test(`${e.getAttribute('class') || ''} ${e.parentElement.getAttribute('class') || ''}`)) por('M04', nome(e), 'círculo que não é retrato, ponto nem marca de estado');
+  }
+
+  /* pintura: uma por bloco, com o valor escrito, e com a luz fora do caminho do texto */
+  const BLOCO = 'n-pintura,.n-mz,.n-widget,.n-superficie,.luz,.card,.n-secao,.n-miolo,.slide,li,a,section,article';
+  const donos = new Map();
+  for (const x of raiz.querySelectorAll('n-pintura')) { if (!visivel(x)) continue; const d = x.parentElement.closest(BLOCO) || x.parentElement; (donos.get(d) || donos.set(d, []).get(d)).push(x); }
+  for (const [d, l] of donos) {
+    if (l.length > 1) por('M30', nome(d), `${l.length} pinturas: ${l.map(x => x.getAttribute('cena')).join(' e ')}`);
+    const tx = (d.innerText || '').trim(), medida = l.some(x => x.hasAttribute('v') && !x.hasAttribute('hora'));
+    if (medida ? !/\d/.test(tx) : !/\p{L}{2}|\d/u.test(tx)) por('M31', nome(d), medida ? 'a pintura mostra uma medida e o bloco não traz número' : 'o bloco não tem texto');
+    for (const x of l) {
+      if (parseFloat(getComputedStyle(x).getPropertyValue('--pintura-texto')) > 0) continue;
+      const q = caixa(x), tw = document.createTreeWalker(d, 4), sob = [];
+      while (tw.nextNode()) { const e = tw.currentNode.parentElement; if (!tw.currentNode.data.trim() || !visivel(e) || x.contains(e) || e.closest('.sr')) continue; const g = document.createRange(); g.selectNodeContents(tw.currentNode); const t = g.getBoundingClientRect(); if (t.width > 3 && t.left < q.right - 4 && t.right > q.left + 4 && t.top < q.bottom - 4 && t.bottom > q.top + 4) sob.push(tw.currentNode.data.trim()); }
+      if (sob.length) por('M32', nome(d), `${x.getAttribute('cena')} atrás de "${sob[0].slice(0, 30)}"`);
+    }
   }
 
   /* 7. rótulo em caixa acima do título */
@@ -220,4 +238,56 @@ export function marcaNaTela({ synapse, redondo, dentro }) {
     }
   }
   return [...r.values()];
+}
+
+/** Os textos que ficam sobre pintura, luz ou outra imagem de fundo, com cor, tamanho e retângulos. Marca cada bloco com data-aud-sobre. */
+export function textosSobreImagem(dentro) {
+  const raiz = (dentro && document.querySelector(dentro)) || document.body, blocos = new Set();
+  for (const e of raiz.querySelectorAll('n-pintura,.luz,[style*="background-image"]')) if (__aud.visivel(e)) blocos.add(e.localName === 'n-pintura' ? e.parentElement : e);
+  const soltos = [...blocos].filter(b => ![...blocos].some(o => o !== b && o.contains(b)));
+  document.querySelectorAll('[data-aud-sobre]').forEach(e => delete e.dataset.audSobre); soltos.forEach((b, i) => { b.dataset.audSobre = i; });
+  return soltos.map((b, i) => ({ i, nome: __aud.nome(b) }));
+}
+/** Cada cena é compilada à parte e entra esmaecendo: espera as do bloco ficarem prontas e paradas. Devolve quantas não chegaram a desenhar. */
+export async function pinturasProntas({ i, limite }) {
+  const r = document.querySelector(`[data-aud-sobre="${i}"]`); if (!r) return 0;
+  r.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const l = [...r.querySelectorAll('n-pintura')].filter(x => x.clientWidth && x.clientHeight && getComputedStyle(x).display !== 'none'), fim = performance.now() + limite;
+  while (l.some(x => !x.classList.contains('pronta')) && performance.now() < fim) await new Promise(ok => setTimeout(ok, 50));
+  await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+  await Promise.race([Promise.allSettled(l.flatMap(x => x.getAnimations({ subtree: true })).map(a => a.finished)), new Promise(ok => setTimeout(ok, 1500))]);
+  return l.filter(x => !x.classList.contains('pronta')).length;
+}
+export function retangulosDoBloco(i) {
+  const r = document.querySelector(`[data-aud-sobre="${i}"]`); if (!r || !__aud.visivel(r)) return null;
+  r.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const o = [], tw = document.createTreeWalker(r, 4), cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), q = r.getBoundingClientRect();
+  while (tw.nextNode()) {
+    const t = tw.currentNode, e = t.parentElement; if (!t.data.trim() || e.closest('.sr,[aria-hidden=true],[inert],[hidden],script,style')) continue;
+    const c = getComputedStyle(e); if (c.visibility === 'hidden' || +c.opacity === 0) continue;
+    cv.clearRect(0, 0, 1, 1); cv.fillStyle = c.color; cv.fillRect(0, 0, 1, 1); const [R, G, B, A] = cv.getImageData(0, 0, 1, 1).data, g = document.createRange(); g.selectNodeContents(t);
+    for (const x of g.getClientRects()) {
+      if (x.width <= 3 || x.left < 0 || x.top < 0 || x.right > innerWidth + 1 || x.bottom > innerHeight + 1) continue;
+      const z = document.elementFromPoint(x.x + x.width / 2, x.y + x.height / 2); if (z && !r.contains(z)) continue;
+      o.push({ t: t.data.trim().slice(0, 40), alvo: __aud.nome(e), x: x.x, y: x.y, w: x.width, h: x.height, c: [R, G, B, A / 255], grande: parseFloat(c.fontSize) >= 24 || parseFloat(c.fontSize) >= 18.6 && +c.fontWeight >= 700 });
+    }
+  }
+  return { textos: o, caixa: { x: Math.max(0, q.x), y: Math.max(0, q.y), width: Math.min(innerWidth, q.right) - Math.max(0, q.x), height: Math.min(innerHeight, q.bottom) - Math.max(0, q.y) } };
+}
+/** Lê a captura e devolve, para cada texto, o contraste dos 5% de pontos piores. Roda numa página em branco. */
+export async function lerPontos({ png, textos, caixa }) {
+  const im = new Image(); im.src = `data:image/png;base64,${png}`; await im.decode();
+  const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const x2 = cv.getContext('2d', { willReadFrequently: true }); x2.drawImage(im, 0, 0);
+  const d = x2.getImageData(0, 0, cv.width, cv.height).data, k = im.width / caixa.width, f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, L = (r, g, b) => .2126 * f(r) + .7152 * f(g) + .0722 * f(b);
+  return textos.map(t => {
+    const l = [], [r, g, b, a] = t.c;
+    for (let y = Math.max(0, t.y - caixa.y); y < t.y - caixa.y + t.h; y += 2) for (let x = Math.max(0, t.x - caixa.x); x < t.x - caixa.x + t.w; x += 2) {
+      const X = Math.round(x * k), Y = Math.round(y * k); if (X >= cv.width || Y >= cv.height) continue;
+      const i = (Y * cv.width + X) * 4, [R, G, B] = [d[i], d[i + 1], d[i + 2]], p = L(r * a + R * (1 - a), g * a + G * (1 - a), b * a + B * (1 - a)), q = L(R, G, B);
+      l.push([(Math.max(p, q) + .05) / (Math.min(p, q) + .05), R, G, B]);
+    }
+    if (!l.length) return null;
+    l.sort((m, n) => m[0] - n[0]); const p = l[Math.floor(l.length * .05)];
+    return { razao: p[0], fundo: '#' + p.slice(1).map(v => v.toString(16).padStart(2, '0')).join('') };
+  });
 }

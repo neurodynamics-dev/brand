@@ -88,7 +88,8 @@ export function ultimaBase() {
 }
 
 export function commitDe(repo) {
-  try { return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: repo, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return null; }
+  const git = (...a) => execFileSync('git', a, { cwd: repo, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  try { return git('rev-parse', '--short', 'HEAD') + (git('status', '--porcelain', '-uno') ? ' com mudanças' : ''); } catch { return null; }
 }
 /** Só a parte que muda de um relatório para outro: sem isto, dois relatórios iguais dariam diff. */
 export const cabecalhoDoRelatorio = (auditor, app) => ({ auditor, app: app.id, nome: app.nome, em: new Date().toISOString(), commit: commitDe(app.repo) });

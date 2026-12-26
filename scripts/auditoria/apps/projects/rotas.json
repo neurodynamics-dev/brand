@@ -1,5 +1,5 @@
 {
- "//": "As telas que os auditores abrem. 'principal' marca as do --rapido e as do carga.mjs. Tela nova entra aqui.",
+ "//": "As telas que os auditores abrem. 'principal' marca as que os auditores abrem sem --todas. Tela nova entra aqui.",
  "temas": {
   "papel": "claro",
   "noite": "escuro"

@@ -27,6 +27,7 @@
    ============================================================ */
 import { readFileSync, statSync, readdirSync, existsSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
+import { contraste, lerCor, sobre } from './comum/cor.mjs';
 import { AQUI, BRAND, argumentos, lista, sair, json, lerApp, lerBase, chave, contar, cabecalhoDoRelatorio, br, plural, terminar, ROTULO, GRAVIDADES } from './comum/base.mjs';
 import { lerFolha, lerAtributo, lerTokens, resolverVar, separar, sujeito, classesDe } from './comum/css.mjs';
 import { lerArquivo, lerScript, VALOR, TAG } from './comum/texto.mjs';
@@ -63,7 +64,11 @@ export const REGRAS = {
   M24: ['Forma', 'corrigir', 'borda ou linha separando assuntos fora de uma superfície', 'cada assunto na sua .n-superficie, com --vao entre elas; linha só entre itens da mesma lista', 'tela'],
   M25: ['Forma', 'corrigir', 'mais de uma luz na tela', 'deixe a .luz na pergunta principal; as outras viram superfície comum', 'tela'],
   M26: ['Cor', 'corrigir', 'cor de família fora de .tom-*, UI.quadro e dado', 'UI.quadro(icone) já escolhe a família; fora dele, .tom-<familia> com --tf, --tt e --tc; em dado, uma propriedade --x'],
-  M27: ['Forma', 'corrigir', 'pílula fora da escolha de várias opções', 'use --raio ou --raio-p, até metade da altura; pílula só em .n-escolhas'],
+  M29: ['Cor', 'corrigir', 'cor de texto que some dentro da luz', 'clareie o tom em .luz, nos tokens da biblioteca, ou apague o fundo dele'],
+  M30: ['Forma', 'corrigir', 'mais de uma pintura no mesmo bloco', 'uma UI.pintura por bloco: a segunda vira UI.partes, UI.riscos ou nada', 'tela'],
+  M31: ['Texto', 'corrigir', 'pintura sem o número ou o nome escrito ao lado', 'a pintura não informa sozinha: escreva o valor no mesmo bloco', 'tela'],
+  M32: ['Letra', 'corrigir', 'texto sobre a pintura sem --pintura-texto', 'no CSS do lugar, --pintura-texto:1 com texto à esquerda, ou 2 num bloco cheio de texto', 'tela'],
+  M27: ['Forma', 'corrigir', 'pílula fora da escolha de várias opções', 'use --raio ou --raio-p, até metade da altura; pílula só em UI.escolhas({ varias:true })'],
   M28: ['Forma', 'corrigir', 'rótulo acima do título: eyebrow, etiqueta em caixa ou pílula', 'tire, ou ponha a informação na linha de meta, abaixo do título, ou no fim dela'],
 };
 
@@ -78,7 +83,6 @@ const GRADIENTE = new RegExp(CFG.gradiente, 'i');
 /* os raios vêm da biblioteca: mudou lá, muda aqui. O valor do celular também vale. */
 const RAIO = new Map(CFG.raios.aceitos.map(n => [n, []])), VAR_RAIO = new RegExp(`var\\(\\s*(${CFG.raios.aceitos.join('|')})\\s*(?:,[^()]*)?\\)`, 'g');
 for (const r of lerFolha(readFileSync(join(BRAND, CFG.raios.arquivo), 'utf8'))) for (const d of r.decls) RAIO.get(d.prop)?.push(d.valor);
-const RAIOS = new Set([...RAIO.values()].flat());
 const PULSO = /\bUI\.pulso\b|(?<![\w-])n-pulso\b|class(?:Name)?=["'][^"']*\b(?:pulso|batimento|ecg)\b/g;
 const VOCAB = CFG.vocabulario.map(v => ({ ...v, re: new RegExp(v.re, 'giu') }));
 
@@ -144,6 +148,18 @@ function superficiesAninhadas(tags) {
   return r;
 }
 
+/* Cada cor de texto da luz contra o verde da casa e contra os fundos que a biblioteca põe por cima dele. */
+export function paresNaLuz(css, cfg = CFG.paresNaLuz) {
+  const l = lerFolha(css), do_ = sel => Object.fromEntries(l.filter(r => r.seletor.trim() === sel).flatMap(r => r.decls.map(d => [d.prop, d.valor])));
+  const tk = { ...do_(':root'), ...do_(cfg.bloco) }, pos = Object.fromEntries(l.filter(r => r.seletor.trim() === cfg.bloco).flatMap(r => r.decls.map(d => [d.prop, d.pos]))), mapa = new Map(Object.entries(tk)), ruins = [];
+  const cor = n => lerCor(resolverVar(tk[n] || '', mapa)), chao = cor(cfg.chao); if (!chao) return ruins;
+  for (const t of cfg.textos) {
+    const c = cor(t); if (!c) continue;
+    const mal = cfg['por cima'].filter(f => !f.endsWith('-fundo') || f === `${t}-fundo`).map(f => ({ em: f || cfg.chao, razao: contraste(c, f && cor(f) ? sobre(cor(f), chao) : chao) })).filter(x => x.razao < cfg.minimo);
+    if (mal.length) ruins.push({ token: t, valor: tk[t], pos: pos[t] ?? 0, mal });
+  }
+  return ruins;
+}
 /* Uma etiqueta que fecha logo antes de um h1, h2 ou h3 abrir. */
 function rotulosAcimaDoTitulo(tags) {
   const l = [...tags].sort((a, b) => a.pos - b.pos), r = [];
@@ -187,6 +203,7 @@ export function auditarMarca(app, { alvos = [], regras = null } = {}) {
       achados.push({ regra, arquivo: nome, linha: n + 1, trecho: t, ...(detalhe ? { detalhe } : {}) });
     };
 
+    if (nome === CFG.paresNaLuz.arquivo) for (const x of paresNaLuz(bruto)) { usos.Cor++; apontar('M29', x.pos, `${x.token}:${x.valor}`, x.mal.map(m => `${br(m.razao, 2)} sobre ${m.em}`).join(', ')); }
     const { folhas, estilos, textos, tags, literais } = lerArquivo(nome, bruto);
     const declarar = (d, sel, emAtributo, irmas = []) => {
       const onde = emAtributo ? `style="${d.prop}:${d.valor}"` : `${sel.replace(/\s+/g, ' ').slice(-60)}{${d.prop}:${d.valor}}`;
@@ -232,8 +249,8 @@ export function auditarMarca(app, { alvos = [], regras = null } = {}) {
         const pilula = /var\(--pilula\)/.test(cru) || maior >= 99 || alta >= 14 && maior * 2 > alta;
         if (pilula && fora.length && !redondo) apontar('M27', d.pos, onde, /var\(--pilula\)/.test(cru) || maior >= 99 ? undefined : `raio ${br(maior)} em ${br(alta)} px de altura`);
         else if (!pilula) {
-          const ruins = partes.filter(x => !(/^0(px|%)?$|^(inherit|initial|unset)$|calc\(|\uE000/.test(x) || RAIO.has(x.match(/^var\((--[\w-]+)\)$/)?.[1]) || RAIOS.has(x) || /^(50|100)%$/.test(x) && redondo));
-          if (ruins.length) apontar('M04', d.pos, onde, /%$/.test(ruins[0]) ? 'círculo que não é retrato, ponto nem marca de estado' : cru === v ? undefined : `vale ${cru}`);
+          const ruins = partes.filter(x => !(/^0(px|%)?$|^(inherit|initial|unset)$|calc\(|\uE000/.test(x) || RAIO.has(x.match(/^var\((--[\w-]+)\)$/)?.[1]) || /^(50|100)%$/.test(x) && redondo));
+          if (ruins.length) apontar('M04', d.pos, onde, /%$/.test(ruins[0]) ? 'círculo que não é retrato, ponto nem marca de estado' : [...RAIO].find(([, l]) => l.includes(ruins[0])) ? `escreva var(${[...RAIO].find(([, l]) => l.includes(ruins[0]))[0]})` : cru === v ? undefined : `vale ${cru}`);
         }
       }
       /* linear-gradient(cor 0 0), de uma cor só, é o jeito de pintar uma barra chapada */
@@ -270,7 +287,7 @@ export function auditarMarca(app, { alvos = [], regras = null } = {}) {
       const suj = separar(r.seletor).map(s => classesDe(sujeito(s))[0]).find(c => daBiblioteca.has(c));
       if (classesDe(r.seletor).some(c => /^(?:n-)?(?:pulso|batimento|ecg)$/.test(c))) apontar('M22', r.ini + f.texto.slice(r.ini - f.pos).search(/\S/), r.seletor.replace(/\s+/g, ' '));
       /* o rótulo de cima do título com fundo, contorno ou canto próprio */
-      if (/eyebrow|\bolho\b|kicker|sobretit/i.test(sujeito(separar(r.seletor)[0]))) { const d = r.decls.find(d => /^(background(-color)?|border|border-radius)$/.test(d.prop) && !/^(none|0|0px|transparent|inherit|unset)$/.test(d.valor)); if (d) { usos.Forma++; apontar('M28', d.pos, `${r.seletor.replace(/\s+/g, ' ').slice(-60)}{${d.prop}:${d.valor}}`); } }
+      if (/eyebrow|\bolho\b|kicker|sobretit/i.test(sujeito(separar(r.seletor)[0] || ''))) { const d = r.decls.find(d => /^(background(-color)?|border|border-radius)$/.test(d.prop) && !/^(none|0|0px|transparent|inherit|unset)$/.test(d.valor)); if (d) { usos.Forma++; apontar('M28', d.pos, `${r.seletor.replace(/\s+/g, ' ').slice(-60)}{${d.prop}:${d.valor}}`); } }
       /* .n-widget .x{background:var(--superficie)}: a folha dentro da folha */
       for (const parte of separar(r.seletor)) {
         const fora = classesDe(parte.slice(0, parte.length - sujeito(parte).length)).find(c => CFG.superficies.planos.includes(c)), d = r.decls.find(d => /^background(-color)?$/.test(d.prop) && /^var\(--(superficie|card)\)$/.test(d.valor));
@@ -332,7 +349,7 @@ export function auditarMarca(app, { alvos = [], regras = null } = {}) {
       for (const m of t.texto.matchAll(SEPARA)) apontar('M16', t.pos + m.index + m[0].length - 1, perto(m.index + m[0].length));
       if (/^\s+[—–]\s+$/.test(t.texto)) apontar('M16', t.pos, `"${t.texto}"`);
       const semTag = t.texto.replaceAll(TAG, ' ');
-      for (const v of VOCAB) for (const m of semTag.matchAll(v.re)) apontar('M17', t.pos + m.index, perto(m.index), `"${m[0]}": use ${v.use}`);
+      for (const v of VOCAB) if ((!v.apps || v.apps.includes(app.id)) && !(v.menos && new RegExp(v.menos).test(nome))) for (const m of semTag.matchAll(v.re)) apontar('M17', t.pos + m.index, perto(m.index), `"${m[0]}": use ${v.use}`);
     }
   }
 
@@ -344,12 +361,12 @@ export function auditarMarca(app, { alvos = [], regras = null } = {}) {
 /* ---------------- a tela aberta ----------------
    O que só se vê com a página montada. O navegador só é chamado aqui: ler
    o código continua sem depender dele. */
-export async function auditarTelas(app, r, { rotas, rapido, url, tema, aoMedir } = {}) {
+export async function auditarTelas(app, r, { rotas, todas, url, tema, aoMedir } = {}) {
   const { abrirNavegador, subir, abrirRota, abrirCamada, assentar } = await import('./comum/navegador.mjs');
   const { instalar, marcaNaTela } = await import('./comum/na-pagina.mjs');
   const { rotasDe } = await import('./acesso.mjs');
   const { temas, larguras, janelas = [] } = app.rotas, [w, h] = Object.values(larguras)[0];
-  const fila = [...rotasDe(app, { rapido, rotas }), ...janelas.filter(j => !rotas?.length || rotas.includes(j.rota))];
+  const fila = [...rotasDe(app, { todas, rotas }), ...janelas.filter(j => !rotas?.length || rotas.includes(j.rota))];
   const vivo = await subir(app, { url }), nav = await abrirNavegador(), telas = [], falhou = [];
   for (const x of fila) {
     const onde = `tela ${x.rota}${x.nome ? `, ${x.nome}` : ''}`;
@@ -410,7 +427,7 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split(sep).join(
   }
   const app = lerApp(op.app, op.raiz), regras = op.regra ? lista(op.regra) : null;
   const r = auditarMarca(app, { alvos: op._, regras });
-  if (op.telas || op.rotas) { await auditarTelas(app, r, { rotas: op.rotas && lista(op.rotas), rapido: op.rapido, url: op.url, tema: op.tema }); if (regras) r.achados = r.achados.filter(a => regras.includes(a.regra)); }
+  if (op.telas || op.rotas) { await auditarTelas(app, r, { rotas: op.rotas && lista(op.rotas), todas: op.todas, url: op.url, tema: op.tema }); if (regras) r.achados = r.achados.filter(a => regras.includes(a.regra)); }
   const base = lerBase(op.base, app.id, 'marca'), novos = novosDeMarca(r.achados, base), rel = resumirMarca(app, r);
   const falhas = novos.filter(a => REGRAS[a.regra][1] !== 'sugestao');
   if (op.json) console.log(JSON.stringify({ ...rel, ...(base ? { novos: novos.length } : {}), achados: base ? novos : r.achados }, null, 1));

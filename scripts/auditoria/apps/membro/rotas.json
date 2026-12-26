@@ -1,5 +1,5 @@
 {
- "//": "As telas que os auditores abrem, no endereço de _3.0/MISSAO.md. 'principal' marca as do --rapido e as do carga.mjs. Tela nova entra aqui.",
+ "//": "As telas que os auditores abrem, no endereço de _3.0/MISSAO.md. 'principal' marca as que os auditores abrem sem --todas. 'girar' devolve os passos de uma tela que troca de conteúdo sozinha. Tela nova entra aqui.",
  "temas": {
   "papel": "claro",
   "noite": "escuro"
@@ -11,6 +11,7 @@
  "complementosDoStub": [
   "testes/stub-acessos.js"
  ],
+ "girar": { "/": "Array.from({ length: (window.state?.avisos || state.avisos || []).length }, (_, i) => `irBoard(${i})`)" },
  "rotas": [
   { "rota": "/", "principal": true },
   { "rota": "/caixa", "principal": true },
