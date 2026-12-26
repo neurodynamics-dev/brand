@@ -1,0 +1,16 @@
+{
+ "nome": "Portal do Membro",
+ "repositorio": "../membro",
+ "servir": ".",
+ "abertura": "membro",
+ "porta": 8765,
+ "estatico": {
+  "incluir": ["index.html", "nucleo", "css", "mod-*.js", "sala.html", "sala.js", "sala.css", "quiosque.html", "quiosque.js", "quiosque.css", "rsvp.html", "admin.html", "descadastrar.html", "noticia.html", "deslizar.js", "deslizar.css", "patrimonio-etiquetas.js", "auth", "oauth", "sso", "tour.html", "tour-ensaio.js", "labbio", "quiz/index.html", "aproveitamento", "curadoria"],
+  "ignorar": ["node_modules", ".git", "ds", "ui", "vendor", "db", "testes", "scripts", "supabase", "biblioteca", "mailer", "fontes", "marca", "css/00-antigo.css"],
+  "pecas": ["mod-criador.js", "mod-mailer.js", "mod-marca.js", "mod-relatorios.js", "mod-reporte.js", "css/criador.css", "patrimonio-etiquetas.js", "doc-nro.js"],
+  "icones": ["nucleo/icones.js"]
+ },
+ "biblioteca": ["ui/nro-ui.css"],
+ "bibliotecaAntiga": ["ds/neuro.css", "ds/casca.css", "ds/select.css", "css/00-antigo.css"],
+ "tokens": ["ui/nro-ui.css", "ds/tokens.css", "css/00-antigo.css"]
+}

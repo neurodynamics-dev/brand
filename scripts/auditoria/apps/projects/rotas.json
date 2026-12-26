@@ -1,0 +1,34 @@
+{
+ "//": "As telas que os auditores abrem. 'principal' marca as do --rapido e as do carga.mjs. Tela nova entra aqui.",
+ "temas": {
+  "papel": "claro",
+  "noite": "escuro"
+ },
+ "larguras": {
+  "computador": [1440, 900],
+  "celular": [390, 844]
+ },
+ "rotas": [
+  { "rota": "/", "principal": true },
+  { "rota": "/minhas", "principal": true },
+  { "rota": "/horas" },
+  { "rota": "/carga" },
+  { "rota": "/pessoas/42" },
+  { "rota": "/config" },
+  { "rota": "/p/EQUIO", "principal": true },
+  { "rota": "/p/EQUIO/gantt", "principal": true },
+  { "rota": "/p/EQUIO/quadro", "principal": true },
+  { "rota": "/p/EQUIO/recursos" },
+  { "rota": "/p/EQUIO/horas" },
+  { "rota": "/p/EQUIO/riscos" },
+  { "rota": "/p/EQUIO/status" },
+  { "rota": "/p/EQUIO/ajustes" },
+  { "rota": "/p/TRB-5" },
+  { "rota": "/t/EQU-7", "principal": true }
+ ],
+ "janelas": [
+  { "nome": "Novo quadro", "rota": "/p/EQUIO/quadro", "abrir": "button:has-text('Novo quadro')" },
+  { "nome": "Novo relatório", "rota": "/p/EQUIO/status", "abrir": "button:has-text('Novo relatório')" },
+  { "nome": "Novo risco", "rota": "/p/EQUIO/riscos", "abrir": "button:has-text('Novo risco')" }
+ ]
+}

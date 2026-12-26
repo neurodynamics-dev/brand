@@ -1,0 +1,31 @@
+{
+  "nome": "Biblioteca de interface",
+  "repositorio": ".",
+  "estatico": {
+    "incluir": [
+      "_biblioteca/fonte"
+    ],
+    "ignorar": [
+      "node_modules",
+      "fontes",
+      "icones",
+      "dist",
+      "montar.mjs"
+    ],
+    "pecas": [],
+    "icones": [
+      "_biblioteca/fonte/ui.js"
+    ],
+    "tokens": [
+      "_biblioteca/fonte/10-tokens.css"
+    ],
+    "defineTokens": [
+      "_biblioteca/fonte/*.css"
+    ]
+  },
+  "biblioteca": [],
+  "bibliotecaAntiga": [],
+  "tokens": [
+    "_biblioteca/fonte/10-tokens.css"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "nome": "Projects",
+  "repositorio": "../projects",
+  "servir": "dist",
+  "abertura": "projects",
+  "estatico": {
+    "incluir": [
+      "index.html",
+      "src",
+      "public"
+    ],
+    "ignorar": [
+      "node_modules",
+      ".git",
+      "ds",
+      "dist",
+      "ui",
+      "db",
+      "docs",
+      "superset",
+      "e2e"
+    ],
+    "pecas": [
+      "src/lib/exportar.ts",
+      "src/portabilidade"
+    ],
+    "icones": [
+      "src/ui/icones.tsx"
+    ]
+  },
+  "biblioteca": [
+    "ui/nro-ui.css",
+    "public/ui/nro-ui.css"
+  ],
+  "bibliotecaAntiga": [
+    "ds/neuro.css",
+    "ds/casca.css",
+    "ds/select.css"
+  ],
+  "tokens": [
+    "ui/nro-ui.css",
+    "public/ui/nro-ui.css",
+    "ds/tokens.css",
+    "src/estilo/app.css"
+  ]
+}

@@ -1,0 +1,17 @@
+/* ============================================================
+   NRO · Biblioteca de interface
+   Um arquivo só, em camadas. Quem vem depois manda em quem vem
+   antes, sem guerra de seletor:
+
+     base        elementos nus: texto, foco, seleção
+     antigo      o CSS de antes da 3.0, enquanto uma tela não migra
+     tokens      cor, tipo, espaço, forma, movimento
+     blocos      botão, campo, estado, pessoa, linha, tabela...
+     padroes     cabeçalho, caixa, decisão, quadro, widgets...
+     casca       trilho, topo do celular, paleta, plataformas
+     telas       o que é próprio de uma tela
+     utilidades  poucas, e sempre por último
+
+   Gerado de brand/_biblioteca/fonte por montar.mjs.
+   ============================================================ */
+@layer base, antigo, tokens, blocos, padroes, casca, telas, utilidades;

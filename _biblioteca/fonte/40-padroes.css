@@ -1,0 +1,186 @@
+/* ============================================================
+   Padrões: blocos que juntos resolvem uma tela.
+   Tudo o que está solto na página é uma superfície, com o mesmo espaço
+   entre elas (--vao). O cabeçalho é a única coisa que fica direto na mesa.
+   ============================================================ */
+@layer padroes{
+
+/* ---------- cabeçalho de tela ----------
+   Voltar ou trilha, título, a frase que diz o que importa agora e as ações. */
+.cab,.n-cab{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 var(--e5);padding:var(--e2) 0 0;border:0}
+.cab-linha,.n-cab-linha{display:flex;align-items:center;justify-content:space-between;gap:var(--e3) var(--e5);flex-wrap:wrap;width:100%}
+.cab h1,.n-cab h1{margin:0;min-width:0;font-family:var(--f-titulo);font-weight:400;font-size:var(--t-1);line-height:1.08;letter-spacing:-.04em;overflow-wrap:anywhere}
+.n-cab .n-guia,.cab .n-guia{font-size:var(--t-base);color:var(--tinta-3);line-height:1.5}
+.cab-acoes,.n-cab-acoes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cab-meta,.n-cab-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px var(--e3);font-size:var(--t-menor);color:var(--tinta-3)}
+.cab-voltar,.voltar,.n-voltar{display:inline-flex;align-items:center;gap:6px;min-height:30px;margin:0;font-size:var(--t-menor);font-weight:450;color:var(--tinta-3);letter-spacing:0;text-transform:none}
+.cab-voltar:hover,.voltar:hover,.n-voltar:hover{color:var(--tinta)}
+@media (pointer:coarse){.cab-voltar,.voltar,.n-voltar{min-height:44px}}
+.trilha,.n-trilha{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:var(--t-menor);color:var(--tinta-3);min-height:30px}
+.trilha a:hover,.n-trilha a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:.2em}
+.trilha>*+*::before,.n-trilha>*+*::before{content:'/';margin-right:8px;color:var(--linha-campo)}
+@media (max-width:700px){.cab-acoes,.n-cab-acoes{width:100%}.cab-acoes>.btn,.n-cab-acoes>.btn{flex:1 1 auto}}
+
+/* seção: uma superfície com título */
+.n-secao{margin:0 0 var(--vao)}
+.n-secao.solta{background:none;padding:0;margin-bottom:var(--e5)}
+.n-secao.solta>.n-secao-topo{padding-inline:4px}
+
+/* barra de busca e filtros. Solta, fica na mesa sobre a lista; dentro de
+   uma superfície, é a primeira linha dela. */
+.ferramentas,.filtros,.n-barra{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 var(--e3);padding:0;border:0;background:none}
+.ferramentas .fld,.filtros .fld,.n-barra .fld{margin:0}
+.ferramentas .busca,.n-barra .n-busca{flex:1 1 240px;max-width:380px}
+.ferramentas .busca>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ferramentas .total,.n-barra .total{margin-left:auto;font-size:var(--t-menor);color:var(--tinta-3);white-space:nowrap}
+.n-busca{position:relative;display:flex;align-items:center}
+.n-busca svg{position:absolute;left:12px;width:17px;height:17px;color:var(--tinta-3);pointer-events:none}
+.n-busca input{padding-left:36px!important;border-radius:var(--raio)!important}
+.n-busca kbd{position:absolute;right:12px}
+
+/* ---------- as etapas: por onde passou, onde está, o que falta ----------
+   Um bloco por etapa. Cumprida, leva o visto; a atual é a cheia; o que
+   ainda não aconteceu é hachurado. Embaixo, quem e quando. */
+.n-caminho{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:0 0 var(--e4);padding:0}
+.n-caminho>li{min-width:0;display:flex;flex-direction:column;gap:8px;font-size:var(--t-menor);color:var(--tinta-3);line-height:1.35}
+.n-etapa{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;padding:5px 12px 5px 15px;border-radius:var(--raio);background-color:var(--toque-2);color:var(--tinta);font-weight:500;min-width:0}
+.n-etapa b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n-etapa svg{width:16px;height:16px;flex:none}
+.n-caminho>li.feito .n-etapa{background:var(--acento-fundo)}.n-caminho>li.feito .n-etapa svg{color:var(--acento)}
+.n-caminho>li.agora .n-etapa{background:var(--marca);color:var(--marca-tx)}
+.n-caminho>li.agora .n-etapa::after{content:'';width:7px;height:7px;flex:none;margin-right:3px;border-radius:50%;background:var(--destaque);animation:n-respira 2.4s ease-in-out infinite}
+.n-caminho>li.falta .n-etapa{background:repeating-linear-gradient(115deg,var(--risca) 0 1.5px,transparent 1.5px 6px);color:var(--tinta-3)} /* auditar: ok, a hachura: o que ainda não aconteceu */
+.n-caminho>li.falta .n-etapa b{padding:1px 7px;margin-left:-7px;border-radius:var(--raio-p);background:var(--superficie)}
+:is(.n-janela,.n-folha) .n-caminho>li.falta .n-etapa b{background:var(--camada)}
+.n-caminho>li.parou .n-etapa{background:var(--erro-fundo);color:var(--erro)}
+.n-etapa-d{padding:0 6px 0 15px;display:flex;flex-direction:column;gap:6px;min-width:0}
+@keyframes n-respira{0%,100%{opacity:1}50%{opacity:.35}}
+@media (max-width:760px){
+  .n-caminho{grid-auto-flow:row;grid-auto-columns:auto;gap:8px}
+  .n-caminho>li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+  .n-etapa-d{padding:0}
+}
+
+/* ---------- linha do tempo: só de acrescentar ---------- */
+.n-tempo{display:flex;flex-direction:column}
+.n-tempo>li{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 12px;padding:0 0 var(--e4)}
+.n-tempo>li:last-child{padding-bottom:0}
+.n-tempo>li:not(:last-child)::before{content:'';position:absolute;left:17.5px;top:40px;bottom:4px;border-left:1px solid var(--linha-2)}
+.n-tempo .n-marco{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--miolo);color:var(--tinta-2)}
+.n-tempo .n-marco svg{width:18px;height:18px}
+.n-tempo p{line-height:1.45;padding-top:7px}
+.n-tempo time{font-size:var(--t-menor);color:var(--tinta-3)}
+.n-tempo .fala{margin-top:6px;padding:10px 14px;border-radius:4px var(--raio-m) var(--raio-m) var(--raio-m);background:var(--miolo);white-space:pre-wrap}
+
+/* ---------- o dia em riscos ----------
+   Um risco a cada quarto de hora. Alto é compromisso, baixo é tempo livre,
+   apagado já passou; a linha tracejada é agora. */
+.n-dia{position:relative;padding-top:22px;user-select:none}
+.n-dia-g{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:end;height:84px}
+.n-dia-g i{grid-row:1;justify-self:center;width:min(4px,62%);height:18%;border-radius:2px;background:var(--acento);opacity:.34}
+.n-dia-g i.on{height:78%;opacity:1}
+.n-dia-g i.on.abre{height:100%}
+.n-dia-g i.on.vivo{background:var(--destaque)}
+.n-dia-g i.ido{opacity:.16}.n-dia-g i.on.ido{opacity:.4}
+.n-dia-ev{grid-row:1;align-self:stretch;z-index:1;margin:-6px -2px;border-radius:var(--raio-p);transition:background var(--rapido)}
+.n-dia-ev:hover,.n-dia-ev:focus-visible{background:var(--toque-2)}
+.n-dia-hs{position:relative;height:18px;margin-top:8px;font-size:var(--t-nota);color:var(--tinta-3);font-variant-numeric:tabular-nums}
+.n-dia-hs span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.n-dia-hs span:first-child{transform:none}.n-dia-hs span:last-child{transform:translateX(-100%)}
+.n-dia-agora{position:absolute;z-index:2;top:-20px;bottom:0;border-left:1.5px dashed var(--destaque-linha,currentColor);pointer-events:none}
+.luz .n-dia{--destaque-linha:var(--synapse)}
+.n-dia-agora span{position:absolute;top:0;left:7px;font-size:var(--t-nota);font-weight:500;line-height:1.2;white-space:nowrap}
+.n-dia-agora.fim span{left:auto;right:7px}
+
+/* ---------- índice: o catálogo ----------
+   Cada entrada é um ladrilho com nome, frase e ícone. */
+.n-indice{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:var(--vao);margin:0 0 var(--vao)}
+.n-indice>a,.n-indice>button{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:start;gap:4px 12px;min-height:104px;padding:18px var(--dentro);border:0;border-radius:var(--raio-g);background:var(--superficie);width:100%;text-align:left;transition:background var(--rapido)}
+.n-indice>a:hover,.n-indice>button:hover{background:var(--folha)}
+.n-indice b{font-family:var(--f-titulo);font-weight:450;font-size:var(--t-4);line-height:1.25;letter-spacing:-.02em}
+.n-indice small{grid-column:1/-1;font-size:var(--t-menor);color:var(--tinta-3);line-height:1.45}
+.n-indice>*>svg{grid-row:1;grid-column:2;width:18px;height:18px;margin-top:2px;color:var(--tinta-3);transition:transform var(--medio) var(--curva),color var(--rapido)}
+.n-indice>a:hover>svg,.n-indice>button:hover>svg{transform:translateX(3px);color:var(--tinta)}
+:is(.n-superficie,.n-widget,.n-secao:not(.solta),.card,.n-duas-lista,.n-duas-detalhe,.n-janela,.n-folha,.luz) .n-indice{gap:8px;margin:0}
+:is(.n-superficie,.n-widget,.n-secao:not(.solta),.card,.n-duas-lista,.n-duas-detalhe,.n-janela,.n-folha,.luz) .n-indice>*{background:var(--miolo);border-radius:var(--raio-m);min-height:0;padding:14px 16px}
+:is(.n-superficie,.n-widget,.n-secao:not(.solta),.card,.n-duas-lista,.n-duas-detalhe,.n-janela,.n-folha,.luz) .n-indice>*:hover{background:var(--toque-2)}
+
+/* ---------- capa: foto e uma frase ---------- */
+.n-capa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--void);color:var(--pia-1);min-height:clamp(220px,32vh,340px);overflow:hidden;border-radius:var(--raio-g);margin:0 0 var(--vao)}
+.n-capa-tx{display:flex;flex-direction:column;align-items:flex-start;gap:var(--e3);padding:clamp(20px,2.6vw,36px)}
+.n-capa-tx h2,.n-capa-tx h3{color:inherit;font-size:clamp(28px,3vw,46px);line-height:1;letter-spacing:-.045em;margin:0 0 auto;max-width:14ch}
+.n-capa-tx p{color:var(--pia-3);max-width:42ch}
+.n-capa-tx a:not(.btn){display:inline-flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--sulco-1)}
+.n-capa-foto{position:relative;min-height:180px}
+.n-capa-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.n-capa{grid-template-columns:minmax(0,1fr)}.n-capa-foto{order:-1;aspect-ratio:16/9;min-height:0}}
+
+/* ---------- lista e detalhe: duas superfícies lado a lado ---------- */
+.n-duas{display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:var(--vao);align-items:start}
+.n-duas-lista,.n-duas-detalhe{background:var(--superficie);border-radius:var(--raio-g);padding:var(--dentro);min-width:0}
+.n-duas-lista{padding-block:10px;max-height:calc(100dvh - var(--alto) - 28px);overflow:auto;position:sticky;top:calc(var(--alto) + 4px);scrollbar-width:thin}
+@media (max-width:1080px){.n-duas{grid-template-columns:minmax(0,1fr)}.n-duas-lista{position:static;max-height:none}.n-duas.aberto .n-duas-lista{display:none}.n-duas:not(.aberto) .n-duas-detalhe{display:none}}
+
+/* objeto: principal e lateral, cada assunto na sua superfície */
+.objeto,.n-objeto{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,336px);gap:var(--vao);align-items:start}
+.objeto>*,.n-objeto>*{min-width:0}
+.objeto-lateral,.n-lateral{position:sticky;top:calc(var(--alto) + 4px);display:flex;flex-direction:column;gap:var(--vao);min-width:0}
+:is(.objeto-lateral,.n-lateral)>*{margin:0}
+.objeto.larga{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
+@media (max-width:1080px){.objeto,.objeto.larga,.n-objeto{grid-template-columns:minmax(0,1fr)}.objeto-lateral,.n-lateral{position:static}}
+
+/* ---------- decisão: a barra que fica à mão, solta sobre a página ---------- */
+.n-decisao,.barra-acoes{position:sticky;bottom:var(--vao);z-index:20;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:var(--vao);padding:12px 12px 12px var(--dentro);border:0;border-radius:var(--raio-g);background:var(--camada);box-shadow:var(--sombra)}
+.barra-acoes{justify-content:space-between}
+.n-decisao .dir{margin-left:auto}
+.n-decisao p{flex:1 1 220px;font-size:var(--t-menor);color:var(--tinta-3)}
+.barra-acoes.flutua{backdrop-filter:none}
+@media (max-width:900px){.n-decisao,.barra-acoes{bottom:calc(68px + env(safe-area-inset-bottom));padding:12px}}
+
+/* passos de um formulário: o mesmo bloco, em uma linha só */
+.etapas,.n-passos{list-style:none;display:flex;gap:4px;margin:0 0 var(--e4);padding:0;border:0}
+.etapas li,.n-passos li{position:relative;display:flex;align-items:center;flex:1 1 0;min-width:0;min-height:32px;padding:0 14px;border-radius:var(--raio);font-size:var(--t-menor);color:var(--tinta-3);background:repeating-linear-gradient(115deg,var(--risca) 0 1.5px,transparent 1.5px 6px);white-space:nowrap} /* auditar: ok, a hachura: o que ainda não aconteceu */
+.etapas li::before,.n-passos li::before{content:none}
+.etapas .n,.n-passos .n{display:none}
+.etapas .t,.n-passos .t{overflow:hidden;text-overflow:ellipsis;padding:1px 7px;margin-left:-7px;border-radius:var(--raio-p);background:var(--fundo)}
+:is(.n-superficie,.card,.n-secao:not(.solta)) :is(.etapas,.n-passos) .t{background:var(--superficie)}
+:is(.n-janela,.n-folha) :is(.etapas,.n-passos) .t{background:var(--camada)}
+.etapas li.feita,.n-passos li.feita{background:var(--acento-fundo);color:var(--tinta)}
+.etapas li.atual,.n-passos li.atual{background:var(--marca);color:var(--marca-tx);font-weight:500}
+:is(.etapas,.n-passos) li:is(.feita,.atual) .t{background:none!important}
+@media (max-width:640px){.etapas li:not(.atual),.n-passos li:not(.atual){flex:0 0 26px;padding:0}.etapas li:not(.atual) .t,.n-passos li:not(.atual) .t{display:none}}
+
+/* coluna de formulário e de leitura */
+.n-coluna,.tpl-f{max-width:var(--w-fluxo)}
+.tpl-e{max-width:var(--w-leitura)}
+
+/* ajuste: o que é à esquerda, o controle à direita */
+.ajustes,.n-ajustes{display:flex;flex-direction:column;padding:4px var(--dentro);background:var(--superficie);border-radius:var(--raio-g);margin:0 0 var(--vao)}
+:is(.n-superficie,.n-widget,.n-secao:not(.solta),.card,.n-duas-lista,.n-duas-detalhe,.n-janela,.n-folha) :is(.ajustes,.n-ajustes){padding:0;background:none;border-radius:0;margin:0}
+.ajuste,.n-ajuste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e3) var(--e5);padding:18px 0;border:0}
+:is(.ajuste,.n-ajuste)+:is(.ajuste,.n-ajuste){border-top:1px solid var(--linha)}
+.ajuste h3,.n-ajuste h3{font-size:var(--t-base);font-weight:500;margin:0 0 2px;letter-spacing:0}
+.ajuste p,.n-ajuste p{font-size:var(--t-menor);color:var(--tinta-3);max-width:52ch}
+@media (max-width:760px){.ajuste,.n-ajuste{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- widgets: a grade de doze ----------
+   Na mesma linha, todos têm a mesma altura: as bordas se alinham. */
+.n-widgets{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--vao);align-items:stretch;margin:0 0 var(--vao)}
+.n-widget{grid-column:span 4;display:flex;flex-direction:column}
+.n-widget.w3{grid-column:span 3}.n-widget.w5{grid-column:span 5}.n-widget.w6{grid-column:span 6}.n-widget.w7{grid-column:span 7}.n-widget.w8{grid-column:span 8}.n-widget.w12{grid-column:1/-1}
+.n-widget-corpo{flex:1;display:flex;flex-direction:column;min-width:0}
+.n-widget-corpo>.fim,.n-widget>.fim{margin-top:auto}
+@media (max-width:1180px){.n-widget,.n-widget:is(.w3,.w5,.w6,.w7){grid-column:span 6}.n-widget:is(.w8,.w12){grid-column:1/-1}}
+@media (max-width:760px){.n-widgets>.n-widget{grid-column:1/-1}}
+
+/* conclusão: o momento em que algo ficou pronto */
+.n-feito,.ok-page{padding:var(--e6) var(--dentro);margin:0 0 var(--vao);background:var(--superficie);border-radius:var(--raio-g);text-align:left}
+.n-feito-marca{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 0 var(--e4);border-radius:50%;background:var(--ok-fundo);color:var(--ok)}
+.n-feito-marca svg{width:26px;height:26px}
+.n-feito h1,.n-feito h2,.ok-page h2{font-family:var(--f-titulo);font-weight:400;font-size:var(--t-1);line-height:1.08;letter-spacing:-.04em;margin:0 0 var(--e2)}
+.n-feito p,.ok-page p{max-width:56ch;color:var(--tinta-2);line-height:1.5}
+.ok-page .circ{display:none}
+.ok-page .acts{justify-content:flex-start!important}
+@media (prefers-reduced-motion:no-preference){.n-feito-marca svg path{stroke-dasharray:24;animation:n-risca .5s .1s var(--curva) backwards}}
+@keyframes n-risca{from{stroke-dashoffset:24}}
+}
