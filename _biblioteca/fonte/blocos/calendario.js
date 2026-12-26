@@ -92,12 +92,15 @@
   const ordem = (a, b) => (comHora(a) ? 1 : 0) - (comHora(b) ? 1 : 0) || a.de.localeCompare(b.de) || (a.hi || 0) - (b.hi || 0) || (b.hf || 0) - (a.hf || 0) || String(a.titulo).localeCompare(String(b.titulo), 'pt');
   const foi = i => { const h = hoje(), a = i.ate || i.de; return a < h || (a === h && comHora(i) && (i.hf ?? i.hi) <= agoraMin()); };
   const mexe = (t, i) => !!t.c.aoMover && (!t.c.podeMover || t.c.podeMover(i));
-  const porExtenso = i => [i.titulo, (i.ate || i.de) !== i.de ? `${longa(i.de)} a ${longa(i.ate)}` : longa(i.de), comHora(i) ? `${hm(i.hi)} a ${hm(i.hf ?? i.hi)}` : (i.ate || i.de) === i.de ? 'o dia inteiro' : '', i.sub, i.pend && 'espera a sua resposta', i.nao && 'você não vai'].filter(Boolean).join(', ');
+  /* o nome para quem ouve começa pelo que está escrito, na mesma ordem, e completa com o que não coube */
+  const porExtenso = (i, html) => { const dito = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    return [dito, ...[(i.ate || i.de) !== i.de ? `${longa(i.de)} a ${longa(i.ate)}` : longa(i.de), comHora(i) ? `${hm(i.hi)} a ${hm(i.hf ?? i.hi)}` : (i.ate || i.de) === i.de ? 'o dia inteiro' : '', i.sub, i.pend && 'espera a sua resposta', i.nao && 'você não vai'].filter(Boolean).map(esc).filter(x => !dito.includes(x))].join(', '); };
+  const curta = d => `${CURTO[dow(d)]} ${longa(d).split(', ')[1]}`;
   const classes = (t, i) => ['n-cal-ev', i.pend && 'pend', i.nao && 'nao', foi(i) && 'foi', mexe(t, i) && 'move', i.classe].filter(Boolean).join(' ');
   /* o href deixa abrir em outra aba; sem ele, é botão */
   function ev(t, i, { cls = '', css = '', dentro, titulo:tt = true } = {}) {
-    const tag = i.href ? 'a' : 'button';
-    return `<${tag} ${i.href ? `href="${esc(i.href)}" draggable="false"` : 'type="button"'} class="${classes(t, i)}${cls ? ' ' + cls : ''}" data-id="${esc(i.id)}" style="${i.cor ? `--cc:${esc(i.cor)};` : ''}${css}" aria-label="${esc(porExtenso(i))}"${tt ? ` title="${esc(i.titulo)}${comHora(i) ? ', ' + hm(i.hi) + ' a ' + hm(i.hf ?? i.hi) : ''}${i.dica ? ', ' + esc(i.dica) : ''}"` : ''}>${dentro ?? `<span class="t">${esc(i.titulo)}</span>`}</${tag}>`;
+    const tag = i.href ? 'a' : 'button', miolo = (dentro ?? `<span class="t">${esc(i.titulo)}</span>`).replace(/<\/span><span/g, '</span> <span');
+    return `<${tag} ${i.href ? `href="${esc(i.href)}" draggable="false"` : 'type="button"'} class="${classes(t, i)}${cls ? ' ' + cls : ''}" data-id="${esc(i.id)}" style="${i.cor ? `--cc:${esc(i.cor)};` : ''}${css}" aria-label="${porExtenso(i, miolo)}"${tt ? ` title="${esc(i.titulo)}${comHora(i) ? ', ' + hm(i.hi) + ' a ' + hm(i.hf ?? i.hi) : ''}${i.dica ? ', ' + esc(i.dica) : ''}"` : ''}>${miolo}</${tag}>`;
   }
   /* faixas: o que dura mais de um dia fica na mesma linha do começo ao fim */
   function faixas(l, dias) {
@@ -132,13 +135,13 @@
   /* no celular, a semana em cima do dia: trocar de dia sem voltar */
   function tira(t, l) {
     return `<div class="n-cal-tira" role="group" aria-label="Dias da semana">${fila(segunda(t.ref), 7).map(d => { const q = noDia(l, d);
-      return `<button type="button" data-n-dia="${d}" aria-pressed="${d === t.ref}"${d === hoje() ? ' class="hoje"' : ''} aria-label="${longa(d)}, ${conta(q.length)}"><span>${CURTO[dow(d)]}</span><b>${nDia(d)}</b>${pontos(q)}</button>`; }).join('')}</div>`;
+      return `<button type="button" data-n-dia="${d}" aria-pressed="${d === t.ref}"${d === hoje() ? ' class="hoje"' : ''} aria-label="${curta(d)}, ${conta(q.length)}"><span>${CURTO[dow(d)]}</span> <b>${nDia(d)}</b>${pontos(q)}</button>`; }).join('')}</div>`;
   }
   const pontos = q => `<span class="n-cal-pts" aria-hidden="true">${q.slice(0, 3).map(i => `<i style="${i.cor ? `--cc:${esc(i.cor)}` : ''}"></i>`).join('')}</span>`;
 
   function grade(t, l) {
     const { dias } = periodo(t), h = t.c.hora || 48, hj = hoje(), fx = faixas(l.filter(largo), dias), nf = Math.max(0, ...fx.map(x => x.f + 1)), teto = t.todoAberto ? nf : Math.min(nf, nf === 4 ? 4 : 3), some = fx.filter(x => x.f >= teto).length;
-    const cab = dias.map(d => `<${t.visao === 'dia' ? 'span' : 'button type="button"'} class="n-cal-dcab${d === hj ? ' hoje' : ''}" data-n-dia="${d}"${d === hj ? ' aria-current="date"' : ''} aria-label="${longa(d)}, ${conta(noDia(l, d).length)}"><span>${CURTO[dow(d)]}</span><b>${nDia(d)}</b></${t.visao === 'dia' ? 'span' : 'button'}>`).join('');
+    const cab = dias.map(d => `<${t.visao === 'dia' ? 'span' : 'button type="button"'} class="n-cal-dcab${d === hj ? ' hoje' : ''}" data-n-dia="${d}"${d === hj ? ' aria-current="date"' : ''} aria-label="${curta(d)}, ${conta(noDia(l, d).length)}"><span>${CURTO[dow(d)]}</span> <b>${nDia(d)}</b></${t.visao === 'dia' ? 'span' : 'button'}>`).join('');
     const horas = Array.from({ length:24 }, (_, k) => `<span style="--i:${k}">${k ? z(k) + ':00' : ''}</span>`).join('');
     const col = d => `<div class="n-cal-col${d === hj ? ' hoje' : ''}${dow(d) > 4 ? ' fds' : ''}" data-dia="${d}">${colunas(l.filter(i => comHora(i) && i.de === d)).map(({ i, a, c, n, s }) => {
       const dur = Math.max((i.hf ?? i.hi) - i.hi, 25), curto = dur * h / 60 < 40, hora = `<span class="h">${hm(i.hi)}${curto || dur * h / 60 < 56 && n > 1 ? '' : ' a ' + hm(i.hf ?? i.hi)}</span>`;
@@ -176,7 +179,7 @@
   function lista(t, l) {
     const { dias } = periodo(t), hj = hoje(), com = dias.map(d => [d, noDia(l, d)]).filter(([d, q]) => q.length || d === hj);
     if (!com.some(([, q]) => q.length)) return `<div class="n-cal-vazio">${UI.vazio ? UI.vazio(typeof t.c.vazio === 'object' ? t.c.vazio : { titulo:'Nada marcado nestes dias', texto:t.c.vazio || 'As setas mostram os dias antes e depois.' }) : 'Nada marcado nestes dias'}</div>`;
-    return `<div class="n-cal-lista">${com.map(([d, q]) => `<section class="n-cal-ld${d === hj ? ' hoje' : ''}${d < hj ? ' foi' : ''}"><h3><button type="button" data-n-dia="${d}" aria-label="${longa(d)}"><b>${nDia(d)}</b><span>${d === hj ? 'hoje' : DIAS[dow(d)]}<small>${MESES[nMes(d)]}</small></span></button></h3>${linhas(t, q, d) || '<p class="n-cal-nada">Nada marcado para hoje.</p>'}</section>`).join('')}</div>`;
+    return `<div class="n-cal-lista">${com.map(([d, q]) => `<section class="n-cal-ld${d === hj ? ' hoje' : ''}${d < hj ? ' foi' : ''}"><h3><button type="button" data-n-dia="${d}"><b>${nDia(d)}</b> <span>${d === hj ? 'hoje' : DIAS[dow(d)]} <small>${MESES[nMes(d)]}</small></span></button></h3>${linhas(t, q, d) || '<p class="n-cal-nada">Nada marcado para hoje.</p>'}</section>`).join('')}</div>`;
   }
 
   function desenhar(t) {

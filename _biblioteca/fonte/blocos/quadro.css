@@ -73,7 +73,7 @@
 .n-kan-menu{position:absolute;top:5px;right:5px;z-index:2;opacity:0;background:var(--n-kan-folha)}
 .n-kan-cartao:hover .n-kan-menu,.n-kan-menu:focus-visible,.n-kan-menu[aria-expanded="true"]{opacity:1}
 @media (hover:none){.n-kan-menu{opacity:1}}
-@media (pointer:coarse){.n-kan-menu{width:40px!important;height:40px!important;top:0;right:0;background:none}}
+@media (pointer:coarse){.n-kan-menu{width:44px!important;height:44px!important;top:0;right:0;background:none}}
 
 /* compacta: o código, o título numa linha e o pé; o resto fica na lista */
 .n-kan.compacta .n-kan-cartao{gap:3px;padding:7px 10px 8px 11px}
@@ -129,7 +129,8 @@
 .n-kan-linha+.n-kan-linha::before{content:'';position:absolute;top:0;left:47px;right:12px;border-top:1px solid var(--linha)}
 .n-kan-linha:hover{background:var(--toque)}
 .n-kan-linha>:is(.n-bic,.n-kan-est){position:relative;z-index:1}
-.n-kan-est{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px}
+.n-kan-est{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px}
+.n-kan :is(.n-kan-cab,.n-kan-linha) .n-bic{width:32px;height:32px}
 .n-kan-linha .n-kan-marca{width:17px;height:17px}
 .n-kan-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
 .n-kan-sub{display:flex;flex-wrap:wrap;gap:0 10px;font-size:var(--t-menor);color:var(--tinta-3)}
