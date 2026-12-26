@@ -72,7 +72,7 @@ export function lerMarcacao(html, desloca = 0) {
     return `<${nome}${at}>${encher(corpo, ' ')}</${nome}>`;
   });
   const corrido = semBloco.replace(/<\/?[a-zA-Z](?:[^<>"']|"[^"]*"|'[^']*')*>?/g, (m, pos) => {
-    tags.push({ pos: pos + desloca, texto: m });
+    tags.push({ pos: pos + desloca, texto: m, ate: desloca + html.length });
     for (const a of m.matchAll(/\sstyle\s*=\s*("([^"]*)"|'([^']*)')/g)) { const v = a[2] ?? a[3]; estilos.push({ pos: pos + desloca + a.index + a[0].length - v.length - 1, texto: v }); }
     for (const a of m.matchAll(new RegExp(`\\s(${NOMES})\\s*=\\s*("([^"]*)"|'([^']*)')`, 'g'))) { const v = a[3] ?? a[4]; if (v && !NAO_E_TEXTO.test(v)) textos.push({ pos: pos + desloca + a.index + a[0].length - v.length - 1, texto: v, onde: a[1] }); }
     return encher(m, TAG);

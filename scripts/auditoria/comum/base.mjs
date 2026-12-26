@@ -17,8 +17,6 @@ export const AQUI = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const BRAND = join(AQUI, '..', '..');
 export const LINHAS_DE_BASE = join(BRAND, 'sistema-visual', 'auditoria');
 export const GRAVIDADES = ['impede', 'corrigir', 'sugestao'];
-/* quanto cada gravidade pesa na ordem do que mais atrapalha */
-export const PESO = { impede: 100, corrigir: 20, sugestao: 3 };
 export const ROTULO = { impede: 'impede', corrigir: 'corrigir', sugestao: 'sugestão' };
 
 /** `--chave valor`, `--chave=valor` e `--chave` (verdadeiro); repetir junta. */

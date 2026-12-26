@@ -17,6 +17,17 @@
   .gira{width:20px;height:20px;animation:gira 1s linear infinite}
   @keyframes gira{to{transform:rotate(1turn)}}
   .escondido{position:absolute;left:-9999px}
+  /* o que quase todo sistema faz, e que já enganou a medida: transição de quase zero em tudo */
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+  /* os planos da biblioteca, para as regras da marca que só se veem com a tela aberta */
+  :root{--fundo:#E8EDEB;--superficie:#FCFDFC;--miolo:#EFF3F1}
+  .plano{padding:20px;min-height:60px;margin:0 0 12px}
+  .folha{background:var(--superficie)}.miolo{background:var(--miolo)}.luz{background:#00594F;color:#fff}
+  .fio{border-bottom:1px solid #999}.caixa{border:1px solid #999}
+  .tarja{display:inline-block;height:24px;padding:0 10px;border-radius:12px;background:#ddd}
+  .bola{display:inline-block;width:24px;height:24px;border-radius:50%;background:#ddd}
+  .etiqueta{display:block;width:90px;height:22px;border:1px solid #999}
+  .lima{background:#CEDC00}.serifa{font-family:'NRO Serif',serif}
   .janela{position:fixed;inset:20% auto auto 20%;background:#fff;border:1px solid;padding:20px}
 </style>
 </head>
@@ -37,6 +48,17 @@ const TELAS = {
     <label for="n">Nome</label> <input id="n" type="text" style="min-height:44px"> <div>Um texto comprido</div>
     <button id="abre" style="min-height:44px" onclick="document.getElementById('boa').showModal()">Abrir a janela boa</button>
     <dialog id="boa" aria-label="Boa"><button style="min-height:44px">Dentro</button> <button style="min-height:44px" onclick="this.closest('dialog').close()">Fechar</button></dialog>`,
+  '#/planos-errados': `<div class="plano folha">A<div class="plano folha">Folha na folha</div></div>
+    <div class="plano fio">Linha solta</div><div class="plano caixa">Caixa de borda</div>
+    <div class="plano luz">Uma</div><div class="plano luz">Outra</div>
+    <p class="lima">Enfeite</p><p class="serifa">Título solene</p>
+    <span class="tarja">Pílula</span> <i class="bola"></i>
+    <div class="plano folha"><span class="etiqueta">Documento</span><h2>Título com rótulo em cima</h2></div>`,
+  '#/planos-certos': `<div class="plano folha">A<div class="plano miolo">Miolo na folha</div><div class="plano fio">Linha dentro</div></div>
+    <button class="caixa" style="width:200px;height:60px">Botão com contorno</button>
+    <div class="plano luz">Uma só</div><span class="n-n lima">3</span>
+    <div class="n-escolhas"><span class="tarja">Opção</span></div><i class="bola n-retrato"></i>
+    <div class="plano folha"><h2>Título</h2><span class="etiqueta">Documento</span></div>`,
   '#/pula': '<p>Um parágrafo que muda de lugar depois de aberto.</p>'.repeat(12)
 };
 document.getElementById('tela').innerHTML = TELAS[location.hash] || '';

@@ -31,6 +31,6 @@ main:focus,[tabindex="-1"]:focus{outline:none}
 }
 @layer utilidades{
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.salto{position:fixed;top:8px;left:8px;z-index:200;padding:10px 14px;background:var(--tinta);color:var(--papel);border-radius:var(--pilula);transform:translateY(-160%)}
+.salto{position:fixed;top:8px;left:8px;z-index:200;padding:10px 14px;background:var(--tinta);color:var(--papel);border-radius:var(--raio);transform:translateY(-160%)}
 .salto:focus{transform:none}
 }

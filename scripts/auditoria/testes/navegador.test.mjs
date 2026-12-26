@@ -1,4 +1,4 @@
-/* O acesso.mjs e o carga.mjs numa página com erros de propósito: cada
+/* O acesso.mjs, o carga.mjs e as telas do marca.mjs numa página com erros de propósito: cada
    verificação aponta a tela errada e não aponta a certa.
    node --test scripts/auditoria/testes/navegador.test.mjs */
 import { test } from 'node:test';
@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { auditarAcesso, resumirAcesso, novosDeAcesso } from '../acesso.mjs';
+import { auditarTelas } from '../marca.mjs';
 import { auditarCarga, acharDeCarga, novosDeCarga, resumirCarga } from '../carga.mjs';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), 'pagina');
@@ -27,6 +28,14 @@ test('acesso: aponta a tela errada e poupa a certa', { timeout: 90_000 }, async 
   const base = resumirAcesso({ ...a, repo: '/' }, r);
   assert.equal(novosDeAcesso(r.achados, base).length, 0);
   assert.ok(novosDeAcesso([...r.achados, { codigo: 'A01', regra: 'color-contrast', rota: '/certa', vista: 'celular', tema: 'papel', n: 1 }], base).length === 1);
+});
+
+test('marca: planos, linhas, luz, Synapse e serifa na tela aberta', { timeout: 90_000 }, async () => {
+  const a = app([]); a.rotas.rotas = [{ rota: '/planos-errados' }, { rota: '/planos-certos' }];
+  const r = await auditarTelas(a, { achados: [], usos: { Cor: 0, Letra: 0, Forma: 0 } }), de = t => r.achados.filter(x => x.arquivo === `tela /${t}`);
+  assert.deepEqual(r.telasQueFalharam, []);
+  assert.deepEqual(de('planos-errados').map(x => x.regra).sort(), ['M04', 'M09', 'M10', 'M23', 'M24', 'M24', 'M25', 'M27', 'M28']);
+  assert.deepEqual(de('planos-certos'), []);
 });
 
 test('carga: mede, aponta o que passa do orçamento e respeita a linha de base', { timeout: 90_000 }, async () => {

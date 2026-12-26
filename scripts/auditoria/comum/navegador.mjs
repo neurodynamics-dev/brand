@@ -17,6 +17,7 @@ import { gzipSync } from 'node:zlib';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { camadaAberta } from './na-pagina.mjs';
 import { BRAND, acharPacote, importarPacote, sair } from './base.mjs';
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.mp4': 'video/mp4', '.webm': 'video/webm' };
@@ -172,6 +173,20 @@ export async function assentar(p, limite = 6000, calma = 450) {
   }), { limite, calma });
   await p.evaluate(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 3000))]));
   await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+}
+
+/** Abre a busca, um menu ou uma janela pelo teclado, a partir do botão. `abrir` é um seletor ou os seletores em sequência. */
+export async function abrirCamada(p, { abrir }) {
+  await p.evaluate(() => document.querySelectorAll('dialog,[role=dialog],[role=alertdialog],[role=menu]').forEach(e => { if (__aud.visivel(e)) e.dataset.audAntes = '1'; }));
+  let dono;
+  for (const s of [].concat(abrir)) {
+    const bt = p.locator(s).locator('visible=true').first();
+    if (!await bt.count()) return { abriu: false, motivo: `${s} não está à vista` };
+    await bt.focus(); dono ||= await bt.elementHandle();
+    await p.keyboard.press('Enter'); await p.waitForTimeout(500);
+  }
+  const d = await p.evaluate(camadaAberta);
+  return d ? { abriu: true, dono, ...d } : { abriu: false, motivo: 'nada abriu' };
 }
 
 /** Roda a fila com `n` páginas ao mesmo tempo no mesmo navegador. */

@@ -34,22 +34,22 @@
 .ferramentas .total,.n-barra .total{margin-left:auto;font-size:var(--t-menor);color:var(--tinta-3);white-space:nowrap}
 .n-busca{position:relative;display:flex;align-items:center}
 .n-busca svg{position:absolute;left:12px;width:17px;height:17px;color:var(--tinta-3);pointer-events:none}
-.n-busca input{padding-left:36px!important;border-radius:var(--pilula)!important}
+.n-busca input{padding-left:36px!important;border-radius:var(--raio)!important}
 .n-busca kbd{position:absolute;right:12px}
 
 /* ---------- as etapas: por onde passou, onde está, o que falta ----------
-   Uma pílula por etapa. Cumprida, leva o visto; a atual é a cheia; o que
+   Um bloco por etapa. Cumprida, leva o visto; a atual é a cheia; o que
    ainda não aconteceu é hachurado. Embaixo, quem e quando. */
 .n-caminho{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:0 0 var(--e4);padding:0}
 .n-caminho>li{min-width:0;display:flex;flex-direction:column;gap:8px;font-size:var(--t-menor);color:var(--tinta-3);line-height:1.35}
-.n-etapa{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;padding:5px 12px 5px 15px;border-radius:var(--pilula);background-color:var(--toque-2);color:var(--tinta);font-weight:500;min-width:0}
+.n-etapa{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;padding:5px 12px 5px 15px;border-radius:var(--raio);background-color:var(--toque-2);color:var(--tinta);font-weight:500;min-width:0}
 .n-etapa b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .n-etapa svg{width:16px;height:16px;flex:none}
 .n-caminho>li.feito .n-etapa{background:var(--acento-fundo)}.n-caminho>li.feito .n-etapa svg{color:var(--acento)}
 .n-caminho>li.agora .n-etapa{background:var(--marca);color:var(--marca-tx)}
 .n-caminho>li.agora .n-etapa::after{content:'';width:7px;height:7px;flex:none;margin-right:3px;border-radius:50%;background:var(--destaque);animation:n-respira 2.4s ease-in-out infinite}
 .n-caminho>li.falta .n-etapa{background:repeating-linear-gradient(115deg,var(--risca) 0 1.5px,transparent 1.5px 6px);color:var(--tinta-3)} /* auditar: ok, a hachura: o que ainda não aconteceu */
-.n-caminho>li.falta .n-etapa b{padding:1px 7px;margin-left:-7px;border-radius:var(--pilula);background:var(--superficie)}
+.n-caminho>li.falta .n-etapa b{padding:1px 7px;margin-left:-7px;border-radius:var(--raio-p);background:var(--superficie)}
 :is(.n-janela,.n-folha) .n-caminho>li.falta .n-etapa b{background:var(--camada)}
 .n-caminho>li.parou .n-etapa{background:var(--erro-fundo);color:var(--erro)}
 .n-etapa-d{padding:0 6px 0 15px;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -81,7 +81,7 @@
 .n-dia-g i.on.abre{height:100%}
 .n-dia-g i.on.vivo{background:var(--destaque)}
 .n-dia-g i.ido{opacity:.16}.n-dia-g i.on.ido{opacity:.4}
-.n-dia-ev{grid-row:1;align-self:stretch;z-index:1;margin:-6px -2px;border-radius:9px;transition:background var(--rapido)}
+.n-dia-ev{grid-row:1;align-self:stretch;z-index:1;margin:-6px -2px;border-radius:var(--raio-p);transition:background var(--rapido)}
 .n-dia-ev:hover,.n-dia-ev:focus-visible{background:var(--toque-2)}
 .n-dia-hs{position:relative;height:18px;margin-top:8px;font-size:var(--t-nota);color:var(--tinta-3);font-variant-numeric:tabular-nums}
 .n-dia-hs span{position:absolute;transform:translateX(-50%);white-space:nowrap}
@@ -136,12 +136,12 @@
 .barra-acoes.flutua{backdrop-filter:none}
 @media (max-width:900px){.n-decisao,.barra-acoes{bottom:calc(68px + env(safe-area-inset-bottom));padding:12px}}
 
-/* passos de um formulário: a mesma pílula, em uma linha só */
+/* passos de um formulário: o mesmo bloco, em uma linha só */
 .etapas,.n-passos{list-style:none;display:flex;gap:4px;margin:0 0 var(--e4);padding:0;border:0}
-.etapas li,.n-passos li{position:relative;display:flex;align-items:center;flex:1 1 0;min-width:0;min-height:32px;padding:0 14px;border-radius:var(--pilula);font-size:var(--t-menor);color:var(--tinta-3);background:repeating-linear-gradient(115deg,var(--risca) 0 1.5px,transparent 1.5px 6px);white-space:nowrap} /* auditar: ok, a hachura: o que ainda não aconteceu */
+.etapas li,.n-passos li{position:relative;display:flex;align-items:center;flex:1 1 0;min-width:0;min-height:32px;padding:0 14px;border-radius:var(--raio);font-size:var(--t-menor);color:var(--tinta-3);background:repeating-linear-gradient(115deg,var(--risca) 0 1.5px,transparent 1.5px 6px);white-space:nowrap} /* auditar: ok, a hachura: o que ainda não aconteceu */
 .etapas li::before,.n-passos li::before{content:none}
 .etapas .n,.n-passos .n{display:none}
-.etapas .t,.n-passos .t{overflow:hidden;text-overflow:ellipsis;padding:1px 7px;margin-left:-7px;border-radius:var(--pilula);background:var(--fundo)}
+.etapas .t,.n-passos .t{overflow:hidden;text-overflow:ellipsis;padding:1px 7px;margin-left:-7px;border-radius:var(--raio-p);background:var(--fundo)}
 :is(.n-superficie,.card,.n-secao:not(.solta)) :is(.etapas,.n-passos) .t{background:var(--superficie)}
 :is(.n-janela,.n-folha) :is(.etapas,.n-passos) .t{background:var(--camada)}
 .etapas li.feita,.n-passos li.feita{background:var(--acento-fundo);color:var(--tinta)}

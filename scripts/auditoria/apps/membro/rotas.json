@@ -93,7 +93,9 @@
   { "rota": "/versoes" }
  ],
  "janelas": [
-  { "nome": "Atalhos do teclado", "rota": "/", "abrir": "button:has-text('Atalhos do teclado')" },
-  { "nome": "Preferências de avisos", "rota": "/", "abrir": "#ft button:has-text('Preferências de avisos')" }
+  { "nome": "Busca", "rota": "/", "abrir": "#busca-abre" },
+  { "nome": "Menu da conta", "rota": "/", "abrir": "#lt-conta" },
+  { "nome": "Plataformas", "rota": "/", "abrir": "#lt-marca" },
+  { "nome": "Atalhos do teclado", "rota": "/", "abrir": ["#lt-conta", "[role=menuitem]:has-text('Atalhos do teclado')"] }
  ]
 }

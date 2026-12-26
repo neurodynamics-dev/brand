@@ -53,11 +53,13 @@ Com React, as classes são as mesmas. O componente devolve o mesmo HTML.
 7. **Todo estado diz com quem está** e desde quando.
 8. **Todo fim tem próximo passo.** Vazio, erro e sucesso.
 
+9. **Quatro cantos.** 14, 10, 8 e 5 px (`--raio-g`, `--raio-m`, `--raio`, `--raio-p`). Pílula só em `UI.escolhas({ varias:true })`, como grupos de acesso.
+
 ## Ligação com a marca
 
 As cores são as do manual, sem tom novo nas famílias. O que a biblioteca acrescenta é a função de cada uma e o campo de cor com luz e pontos, mostrado em `proposta-marca/`. Se a proposta for aceita, estas partes do manual mudam:
 
 - o Synapse deixa de ser o botão principal da interface e passa ao que chama e confirma;
-- o raio de 7 px (`--r-pill`) dá lugar à pílula inteira, e as superfícies passam a 22, 14 e 10 px;
+- os cantos passam a quatro medidas: 14 px na superfície, 10 no recorte, 8 no que se aperta e 5 na etiqueta. A pílula fica só na escolha entre várias opções;
 - rótulos em caixa alta com espaço aberto saem da interface;
 - a grade e as linhas de onda dos cartazes e do crachá passam a pontos.

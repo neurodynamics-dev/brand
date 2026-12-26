@@ -53,8 +53,10 @@
   --linha-alta:58px; --linha-baixa:46px;
 
   /* ---------- forma ----------
-     Cantos concêntricos: superfície, miolo, item. O que se aperta é pílula. */
-  --raio-g:22px; --raio-m:14px; --raio:10px; --raio-p:6px; --pilula:999px; --raio-camada:18px;
+     */
+  /* quatro cantos, do maior ao menor: superfície, recorte dentro dela, o que se aperta, etiqueta.
+     A pílula é só da escolha entre várias opções (.n-escolhas) */
+  --raio-g:14px; --raio-m:10px; --raio:8px; --raio-p:5px; --pilula:999px; --raio-camada:14px;
 
   /* ---------- movimento ---------- */
   --rapido:120ms; --medio:200ms; --lento:420ms;
@@ -63,7 +65,7 @@
   --trilho:236px; --trilho-fino:68px; --alto:64px;
 }
 @media (pointer:coarse){:root{--alvo:44px;--linha-baixa:50px}}
-@media (max-width:700px){:root{--dentro:16px;--raio-g:18px;--vao:10px}}
+@media (max-width:700px){:root{--dentro:16px;--raio-g:12px;--vao:10px}}
 
 /* ============================================================
    TRÊS PLANOS
@@ -87,6 +89,8 @@
   --marca:var(--cortex); --marca-2:var(--axon); --marca-tx:#FFFFFF; --acento:var(--axon); --acento-fundo:var(--cortex-claro); --destaque:var(--synapse); --destaque-tx:var(--cortex);
   --brilho:radial-gradient(70vw 60vh at 100% -10%,rgba(169,204,196,.55),transparent 70%); /* auditar: ok, a luz da casa sobre a mesa: só tons de Cortex */
   --ok:#00704A; --atencao:#8A5000; --erro:#B3231A; --info:#0A5F85; --neutro:#56615D;
+  /* séries de gráfico, nesta ordem: Axon, Ritmo, Retina, Plexo, Lúmen, Dendrito. Conferidas para daltonismo e contraste */
+  --serie-1:#008573; --serie-2:#D9712F; --serie-3:#3456E3; --serie-4:#C93C7A; --serie-5:#9A7B00; --serie-6:#8250C8;
   --ok-fundo:#D9F0E4; --atencao-fundo:#FBEBCB; --erro-fundo:#FBE1DD; --info-fundo:#DAECF5; --neutro-fundo:rgba(11,18,16,.06);
 }
 /* a mesa em Medula: a opção mais quente */
@@ -103,6 +107,7 @@
   --marca:var(--cortex-medio); --marca-2:var(--cortex-claro); --marca-tx:var(--cortex); --acento:var(--ion-medio); --acento-fundo:#0A2A26; --destaque:var(--synapse); --destaque-tx:var(--cortex);
   --brilho:radial-gradient(70vw 70vh at 100% -10%,rgba(0,89,79,.42),transparent 70%); /* auditar: ok, a luz da casa sobre o Void: só tons de Cortex */
   --ok:#7DFFC8; --atencao:#FFD470; --erro:#FF948C; --info:#7FE0FF; --neutro:var(--pia-3);
+  --serie-1:#1FA893; --serie-2:#D9712F; --serie-3:#5B7BF0; --serie-4:#D9528C; --serie-5:#A88700; --serie-6:#9A6BDD;
   --ok-fundo:#0B3324; --atencao-fundo:#35290C; --erro-fundo:#3D1714; --info-fundo:#0B2F3D; --neutro-fundo:rgba(232,237,235,.08);
 }
 /* ---------- Luz: a área de cor, uma por tela ----------
@@ -115,6 +120,7 @@
   --superficie:transparent; --miolo:rgba(255,255,255,.1); --folha:rgba(255,255,255,.1); --fundo:#00594F;
   --linha:rgba(255,255,255,.16); --linha-2:rgba(255,255,255,.36); --linha-campo:rgba(255,255,255,.62);
   --toque:rgba(255,255,255,.08); --toque-2:rgba(255,255,255,.16); --risca:rgba(255,255,255,.34);
+  --serie-1:#FFFFFF; --serie-2:#93E8DB;
   --ok:#A6FFDC; --atencao:#FFE08A; --erro:#FFC2BC; --info:#BDEEFF; --neutro:rgba(255,255,255,.8);
   --ok-fundo:rgba(255,255,255,.14); --atencao-fundo:rgba(255,255,255,.14); --erro-fundo:rgba(255,255,255,.14); --info-fundo:rgba(255,255,255,.14); --neutro-fundo:rgba(255,255,255,.12);
 }
@@ -135,7 +141,7 @@
   --fs-body:var(--t-base); --fs-sm:var(--t-menor); --fs-xs:var(--t-nota); --fs-label:var(--t-nota); --fs-micro:var(--t-nota);
   --fs-h1:var(--t-1); --fs-h2:var(--t-1); --fs-h3:var(--t-4); --lh-body:1.5; --tr-label:0; --tr-heading:-.03em; --tr-display:-.045em;
   --r:var(--raio); --r-sm:var(--raio); --r-md:var(--raio-m); --r-lg:var(--raio-m); --r-xl:var(--raio-g); --traco:var(--tinta);
-  --r-chip:var(--pilula); --r-tag:var(--raio-p); --r-badge:var(--raio-p);
+  --r-chip:var(--raio-p); --r-tag:var(--raio-p); --r-badge:var(--raio-p);
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px; --s8:40px; --s9:56px; --s10:80px;
   --measure:var(--medida); --max:var(--largura); --t-fast:var(--rapido); --t:var(--medio); --ease:var(--curva);
   --shadow-cta:none; --blur-glass:none; --sombra-k:.2; --veu-k:.5; --sombra-rgb:11,18,16; --veu-rgb:5,8,7;

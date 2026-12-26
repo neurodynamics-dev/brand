@@ -2,12 +2,14 @@
    node --test scripts/auditoria/testes/*.test.mjs */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { auditarMarca, resumirMarca, novosDeMarca, REGRAS } from '../marca.mjs';
 
-const BIBLIOTECA = `:root{--tinta:#0B1210;--synapse:#CEDC00;--t-nota:12px;--t-micro:10px;--raio:4px;--r:18px;--sombra:0 18px 48px rgba(0,0,0,.2);--f-humano:'NRO Serif',serif}
+/* o valor vem da biblioteca, como no auditor: o teste não quebra quando ele mudar */
+const RAIO_P = readFileSync(new URL('../../../_biblioteca/fonte/10-tokens.css', import.meta.url), 'utf8').match(/--raio-p:\s*(\w+)/)[1];
+const BIBLIOTECA = `:root{--tinta:#0B1210;--synapse:#CEDC00;--destaque:var(--synapse);--superficie:#FCFDFC;--miolo:#EFF3F1;--ritmo:#FF9B5E;--t-nota:12px;--t-micro:10px;--raio-g:22px;--r:7px;--pilula:999px;--r-chip:var(--pilula);--sombra:0 18px 48px rgba(0,0,0,.2);--f-solene:'NRO Serif',serif;--f-codigo:'IBM Plex Mono',monospace;--brilho:radial-gradient(red,blue)}
 .botao{color:var(--tinta)} .botao.principal{background:var(--tinta)} .linha .nome{color:var(--tinta)}`;
 function rodar(arquivos) {
   const repo = mkdtempSync(join(tmpdir(), 'auditoria-'));
@@ -30,16 +32,27 @@ const CASOS = [
   ['M02', () => css('.a{font-size:11.5px}'), () => css('.a{font-size:12px}')],
   ['M02', () => css('.a{font-size:var(--t-micro)}'), () => css('.a{font-size:var(--t-nota)}')],
   ['M02', () => css('.a{font:600 10px/1.2 var(--f-titulo)}'), () => css('.a{font:600 13px/1.2 var(--f-titulo)}')],
+  ['M02', () => css('.a{font-size:11px}'), () => css('.ev .h{font-family:var(--f-codigo);font-size:11px}')],
   ['M03', () => css('.a{font-size:14.5px}'), () => css('.a{font-size:15px}')],
-  ['M04', () => css('.a{border-radius:999px}'), () => css('.a{border-radius:var(--raio)} .b{border-radius:50%} .c{border-radius:0 4px 4px 0}')],
-  ['M04', () => css('.a{border-radius:var(--r)}'), () => css('.a{border-radius:6px}')],
-  ['M05', () => css('.a{background:linear-gradient(red,blue)}'), () => css('.a{background:var(--folha)}')],
+  ['M04', () => css('.a{border-radius:7px}'), () => css('.a{border-radius:var(--raio-g)} .n-retrato{border-radius:50%} .c{border-radius:0 var(--raio-m) var(--raio-m) 0} .d{border-radius:var(--raio-p,8px)}')],
+  ['M04', () => css('.a{border-radius:var(--r)}'), () => css(`.a{border-radius:${RAIO_P}}`)],
+  ['M04', () => css('.botao-ic{border-radius:50%}'), () => css('.ponto{border-radius:50%} .spin{border-radius:50%}')],
+  ['M27', () => css('.etapa{border-radius:var(--pilula)}'), () => css('.n-escolhas label{border-radius:var(--pilula)} .n-escolha{border-radius:999px}')],
+  ['M27', () => css('.a{border-radius:999px}'), () => css('.a{border-radius:var(--raio-p)}')],
+  ['M27', () => css('.a{height:18px;border-radius:var(--raio-g)}'), () => css('.a{height:60px;border-radius:var(--raio-p)}')],
+  ['M27', () => css('.x,.n-escolha{border-radius:var(--r-chip)}'), () => css('.n-escolha{border-radius:var(--r-chip)}')],
+  ['M28', () => js('const a = `<header><span class="n-tag">Procedimento</span><h1>${t}</h1></header>`'), () => js('const a = `<header><h1>${t}</h1><span class="n-tag">Procedimento</span></header>`; const b = `<div class="chip"><h2>x</h2></div>`')],
+  ['M28', () => css('.doc .eyebrow{background:var(--miolo)}'), () => css('.doc .eyebrow{color:var(--tinta);background:none}')],
+  ['M05', () => css('.a{background:linear-gradient(red,blue)}'), () => css('.a{background:linear-gradient(var(--tinta) 0 0) 0/40% 100% no-repeat}')],
+  ['M05', () => css('.a{background:linear-gradient(red,blue)} /* auditar: ok, tom próprio da tela */'), () => css('.a{background:repeating-linear-gradient(red,blue)} /* auditar: ok, a hachura: o que falta */')],
+  ['M05', () => css('.a{background:var(--brilho)}'), () => css('.n-app::before{background:var(--brilho)}')],
   ['M06', () => css('.a{backdrop-filter:blur(8px)}'), () => css('.a{backdrop-filter:none}')],
   ['M07', () => css('.cartao{box-shadow:0 8px 20px rgba(var(--t),.2)}'), () => css('.faixa{box-shadow:-12px 0 0 var(--linha)} .janela{box-shadow:var(--sombra)} .cartao{box-shadow:0 0 0 1px var(--linha)} .cartao:hover{box-shadow:var(--sombra)}')],
   ['M08', () => css('.rotulo{text-transform:uppercase}'), () => css('.campo-codigo{text-transform:uppercase}')],
-  ['M09', () => css('.item.on{background:var(--synapse)}'), () => css('.botao-confirma{background:var(--synapse)}')],
-  ['M10', () => css('.tabela th{font-family:var(--f-humano)}'), () => css('.saudacao{font-family:var(--f-humano)}')],
-  ['M11', () => js('const a = `<svg viewBox="0 0 24 24"><path d="M1 1"/></svg>`'), () => js('const a = `<svg viewBox="0 0 ${w} ${h}"><path d="${d}"/></svg>`')],
+  ['M09', () => css('.item.on{background:var(--synapse)}'), () => css('.botao-confirma{background:var(--synapse)} .n-n{background:var(--destaque)} .etapa.agora::after{background:var(--destaque)}')],
+  ['M10', () => css('.saudacao{font-family:var(--f-solene)}'), () => css('.saudacao{font-family:var(--f-titulo)}')],
+  ['M10', () => js("el.style.font = `30px 'NRO Serif'`"), () => js("// NRO Serif só nas peças\nel.className = 'n-cab'")],
+  ['M11', () => js('const a = `<svg viewBox="0 0 24 24"><path d="M1 1"/></svg>`'), () => js('const a = `<svg viewBox="0 0 ${w} ${h}"><path d="${d}"/></svg><svg viewBox="0 0 16 16">${m}</svg>`')],
   ['M11', () => tsx('export const A = () => <svg viewBox="0 0 24 24"><path d="M1 1"/></svg>;'), () => tsx('export const A = () => <Ic n="lixo" />;')],
   ['M12', () => css('.minha-tela .botao{padding:20px}'), () => css('.minha-tela .botao{margin-left:auto} .minha-tela .nome{color:var(--tinta)}')],
   ['M13', () => js('const a = `<p style="margin-top:12px">x</p>`'), () => js('const a = `<i style="--v:40%"></i><i style="width:${p}%"></i>`')],
@@ -54,13 +67,21 @@ const CASOS = [
   ['M19', () => css('.a{text-align:center}'), () => css('.a{text-align:left}')],
   ['M20', () => css('.a{transition:opacity .5s}'), () => css('.a{transition:opacity 200ms ease 1s}')],
   ['M21', () => css(".data{font-family:var(--fm,'IBM Plex Mono')}"), () => css(".protocolo{font-family:var(--fm,'IBM Plex Mono')}")],
+  ['M22', () => js('const a = `<svg class="n-pulso"></svg>`'), () => js("const a = 'Sem impulso'; /* o n-pulso saiu */ const b = `<i class=\"tom-impulso\"></i>`")],
+  ['M22', () => js('const a = UI.pulso(3)'), () => js('const a = UI.riscos([1, 2])')],
+  ['M22', () => css('.n-pulso{height:20px}'), () => css('.tom-impulso{color:var(--tinta)}')],
+  ['M23', () => js('const a = `<section class="n-widget"><p>x</p>${b ? `<div class="n-superficie">y</div>` : ""}</section>`'), () => js('const a = `<section class="n-widget"><div class="miolo">x</div></section><section class="n-superficie">y</section>`')],
+  ['M23', () => css('.n-widget .cartao{background:var(--superficie)}'), () => css('.cartao{background:var(--superficie)} .n-widget .cartao{background:var(--miolo)}')],
+  ['M26', () => css('.chama svg{color:var(--ritmo)}'), () => css('.chama svg{color:var(--tt)} .cal-lab{--cc:var(--ritmo)} .serie i{background:var(--ritmo)}')],
+  ['M26', () => js('const a = `<b style="color:var(--ritmo)">x</b>`'), () => js('const a = `<b class="tom-ritmo" style="--cc:var(--ritmo)">x</b>`')],
 ];
 for (const [i, [regra, errado, certo]] of CASOS.entries()) test(`${regra} (${i + 1}): ${REGRAS[regra][2]}`, () => {
   assert.ok(errado().includes(regra), `devia apontar ${regra}: ${errado()}`);
   assert.ok(!certo().includes(regra), `não devia apontar ${regra}`);
 });
 
-test('toda regra tem caso', () => assert.deepEqual(Object.keys(REGRAS).filter(k => k !== 'M00' && !CASOS.some(c => c[0] === k)), []));
+/* as que só se veem na tela aberta estão em navegador.test.mjs */
+test('toda regra tem caso', () => assert.deepEqual(Object.keys(REGRAS).filter(k => k !== 'M00' && REGRAS[k][4] !== 'tela' && !CASOS.some(c => c[0] === k)), []));
 test('a exceção com motivo cala; sem motivo, vira M00', () => {
   assert.deepEqual(css('.a{color:#123456} /* auditar: ok, cor do mapa oficial */'), []);
   assert.deepEqual(css('.a{color:#123456} /* auditar: ok */'), ['M00', 'M01']);

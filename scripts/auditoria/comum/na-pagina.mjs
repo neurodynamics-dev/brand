@@ -40,23 +40,24 @@ export function saude() {
 }
 
 /** Alvos menores que o mínimo. Conta a área que de fato responde ao toque, com rótulo e ::after. */
-export function alvos({ minimo, linha }) {
+export function alvos({ minimo, linha, dentro }) {
   const { visivel, soLeitor, nome, rotulo, ALVOS } = __aud, r = [];
   const noTexto = e => { /* link no meio de uma frase é exceção da WCAG */
     if (!e.matches('a,button') || getComputedStyle(e).display !== 'inline') return false;
     const t = [...e.parentElement.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join('');
     return t.length > 3;
   };
-  for (const e of document.querySelectorAll(ALVOS)) {
+  for (const e of (dentro ? document.querySelector(dentro) : document).querySelectorAll(ALVOS)) {
     if (!visivel(e) || soLeitor(e) || e.disabled || noTexto(e) || e.closest('[aria-hidden=true]')) continue;
     const c = e.getBoundingClientRect(); let w = c.width, h = c.height;
     const rot = e.matches('input,select,textarea') && (e.closest('label') || (e.id && document.querySelector(`label[for="${CSS.escape(e.id)}"]`)));
     if (rot && e.matches('[type=checkbox],[type=radio],[type=file]')) { const x = rot.getBoundingClientRect(); w = Math.max(c.right, x.right) - Math.min(c.left, x.left); h = Math.max(c.bottom, x.bottom) - Math.min(c.top, x.top); }
     if (e.matches('[type=checkbox],[type=radio]') && w <= 2) continue;
     if (Math.round(w) >= minimo && Math.round(h) >= minimo) continue;
-    /* a área pode ser maior que a caixa: confere os quatro lados */
+    /* a área pode ser maior que a caixa: confere os quatro lados. O que nem rolando aparece (o "pular para o conteúdo") só existe no teclado */
     e.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
-    const q = e.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2, m = minimo / 2 - 1;
+    const q = e.getBoundingClientRect(); if (q.bottom <= 0 || q.right <= 0) continue;
+    const x = q.left + q.width / 2, y = q.top + q.height / 2, m = minimo / 2 - 1;
     const pega = (a, b) => { const o = document.elementFromPoint(a, b); return o && (o === e || e.contains(o) || rot && rot.contains(o) || (o.matches?.('label') && o.control === e)); };
     if (pega(x, y) && (h >= minimo || pega(x, y - m) && pega(x, y + m)) && (w >= minimo || pega(x - m, y) && pega(x + m, y))) continue;
     r.push({ alvo: nome(e), texto: rotulo(e), w: Math.round(w), h: Math.round(h), pequeno: Math.min(w, h) < linha });
@@ -66,9 +67,9 @@ export function alvos({ minimo, linha }) {
 }
 
 /** Texto a 200%: dobra cada letra e procura o que ficou cortado ou empurrou a página. */
-export function dobrarTexto() {
+export function dobrarTexto(dentro) {
   const { visivel, soLeitor, nome, rotulo } = __aud;
-  const comTexto = [...document.body.querySelectorAll('*')].filter(e => !e.closest('svg,script,style') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && visivel(e) && !soLeitor(e));
+  const comTexto = [...(dentro ? document.querySelector(dentro) : document.body).querySelectorAll('*')].filter(e => !e.closest('svg,script,style') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && visivel(e) && !soLeitor(e));
   const cortes = () => {
     const r = new Map();
     for (const e of comTexto) {
@@ -87,6 +88,8 @@ export function dobrarTexto() {
   };
   const antes = cortes(), larguraAntes = document.documentElement.scrollWidth;
   const medidas = comTexto.map(e => { const c = getComputedStyle(e); return [e, parseFloat(c.fontSize), c.lineHeight === 'normal' ? null : parseFloat(c.lineHeight) / parseFloat(c.fontSize)]; });
+  /* sem isto, a transição de font-size devolve o tamanho antigo na medida seguinte */
+  for (const [e] of medidas) e.style.setProperty('transition', 'none', 'important');
   for (const [e, f, l] of medidas) { e.style.setProperty('font-size', `${f * 2}px`, 'important'); if (l) e.style.setProperty('line-height', String(l), 'important'); }
   const depois = cortes(), r = [];
   for (const [e, como] of depois) if (!antes.has(e)) r.push({ alvo: nome(e), texto: rotulo(e), como });
@@ -125,10 +128,11 @@ export function guardarRepouso() {
   __aud.olhar = olhar; __aud.repouso = m; __aud.passou = [];
 }
 /** O que está em foco agora e como aparece. */
-export function emFoco() {
+export async function emFoco(denovo) {
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
   const e = document.activeElement, { nome, rotulo, visivel, soLeitor, olhar, repouso } = __aud;
   if (!e || e === document.body || e === document.documentElement) return null;
-  const r = e.getBoundingClientRect(), n = __aud.passou.indexOf(e); __aud.passou.push(e);
+  const r = e.getBoundingClientRect(), n = denovo ? -1 : __aud.passou.indexOf(e); if (!denovo) __aud.passou.push(e);
   let marcou = false;
   for (let a = e, i = 0; a && i < 4 && !marcou; a = a.parentElement, i++) if (repouso.has(a) ? repouso.get(a) !== olhar(a) : i === 0) marcou = true;
   /* rádio e caixa escondidos passam a marca para o vizinho ou para o rótulo */
@@ -140,10 +144,80 @@ export function emFoco() {
   return { repetiu: n >= 0, alvo: nome(e), texto: rotulo(e), marcou, coberto, escondido, fora, topo: Math.round(r.top + scrollY), esq: Math.round(r.left), alt: Math.round(r.height), menu: !!e.closest('header,nav,footer,aside,[role=dialog],dialog') };
 }
 
-/** A janela que acabou de abrir, se houver. */
-export function janelaAberta() {
-  const l = [...document.querySelectorAll('dialog[open],[role=dialog],[role=alertdialog]')].filter(e => __aud.visivel(e) && !e.dataset.audAntes);
+/** A camada que acabou de abrir: janela, folha, busca ou menu. */
+export function camadaAberta() {
+  const l = [...document.querySelectorAll('dialog[open],[role=dialog],[role=alertdialog],[popover][role=menu],[role=menu]')].filter(e => __aud.visivel(e) && !e.dataset.audAntes);
   const d = l.pop(); if (!d) return null;
   d.dataset.audJanela = '1';
-  return { alvo: __aud.nome(d), dentro: d.contains(document.activeElement), foco: __aud.nome(document.activeElement), modal: d.matches('dialog:modal') || d.getAttribute('aria-modal') === 'true', nome: !!(d.getAttribute('aria-label') || d.getAttribute('aria-labelledby')) };
+  return { alvo: __aud.nome(d), dentro: d.contains(document.activeElement), foco: __aud.nome(document.activeElement), nome: !!(d.getAttribute('aria-label') || d.getAttribute('aria-labelledby')) };
+}
+
+/** As regras da marca que dependem da tela montada: planos, linhas, luz, Synapse e serifa. */
+export function marcaNaTela({ synapse, redondo, dentro }) {
+  const { visivel, nome } = __aud, r = new Map();
+  const por = (regra, alvo, detalhe) => { const k = `${regra}|${alvo}`; const x = r.get(k) || r.set(k, { regra, alvo, detalhe, n: 0 }).get(k); x.n++; };
+  const vazia = 'rgba(0, 0, 0, 0)';
+  /* uma sonda nova por cor: trocar a cor da mesma dispara transição e o valor lido é o antigo */
+  const cor = v => { const i = document.createElement('i'); i.style.backgroundColor = v; document.body.append(i); const c = getComputedStyle(i).backgroundColor; i.remove(); return c; };
+  const folha = cor('var(--superficie)'), miolo = cor('var(--miolo)'), mesa = cor('var(--fundo)'), lima = cor(synapse);
+  const raiz = dentro ? document.querySelector(dentro) : document.body, todos = [raiz, ...raiz.querySelectorAll('*')].filter(e => !e.closest('svg') && visivel(e));
+  const caixa = e => e.getBoundingClientRect(), fundo = e => getComputedStyle(e).backgroundColor;
+  const CONTROLE = 'button,input,select,textarea,summary,kbd,.btn,.chip,.n-filtro,[role=tab],[role=option],[role^=menuitem]';
+  const camada = e => e.matches('dialog,[role=dialog],[role=alertdialog],[role=menu],[popover]');
+  const grande = e => { const q = caixa(e); return q.width >= 160 && q.height >= 48; };
+  const ehFolha = e => folha !== vazia && fundo(e) === folha && grande(e) && !e.matches(`td,th,${CONTROLE}`);
+  /* um plano é o que dá começo e fim a um assunto: folha, miolo, luz, camada, ou qualquer fundo cheio que não seja a mesa */
+  const plano = e => e.matches('.luz') || camada(e) || ![vazia, mesa].includes(fundo(e)) && grande(e);
+  const acima = (e, teste) => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (teste(a)) return a; return null; };
+
+  /* 1. uma folha nunca mora dentro de outra, nem do miolo, da luz ou de uma camada */
+  for (const e of todos) if (ehFolha(e)) { const f = acima(e, a => ehFolha(a) || a.matches('.luz') || camada(a) || miolo !== vazia && fundo(a) === miolo && grande(a)); if (f) por('M23', nome(e), `dentro de ${nome(f)}`); }
+
+  /* 2. linha e borda só existem dentro de um plano */
+  const conteudo = dentro ? null : document.querySelector('main,#main,#raiz'), cheia = c => { const m = c.match(/[\d.]+/g) || []; return m.length < 4 || +m[3] > .02; };
+  if (folha !== vazia && conteudo) for (const e of conteudo.querySelectorAll('*')) {
+    if (!visivel(e) || e.closest('svg') || e.closest(CONTROLE)) continue;
+    const c = getComputedStyle(e), q = caixa(e);
+    const tem = l => c[`border${l}Style`] !== 'none' && c[`border${l}Style`] !== 'hidden' && parseFloat(c[`border${l}Width`]) > 0 && cheia(c[`border${l}Color`]);
+    const lados = ['Top', 'Right', 'Bottom', 'Left'].filter(tem); if (!lados.length) continue;
+    const contorno = lados.length === 4 && q.width >= 160 && q.height >= 48, deitada = lados.some(l => /Top|Bottom/.test(l)) && lados.length < 4 && q.width >= 80, emPe = lados.some(l => /Left|Right/.test(l)) && lados.length < 4 && q.height >= 60;
+    if (!contorno && !deitada && !emPe || plano(e) || acima(e, plano)) continue;
+    const t = e.closest('table') || e; por('M24', nome(t), contorno ? 'caixa de borda direto na mesa' : 'linha direto na mesa');
+  }
+
+  /* 3. uma luz por tela */
+  const luzes = dentro ? [] : [...document.querySelectorAll('.luz')].filter(e => visivel(e) && !e.parentElement.closest('.luz'));
+  if (luzes.length > 1) r.set('M25', { regra: 'M25', alvo: luzes.map(nome).join(' e '), detalhe: `${luzes.length} na mesma tela`, n: 1 });
+
+  /* 4. Synapse e 5. serifa, do jeito que chegaram à tela */
+  const pode = e => e.closest('.n-n,.confirma,.vivo,[class*="agora"],.n-topo .n-marca');
+  for (const e of todos) {
+    const c = getComputedStyle(e);
+    const usa = c.backgroundColor === lima || ['Top', 'Right', 'Bottom', 'Left'].some(l => c[`border${l}Color`] === lima && parseFloat(c[`border${l}Width`]) > 0) || c.color === lima && getComputedStyle(e.parentElement).color !== lima
+      || ['::before', '::after'].some(p => { const x = getComputedStyle(e, p); return x.content !== 'none' && x.content !== 'normal' && x.backgroundColor === lima; });
+    if (usa && !pode(e)) por('M09', nome(e), 'à vista na tela');
+    if (/^["']?(NRO Serif|Instrument Serif)/.test(c.fontFamily) && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) por('M10', nome(e), 'à vista na tela');
+  }
+
+  /* 6. pílula só na escolha de várias opções; círculo só em retrato, ponto e marca de estado */
+  const pintado = c => c.backgroundColor !== vazia && cheia(c.backgroundColor) || ['Top', 'Bottom'].some(l => c[`border${l}Style`] !== 'none' && parseFloat(c[`border${l}Width`]) > 0 && cheia(c[`border${l}Color`]));
+  const eRedondo = new RegExp(redondo, 'i');
+  for (const e of todos) {
+    const c = getComputedStyle(e), q = caixa(e), t = c.borderTopLeftRadius, raio = t.endsWith('%') ? parseFloat(t) / 100 * Math.min(q.width, q.height) : parseFloat(t);
+    if (!raio || q.height < 14 || raio * 2 < q.height - .5 || !pintado(c) || e.matches('input[type=radio],input[type=checkbox]') || e.closest('.n-escolhas')) continue;
+    if (q.width > q.height * 1.25) por('M27', nome(e), `raio ${Math.round(raio) > 99 ? 'de pílula' : Math.round(raio)} em ${Math.round(q.height)} px de altura`);
+    else if (!eRedondo.test(`${e.getAttribute('class') || ''} ${e.parentElement.getAttribute('class') || ''}`)) por('M04', nome(e), 'círculo que não é retrato, ponto nem marca de estado');
+  }
+
+  /* 7. rótulo em caixa acima do título */
+  for (const h of raiz.querySelectorAll('h1,h2,h3')) {
+    if (!visivel(h)) continue;
+    const a = caixa(h), perto = h.parentElement?.parentElement || h.parentElement;
+    for (const e of perto.querySelectorAll('*')) {
+      if (e.contains(h) || h.contains(e) || e.closest('svg') || !visivel(e) || !pintado(getComputedStyle(e))) continue;
+      const q = caixa(e), tx = e.innerText?.trim() || '';
+      if (q.height <= 36 && tx.length > 1 && tx.length <= 48 && /\p{L}/u.test(tx) && q.bottom <= a.top + 2 && a.top - q.bottom <= 28 && Math.abs(q.left - a.left) <= 24 && !e.matches('button,a.btn,input,select')) por('M28', nome(e), `"${tx.slice(0, 30)}" acima de "${h.innerText.trim().slice(0, 30)}"`);
+    }
+  }
+  return [...r.values()];
 }

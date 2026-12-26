@@ -11,7 +11,7 @@
    (.confirma): aprovar, conceder, assinar, concluir. */
 .btn{--b-fundo:transparent;--b-tx:var(--tinta);--b-linha:transparent;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--alvo);padding:0 16px;
-  border:1px solid var(--b-linha);border-radius:var(--pilula);background:var(--b-fundo);color:var(--b-tx);
+  border:1px solid var(--b-linha);border-radius:var(--raio);background:var(--b-fundo);color:var(--b-tx);
   font-family:var(--f-texto);font-size:var(--t-base);font-weight:500;line-height:1.2;letter-spacing:0;text-transform:none;white-space:nowrap;
   cursor:pointer;user-select:none;box-shadow:none;transition:background var(--rapido),border-color var(--rapido),color var(--rapido),transform var(--rapido)}
 .btn:hover{--b-fundo:var(--toque-2);transform:none;box-shadow:none}
@@ -49,7 +49,7 @@
 .fld>label,.fld>.rot,.n-rot{font-family:var(--f-texto);font-size:var(--t-menor);font-weight:550;letter-spacing:0;text-transform:none;color:var(--tinta);line-height:1.35}
 .fld label .opc,.n-opcional{font-weight:400;color:var(--tinta-3)}
 input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea,.sel,.n-campo{
-  width:100%;min-height:calc(var(--alvo) + 6px);padding:8px 12px;border:1px solid var(--linha-campo);border-radius:12px;background-color:var(--folha);color:var(--tinta);
+  width:100%;min-height:calc(var(--alvo) + 6px);padding:8px 12px;border:1px solid var(--linha-campo);border-radius:var(--raio);background-color:var(--folha);color:var(--tinta);
   font-family:var(--f-texto);font-size:var(--t-base);line-height:1.4;outline:none;transition:border-color var(--rapido),box-shadow var(--rapido)}
 textarea{min-height:96px;resize:vertical;line-height:1.5;field-sizing:content;max-height:50vh}
 input:hover:not(:disabled),select:hover:not(:disabled),textarea:hover:not(:disabled){border-color:var(--tinta)}
@@ -65,7 +65,7 @@ select[multiple]{background-image:none;padding-right:12px}
   select:not([multiple]):not([size]){display:flex;align-items:center}
   select::picker-icon{display:none}
   select::picker(select){margin-top:4px;padding:4px;border:1px solid var(--linha-2);border-radius:var(--raio-camada);background:var(--camada);color:var(--tinta);box-shadow:var(--sombra);max-height:min(360px,60vh)}
-  select option{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 10px;border-radius:12px;font-size:var(--t-base)}
+  select option{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 10px;border-radius:var(--raio);font-size:var(--t-base)}
   select option:hover,select option:focus-visible{background:var(--toque-2);outline:none}
   select option:checked{font-weight:550}
   select option::checkmark{order:2;margin-left:auto}
@@ -99,11 +99,13 @@ select[multiple]{background-image:none;padding-right:12px}
 
 /* escolha rápida */
 .chips,.n-escolhas{display:flex;flex-wrap:wrap;gap:6px}
-.chip,.chip-b,.n-escolha{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 13px;border:1px solid var(--linha-2);border-radius:var(--pilula);background:var(--folha);color:var(--tinta);
+.chip,.chip-b,.n-escolha{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 13px;border:1px solid var(--linha-2);border-radius:var(--raio);background:var(--folha);color:var(--tinta);
   font-family:var(--f-texto);font-size:var(--t-menor);font-weight:450;line-height:1.2;letter-spacing:0;text-transform:none;white-space:nowrap;transition:background var(--rapido),border-color var(--rapido)}
 button.chip,a.chip,.chip-b,.n-escolha{cursor:pointer}
 button.chip:hover,a.chip:hover,.chip-b:hover,.n-escolha:hover{border-color:var(--tinta);background:var(--toque)}
 .chip.on,.chip-b.on,.n-escolha[aria-pressed="true"],.n-escolha:has(input:checked){background:var(--marca);border-color:var(--marca);color:var(--marca-tx)}
+/* a pílula é só daqui: marcar quantas quiser */
+.n-escolha:has(input[type=checkbox]),.n-escolhas.varias>*{border-radius:var(--pilula)}
 .n-escolha input{position:absolute;opacity:0;pointer-events:none}
 .n-escolha:has(input:focus-visible){outline:2px solid var(--tinta);outline-offset:2px}
 span.chip{min-height:0;padding:2px 8px;border-color:var(--linha)}
@@ -112,8 +114,8 @@ span.chip{min-height:0;padding:2px 8px;border-color:var(--linha)}
 
 /* recorte: dois a cinco modos da mesma lista. O trilho é rebaixado, o
    escolhido é uma folha por cima. */
-.seg,.n-recorte{display:inline-flex;align-items:stretch;gap:2px;padding:3px;border:0;border-radius:var(--pilula);background:var(--toque-2);max-width:100%;overflow-x:auto;scrollbar-width:none}
-.seg>*,.n-recorte>*{display:inline-flex;align-items:center;gap:6px;min-height:calc(var(--alvo) - 6px);padding:0 13px;border:0;border-radius:var(--pilula);background:transparent;color:var(--tinta-3);
+.seg,.n-recorte{display:inline-flex;align-items:stretch;gap:2px;padding:3px;border:0;border-radius:var(--raio);background:var(--toque-2);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg>*,.n-recorte>*{display:inline-flex;align-items:center;gap:6px;min-height:calc(var(--alvo) - 6px);padding:0 13px;border:0;border-radius:var(--raio-p);background:transparent;color:var(--tinta-3);
   font-family:var(--f-texto);font-size:var(--t-menor);font-weight:500;letter-spacing:0;text-transform:none;white-space:nowrap;cursor:pointer;transition:background var(--rapido),color var(--rapido)}
 .seg>*:hover,.n-recorte>*:hover{color:var(--tinta)}
 .seg>.on,.seg>[aria-pressed="true"],.seg>[aria-selected="true"],.n-recorte>.on,.n-recorte>[aria-pressed="true"]{background:var(--folha);color:var(--tinta);box-shadow:0 1px 2px rgba(11,18,16,.12)}
@@ -123,7 +125,7 @@ span.chip{min-height:0;padding:2px 8px;border-color:var(--linha)}
 
 /* ---------- seções da tela: a atual é uma folha ---------- */
 .nav1,.abas,.n-secoes{display:flex;gap:4px;margin:0 0 var(--e4) calc(var(--e3)*-1);padding:0;border:0;border-radius:0;background:none;overflow-x:auto;scrollbar-width:none;max-width:calc(100% + var(--e3));width:auto}
-.nav1 a,.nav1 button,.abas a,.abas button,.n-secoes a,.n-secoes button{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:var(--alvo);padding:0 13px;border:0;border-radius:var(--pilula);background:none;
+.nav1 a,.nav1 button,.abas a,.abas button,.n-secoes a,.n-secoes button{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:var(--alvo);padding:0 13px;border:0;border-radius:var(--raio);background:none;
   color:var(--tinta-3);font-family:var(--f-texto);font-size:var(--t-base);font-weight:450;letter-spacing:0;text-transform:none;white-space:nowrap;transition:color var(--rapido),background var(--rapido)}
 .nav1 a:hover,.abas a:hover,.abas button:hover,.n-secoes a:hover,.n-secoes button:hover{color:var(--tinta);background:var(--toque)}
 .nav1 .on,.abas .on,.n-secoes [aria-current],.n-secoes [aria-selected="true"]{color:var(--tinta);background:var(--superficie);font-weight:500;box-shadow:none}
@@ -132,13 +134,13 @@ span.chip{min-height:0;padding:2px 8px;border-color:var(--linha)}
 :is(.n-superficie,.n-widget,.n-secao:not(.solta),.card,.n-tab,.n-duas-lista,.n-duas-detalhe,.n-janela,.n-folha) :is(.nav1 .on,.abas .on,.n-secoes [aria-current],.n-secoes [aria-selected="true"]){background:var(--miolo)}
 
 /* contador: só número, em tinta */
-.n-n,.bolha,.nav1 .n,.abas .n,.n-secoes .n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--pilula);background:var(--toque-2);color:var(--tinta);
+.n-n,.bolha,.nav1 .n,.abas .n,.n-secoes .n{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--raio-p);background:var(--toque-2);color:var(--tinta);
   font-family:var(--f-texto);font-size:var(--t-nota);font-weight:550;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:0}
 .n-n.cheio{background:var(--destaque);color:var(--destaque-tx);font-weight:600}
 .n-n:empty,.bolha:empty{display:none}
 
 /* ---------- estado: marca e palavra ---------- */
-.n-estado,.pill{--e:var(--neutro);--ef:var(--neutro-fundo);display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 11px 0 6px;border:0;border-radius:var(--pilula);background:var(--ef);
+.n-estado,.pill{--e:var(--neutro);--ef:var(--neutro-fundo);display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 11px 0 6px;border:0;border-radius:var(--raio-p);background:var(--ef);
   color:var(--tinta);font-family:var(--f-texto);font-size:var(--t-menor);font-weight:450;letter-spacing:0;text-transform:none;line-height:1.3;white-space:nowrap}
 .n-estado svg{width:16px;height:16px;color:var(--e);flex:none}
 .pill .dt,.n-ponto{width:9px;height:9px;border-radius:50%;background:var(--e);flex:none;display:inline-block}
@@ -148,7 +150,7 @@ span.chip{min-height:0;padding:2px 8px;border-color:var(--linha)}
 .n-estado.fraco{padding-inline:0;background:none;color:var(--tinta-3)}
 
 /* etiqueta e código */
-.tag,.tag-mini,.n-tag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border:0;border-radius:var(--pilula);background:var(--toque-2);color:var(--tinta-2);font-family:var(--f-texto);font-size:var(--t-nota);font-weight:500;letter-spacing:0;text-transform:none;line-height:1.6;white-space:nowrap}
+.tag,.tag-mini,.n-tag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border:0;border-radius:var(--raio-p);background:var(--toque-2);color:var(--tinta-2);font-family:var(--f-texto);font-size:var(--t-nota);font-weight:500;letter-spacing:0;text-transform:none;line-height:1.6;white-space:nowrap}
 .n-cod,.cab-cod,.prot,.mono{font-family:var(--f-codigo);font-size:var(--t-menor);font-weight:400;letter-spacing:-.01em}
 .n-cod,.cab-cod,.prot{color:var(--tinta-3);border:0;padding:0;background:none}
 
@@ -202,7 +204,7 @@ span.chip{min-height:0;padding:2px 8px;border-color:var(--linha)}
 .n-item-fim{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:var(--t-menor);color:var(--tinta-3);white-space:nowrap}
 a.n-item,button.n-item,.n-item.clica{cursor:pointer}
 /* o realce passa um pouco da linha, com canto próprio, sem empurrar nada */
-:is(a.n-item,button.n-item,.n-item.clica,.n-item[aria-current="true"])::before{content:'';position:absolute;inset:2px -10px;border-radius:12px;background:transparent;transition:background var(--rapido);pointer-events:none}
+:is(a.n-item,button.n-item,.n-item.clica,.n-item[aria-current="true"])::before{content:'';position:absolute;inset:2px -10px;border-radius:var(--raio);background:transparent;transition:background var(--rapido);pointer-events:none}
 :is(a.n-item,button.n-item,.n-item.clica):hover::before{background:var(--toque)}
 .n-item[aria-current="true"]::before{background:var(--toque-2)}
 .n-item>*{position:relative}
@@ -213,9 +215,9 @@ a.n-item,button.n-item,.n-item.clica{cursor:pointer}
 a:hover>.n-seta,a:hover .n-item-fim>.n-seta{transform:translateX(2px)}
 @media (max-width:640px){.n-item.quebra{grid-template-columns:auto minmax(0,1fr)}.n-item.quebra .n-item-fim{grid-column:2;justify-content:flex-start;flex-wrap:wrap}}
 /* o ícone de uma linha mora num quadro: alinha com o rosto */
-.n-quadro{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:12px;background:var(--miolo);color:var(--tinta-2)}
+.n-quadro{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:none;border-radius:var(--raio);background:var(--miolo);color:var(--tinta-2)}
 .miolo .n-quadro,.n-miolo .n-quadro{background:var(--folha)}
-.n-quadro.p{width:28px;height:28px;border-radius:9px}.n-quadro.p svg{width:16px;height:16px}
+.n-quadro.p{width:28px;height:28px;border-radius:var(--raio-p)}.n-quadro.p svg{width:16px;height:16px}
 .n-quadro.cheio{background:var(--marca);color:var(--marca-tx)}
 .n-quadro[class*="tom-"]{background:var(--tf);color:var(--tt)}
 
@@ -262,7 +264,7 @@ a:hover>.n-seta,a:hover .n-item-fim>.n-seta{transform:translateX(2px)}
 .spin{display:inline-block;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--linha-2);border-top-color:var(--tinta);animation:n-gira .8s linear infinite;vertical-align:-3px}
 .carregando{display:flex;align-items:center;gap:10px;padding:var(--e6) 0;color:var(--tinta-3);font-size:var(--t-menor);animation:n-surge var(--medio) .3s both}
 .skel,.n-esq{border-radius:8px;background:linear-gradient(90deg,var(--toque) 40%,var(--toque-2) 50%,var(--toque) 60%) 120% 0/220% 100%;animation:n-varre 1.4s linear infinite;min-height:14px} /* auditar: ok, o único gradiente: o brilho do esqueleto enquanto carrega */
-.n-prog{height:5px;background:var(--toque-2);overflow:hidden;border-radius:var(--pilula)}
+.n-prog{height:5px;background:var(--toque-2);overflow:hidden;border-radius:3px}
 .n-prog i{display:block;height:100%;width:var(--p,0%);background:var(--acento);border-radius:inherit;transition:width var(--lento) var(--curva)}
 
 /* ---------- número ----------
@@ -281,7 +283,7 @@ a.n-metrica{transition:background var(--rapido)}a.n-metrica:hover{background:var
 
 /* partes de um todo: um traço por unidade. Cheio aconteceu, hachurado falta */
 .n-partes{display:flex;gap:3px;height:6px}
-.n-partes i{flex:var(--p,1) 1 0;min-width:3px;border-radius:var(--pilula);background:var(--acento)}
+.n-partes i{flex:var(--p,1) 1 0;min-width:3px;border-radius:3px;background:var(--acento)}
 .n-partes [class*="tom-"]{background:var(--tc)}
 .n-partes .fraco{background:var(--toque-2)}
 .n-partes .ok{background:var(--ok)}.n-partes .atencao{background:var(--atencao)}.n-partes .erro{background:var(--erro)}.n-partes .info{background:var(--info)}
@@ -323,7 +325,7 @@ a.n-metrica{transition:background var(--rapido)}a.n-metrica:hover{background:var
 
 /* menu de ações: popover nativo, preso ao botão */
 .n-menu{position:fixed;inset:auto;margin:0;min-width:200px;max-width:min(340px,calc(100vw - 24px));padding:6px;border:1px solid var(--linha);border-radius:var(--raio-camada);background:var(--camada);color:var(--tinta);box-shadow:var(--sombra);overflow:auto;max-height:min(420px,70dvh)}
-.n-menu [role^="menuitem"],.n-menu [role=option],.n-menu>button,.n-menu>a{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:6px 11px;border-radius:12px;font-size:var(--t-base);line-height:1.3;cursor:pointer}
+.n-menu [role^="menuitem"],.n-menu [role=option],.n-menu>button,.n-menu>a{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:6px 11px;border-radius:var(--raio);font-size:var(--t-base);line-height:1.3;cursor:pointer}
 .n-menu [role^="menuitem"]:hover,.n-menu [role^="menuitem"]:focus,.n-menu [role=option][aria-selected="true"],.n-menu>button:hover,.n-menu>a:hover{background:var(--toque-2);outline:none}
 .n-menu .perigo{color:var(--erro)}
 .n-menu hr{margin:4px 0}

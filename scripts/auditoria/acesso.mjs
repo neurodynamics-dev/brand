@@ -20,7 +20,7 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { argumentos, lista, sair, lerApp, lerBase, cabecalhoDoRelatorio, contar, br, plural, terminar, ROTULO } from './comum/base.mjs';
-import { abrirNavegador, subir, abrirRota, assentar, emParalelo, axe, axePt } from './comum/navegador.mjs';
+import { abrirNavegador, subir, abrirRota, abrirCamada, assentar, emParalelo, axe, axePt } from './comum/navegador.mjs';
 import * as pagina from './comum/na-pagina.mjs';
 
 /* codigo: [grupo, gravidade, o que é, como corrigir] */
@@ -96,7 +96,9 @@ export async function auditarAcesso(app, op = {}) {
         let antes = null, vazios = 0; const sem = {}, ruim = {}, saltos = [];
         for (let i = 0; i < (doComeco ? 70 : 35); i++) {
           await p.keyboard.press('Tab');
-          const f = await p.evaluate(pagina.emFoco);
+          let f = await p.evaluate(pagina.emFoco);
+          /* com a máquina ocupada a tela atrasa: o que parece errado é olhado de novo */
+          if (f && !f.repetiu && (f.escondido || f.fora || f.coberto || !f.marcou)) { await p.waitForTimeout(250); f = await p.evaluate(pagina.emFoco, true); }
           if (!f) { if (++vazios > 1) break; continue; }
           if (f.repetiu) break;
           if (f.escondido || f.fora || f.coberto) contar(ruim, `${f.alvo}|${f.escondido ? 'escondido' : f.fora ? 'fora da tela' : 'coberto'}|${f.texto}`);
@@ -130,42 +132,55 @@ export async function auditarAcesso(app, op = {}) {
   await emParalelo(fila, +(op.paginas || 3), medir);
 
   for (const [t, l] of titulos) if (l.length > 1) por('A14', { rota: l[0], vista: 'todas', tema: 'todos' }, { n: l.length, alvo: 'title', detalhe: `"${t}" em ${l.length} telas` });
+  /* busca, menus e janelas: uma por uma, em cada tema e largura */
   const janelas = (app.rotas.janelas || []).filter(j => !op.rotas?.length || op.rotas.includes(j.rota)), abertas = [];
-  for (const j of janelas) abertas.push(await conferirJanela(nav, app, vivo, j, temas[primeiroTema], por, axeJs));
+  for (const j of janelas) {
+    const partes = []; for (const v of vistas) partes.push(await conferirCamada(nav, app, vivo, j, { ...v, valor: temas[v.tema], primeiro: v.tema === primeiroTema }, por, axeJs, pt, op));
+    abertas.push({ nome: j.nome, rota: j.rota, conferida: partes.every(x => !x), ...(partes.find(Boolean) ? { motivo: partes.find(Boolean) } : {}) });
+  }
   await nav.close(); vivo.fechar();
   return { achados, telas, janelas: abertas };
 }
 
-/** Abre a janela pelo teclado e confere: recebe o foco, prende, fecha com Esc e devolve. */
-async function conferirJanela(nav, app, vivo, j, tema, por, axeJs) {
-  const onde = { rota: j.rota, vista: 'computador', tema: `janela: ${j.nome}` };
-  const { p, ctx } = await abrirRota(nav, app, vivo, { rota: j.rota, tema });
+/** Abre a camada pelo teclado e confere: recebe o foco, prende, fecha com Esc e devolve. Devolve o motivo quando não abriu. */
+async function conferirCamada(nav, app, vivo, j, v, por, axeJs, pt, op) {
+  const onde = { rota: j.rota, vista: v.vista, tema: `${v.tema}, ${j.nome}` }, celular = v.w < 700, D = '[data-aud-janela]';
+  const { p, ctx, erros } = await abrirRota(nav, app, vivo, { rota: j.rota, tema: v.valor, largura: v.w, altura: v.h, toque: celular });
   try {
     await assentar(p); await p.evaluate(pagina.instalar);
-    const bt = p.locator(j.abrir).first();
-    if (!await bt.count()) return { ...j, conferida: false, motivo: 'o botão que abre não está na tela' };
-    await p.evaluate(() => document.querySelectorAll('dialog,[role=dialog],[role=alertdialog]').forEach(e => { if (__aud.visivel(e)) e.dataset.audAntes = '1'; }));
-    await bt.focus(); const dono = await bt.elementHandle();
-    await p.keyboard.press('Enter'); await p.waitForTimeout(700);
-    const d = await p.evaluate(pagina.janelaAberta);
-    if (!d) return { ...j, conferida: false, motivo: 'nenhuma janela abriu' };
+    const d = await abrirCamada(p, j); if (!d.abriu) return `${d.motivo} (${v.vista})`;
+    if (op.capturas) await p.screenshot({ path: join(op.capturas, `${app.id}-${v.vista}-${v.tema}-${j.nome.replace(/\W+/g, '_')}.png`) });
+    for (const e of new Set(erros)) por('A00', onde, { gravidade: 'corrigir', detalhe: `console: ${e}` });
     if (!d.dentro) por('A03', onde, { alvo: d.alvo, detalhe: `ao abrir, o foco fica em ${d.foco}` });
-    if (!d.nome) por('A02', onde, { gravidade: 'corrigir', regra: 'janela-sem-nome', alvo: d.alvo, detalhe: 'a janela não tem aria-label nem aria-labelledby' });
-    let fugiu = null;
-    for (let i = 0; i < 40 && !fugiu; i++) {
-      await p.keyboard.press(i < 30 ? 'Tab' : 'Shift+Tab');
-      fugiu = await p.evaluate(() => { const a = document.activeElement, d = document.querySelector('[data-aud-janela]'); return !d || !a || a === document.body || d.contains(a) || a.closest('#n-menu-aberto') ? null : __aud.nome(a); });
+    if (!d.nome) por('A02', onde, { gravidade: 'corrigir', regra: 'janela-sem-nome', alvo: d.alvo, detalhe: 'sem aria-label nem aria-labelledby' });
+    await p.evaluate(axeJs); await p.evaluate(`axe.configure({ locale: ${pt} })`);
+    const r = await p.evaluate(([o, D]) => axe.run(D, o).then(r => r.violations.map(v => ({ regra: v.id, impacto: v.impact, n: v.nodes.length, alvo: v.nodes[0].target.flat().join(' '), ajuda: v.help, cor: v.nodes[0].any[0]?.data }))), [AXE_OPCOES, D]);
+    for (const x of r) por(x.regra === 'color-contrast' ? 'A01' : x.regra === 'target-size' ? 'A08' : 'A02', onde, { regra: x.regra, gravidade: x.regra === 'target-size' ? 'corrigir' : DO_AXE[x.impacto], n: x.n, alvo: x.alvo.slice(0, 110), detalhe: x.cor?.fgColor ? `${x.cor.fgColor} em ${x.cor.bgColor} (${br(x.cor.contrastRatio, 2)})` : x.ajuda });
+    if (v.primeiro) {
+      const g = {}; for (const x of await p.evaluate(pagina.alvos, { minimo: celular ? 44 : 32, linha: 24, dentro: D })) (g[x.alvo] ??= []).push(x);
+      for (const [alvo, l] of Object.entries(g)) por(celular ? 'A08' : 'A09', onde, { regra: celular ? 'alvo-44' : 'alvo-32', alvo, n: l.length, detalhe: `${l[0].w} x ${l[0].h} px${l[0].texto ? `, "${l[0].texto}"` : ''}` });
+      if (!celular) {
+        /* num menu o Tab fecha e devolve o foco: quem anda são as setas */
+        const menu = await p.evaluate(D => document.querySelector(D).matches('[role=menu]'), D);
+        let fugiu = null;
+        for (let i = 0; i < (menu ? 14 : 40) && !fugiu; i++) {
+          await p.keyboard.press(menu ? (i < 10 ? 'ArrowDown' : 'ArrowUp') : i < 30 ? 'Tab' : 'Shift+Tab');
+          fugiu = await p.evaluate(D => { const a = document.activeElement, d = document.querySelector(D); return !d || !a || a === document.body || d.contains(a) || a.closest('#n-menu-aberto') ? null : __aud.nome(a); }, D);
+        }
+        if (fugiu) por('A03', onde, { alvo: d.alvo, detalhe: `o foco sai da camada e vai para ${fugiu}` });
+        await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+        const fim = await p.evaluate(([b, D]) => { const d = document.querySelector(D); return { aberta: !!d && __aud.visivel(d), voltou: document.activeElement === b, foco: __aud.nome(document.activeElement) }; }, [d.dono, D]);
+        if (fim.aberta) por('A04', onde, { alvo: d.alvo, detalhe: 'Esc não fecha' });
+        else if (!fim.voltou) por('A04', onde, { alvo: d.alvo, detalhe: `ao fechar, o foco vai para ${fim.foco}, e não para o botão que abriu` });
+        else {
+          await abrirCamada(p, j); const t = await p.evaluate(pagina.dobrarTexto, D), c = {};
+          for (const x of t.cortes) (c[x.alvo] ??= []).push(x);
+          for (const [alvo, l] of Object.entries(c)) por('A11', onde, { alvo, n: l.length, detalhe: `${l[0].como}, "${l[0].texto}"` });
+        }
+      }
     }
-    if (fugiu) por('A03', onde, { alvo: d.alvo, detalhe: `o Tab sai da janela e vai para ${fugiu}` });
-    await p.evaluate(axeJs);
-    const v = await p.evaluate(o => axe.run('[data-aud-janela]', o).then(r => r.violations.map(v => ({ regra: v.id, impacto: v.impact, n: v.nodes.length, alvo: v.nodes[0].target.join(' '), ajuda: v.help }))), AXE_OPCOES);
-    for (const x of v) por(x.regra === 'color-contrast' ? 'A01' : x.regra === 'target-size' ? 'A08' : 'A02', onde, { regra: x.regra, gravidade: x.regra === 'target-size' ? 'corrigir' : DO_AXE[x.impacto], n: x.n, alvo: x.alvo.slice(0, 110), detalhe: x.ajuda });
-    await p.keyboard.press('Escape'); await p.waitForTimeout(400);
-    const fim = await p.evaluate(b => { const d = document.querySelector('[data-aud-janela]'); return { aberta: !!d && __aud.visivel(d), voltou: document.activeElement === b, foco: __aud.nome(document.activeElement) }; }, dono);
-    if (fim.aberta) por('A04', onde, { alvo: d.alvo, detalhe: 'Esc não fecha' });
-    else if (!fim.voltou) por('A04', onde, { alvo: d.alvo, detalhe: `ao fechar, o foco vai para ${fim.foco}, e não para o botão que abriu` });
-    return { ...j, conferida: true };
-  } catch (e) { return { ...j, conferida: false, motivo: String(e).split('\n')[0].slice(0, 120) }; }
+    return null;
+  } catch (e) { return String(e).split('\n')[0].slice(0, 120); }
   finally { await ctx.close(); }
 }
 
@@ -180,7 +195,7 @@ export function resumirAcesso(app, r) {
     const ruins = new Set(r.achados.filter(a => VERIFICACOES[a.codigo][0] === g && a.gravidade !== 'sugestao').flatMap(a => a.codigo === 'A14' ? Array.from({ length: a.n }, (_, i) => `t${i}`) : [`${a.rota}|${a.vista}|${a.tema}`]));
     /* o que só se mede num tema ou numa largura se compara com as telas em que foi medido */
     const so = { Toque: t => t.vista === 'celular' && t.tema === r.telas[0]?.tema, Ampliar: t => t.tema === r.telas[0]?.tema, Movimento: t => t.tema === r.telas[0]?.tema }[g] || (() => true);
-    const medidas = r.telas.filter(so).length + (g === 'Teclado' ? r.janelas.filter(j => j.conferida).length : 0), fora = g === 'Teclado' ? ruins.size : [...ruins].filter(k => !k.includes('|janela')).length;
+    const medidas = r.telas.filter(so).length, fora = [...ruins].filter(k => !k.includes(', ')).length; /* as camadas entram na lista, não na nota da tela */
     grupos[g] = { nota: medidas ? Math.max(0, Math.round(100 * (1 - Math.min(fora, medidas) / medidas)) / 10) : 10, fora: Math.min(fora, medidas), usos: medidas };
   }
   return { ...cabecalhoDoRelatorio('acesso', app), telas: total, janelas: r.janelas.map(({ nome, conferida, motivo }) => ({ nome, conferida, ...(motivo ? { motivo } : {}) })), notas: grupos, porCodigo, chaves };
