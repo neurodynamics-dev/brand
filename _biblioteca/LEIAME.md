@@ -55,6 +55,22 @@ Com React, as classes são as mesmas. O componente devolve o mesmo HTML.
 
 9. **Quatro cantos.** 14, 10, 8 e 5 px (`--raio-g`, `--raio-m`, `--raio`, `--raio-p`). Pílula só em `UI.escolhas({ varias:true })`, como grupos de acesso.
 10. **A onda é uma conta.** `UI.onda` enche até a proporção certa e a conta vai escrita ao lado. Sem total, não há onda. É a linha de onda da marca com um serviço.
+11. **A pintura acompanha, não informa.** `UI.pintura(cena)` desenha a luz da casa atrás de um aviso ou de um widget, na cor da família em volta. O número ou o nome vai sempre escrito. Uma por bloco, nunca atrás de tabela, lista ou quadro.
+
+## Pinturas
+
+| Cena | Quando | Opções |
+|---|---|---|
+| `veu` | uma meta, uma proporção | `v` de 0 a 1: até onde enche |
+| `horizonte` | quanto falta para uma data, uma festa | `v`: o quanto o halo já subiu |
+| `fitas` | aviso ou pendência comum | `semente`: outro desenho |
+| `seda` | um destaque | `noite:true` para a versão escura |
+| `ceu` | a agenda, uma citação | `hora` de 0 a 24; sem ela, nuvens na cor da família |
+
+- **Cor.** Vem de `--p1` a `--p5`, que cada `.tom-<família>` já define. Não se passa cor na chamada.
+- **Texto por cima.** O CSS do lugar declara `--pintura-texto:1` quando o texto fica à esquerda, ou `2` quando o bloco é cheio de texto. A luz sai do caminho, também em movimento.
+- **Movimento.** `vivo:true` anda sozinha enquanto está à vista. Sem isso, só com o ponteiro ou o foco no bloco. Para com movimento reduzido, na aba escondida, em aparelho sem placa de vídeo, com `NRO.pinturas.parar(true)` e quando a pessoa desliga (`NRO.pinturas.movimento = false`).
+- **Custo.** Um contexto de vídeo para a página toda, até 30 quadros por segundo; se cada quadro passar de 9 ms, congela. Sem WebGL, fica o degradê do CSS.
 
 ## Ligação com a marca
 
