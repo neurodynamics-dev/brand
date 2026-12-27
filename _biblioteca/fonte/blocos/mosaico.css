@@ -32,6 +32,8 @@
 .n-tipos li>*{text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:24px}
 .n-tipos li>*::before{content:'';width:8px;height:8px;flex:none;border-radius:2px;background:var(--tc,var(--neutro))}
 .n-tipos b{font-weight:600;color:var(--tinta);font-variant-numeric:tabular-nums}
+.n-tipos a,.n-mz-pe a{position:relative}
+@media (pointer:coarse){.n-tipos a::after,.n-mz-pe a::after{content:'';position:absolute;inset:-13px 0}}
 .n-tipos a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:3px}
 .luz .n-tipos li>*::before{background:color-mix(in srgb,var(--tc,#fff) 45%,#fff)}
 /* as primeiras de cada bloco grande */
