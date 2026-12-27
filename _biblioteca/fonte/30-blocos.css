@@ -274,6 +274,8 @@ a:hover>.n-seta,a:hover .n-item-fim>.n-seta{transform:translateX(2px)}
    Cada número é uma superfície: rótulo, valor com a unidade ao lado e, no
    pé, a forma do dado. Dentro de outra superfície vira miolo. */
 .metricas,.n-metricas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--vao);margin:0 0 var(--vao)}
+/* no celular, dois por linha: número sozinho numa linha empurra o conteúdo para fora da tela */
+@media (max-width:560px){.metricas,.n-metricas{grid-template-columns:repeat(2,minmax(0,1fr))}:is(.metricas,.n-metricas)>:last-child:nth-child(odd){grid-column:1/-1}}
 .metrica,.n-metrica{display:flex;flex-direction:column;gap:2px;min-width:0;padding:16px 18px 18px;border:0;border-radius:var(--raio-g);background:var(--superficie);box-shadow:none;color:var(--tinta)}
 :is(.n-superficie,.n-widget,.n-secao:not(.solta),.card,.n-duas-lista,.n-duas-detalhe,.n-janela,.n-folha,.luz) :is(.metrica,.n-metrica){background:var(--miolo);border-radius:var(--raio-m);padding:12px 14px 14px}
 :is(.n-superficie,.n-widget,.n-secao:not(.solta),.card,.n-duas-lista,.n-duas-detalhe,.n-janela,.n-folha,.luz) :is(.metricas,.n-metricas){gap:8px;margin:0 0 var(--e4)}
