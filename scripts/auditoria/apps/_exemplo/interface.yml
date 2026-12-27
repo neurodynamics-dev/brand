@@ -26,9 +26,17 @@ jobs:
         with:
           path: {git}
           persist-credentials: false
+      # mudança que anda junto nos dois repositórios usa o branch de mesmo nome; sem ele, a main
+      - name: Qual brand
+        id: brand
+        env:
+          RAMO: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if git ls-remote --exit-code --heads https://github.com/neurodynamics-dev/brand "refs/heads/$RAMO" >/dev/null; then echo "ref=$RAMO"; else echo ref=main; fi >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: neurodynamics-dev/brand
+          ref: ${{ steps.brand.outputs.ref }}
           path: brand
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0

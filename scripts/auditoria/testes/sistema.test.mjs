@@ -67,7 +67,7 @@ test('páginas soltas, só escuro e com servidor de mentira: a tela fala com ele
     'dist/controle.html': '<h1></h1><script>fetch("/api/x").then(r => r.text()).then(t => { document.querySelector("h1").textContent = t + " " + new WebSocket("ws://" + location.host + "/ws?a=1").url.replace(/:\\d+/, "") + " " + localStorage.getItem("s"); });</script>' });
   const r = rodar('scripts/preparar-sistema.mjs', '../controle', '--id', 'ct'); assert.equal(r.saiu, 0, r.texto);
   const f = ficha('ct'), rotas = JSON.parse(ler('brand/scripts/auditoria/apps/ct/rotas.json')), p = join(raiz, 'controle/web/testes/preparar.mjs');
-  assert.deepEqual(rotas.rotas.map(x => x.rota), ['/controle.html']); assert.deepEqual(rotas.temas, { noite: 'escuro' }); assert.match(ler('controle/web/public/tema.js'), /setItem\('nd\.tema', 'escuro'\)/); assert.match(ler('brand/scripts/auditoria/apps/ct/orcamento.json'), /app\/\*\.js/);
+  assert.deepEqual(rotas.rotas.map(x => x.rota), ['/controle.html']); assert.deepEqual(rotas.temas, { noite: 'escuro' }); assert.match(ler('controle/web/public/tema.js'), /temaFixo: 'escuro'/); assert.match(ler('brand/scripts/auditoria/apps/ct/orcamento.json'), /app\/\*\.js/);
   writeFileSync(p, readFileSync(p, 'utf8').replace(/const LOCAL = .*/, "const LOCAL = { s: 'sessão' };"));
   const app = { ...f, id: 'ct', repo: join(raiz, 'controle/web'), rotas }, vivo = await subir(app), nav = await abrirNavegador();
   try { const { p } = await abrirRota(nav, app, vivo, { rota: '/controle.html' }); await p.waitForFunction(() => document.querySelector('h1').textContent); assert.equal(await p.textContent('h1'), 'de mentira ws://127.0.0.1/ws?a=1 sessão'); } finally { await nav.close(); vivo.fechar(); }

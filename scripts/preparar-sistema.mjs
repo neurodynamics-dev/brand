@@ -82,9 +82,8 @@ const v = {
 };
 const preencher = f => readFileSync(join(MODELO, f), 'utf8').replace(/\{(id|nome|repositorio|ui|servir|modulos|assinatura|git|daRaiz|servidor|caminhos)\}/g, (_, k) => v[k]);
 
-const TEMA_ESCURO = `/* o sistema é só escuro: grava a escolha antes de a biblioteca ler, e a página já nasce assim */
-try { localStorage.setItem('nd.tema', 'escuro'); } catch { /* sem armazenamento */ }
-document.documentElement.dataset.tema = 'escuro';
+const TEMA_ESCURO = `/* o sistema é só escuro: a página já nasce assim, e data-tema-fixo diz à biblioteca que não há escolha */
+Object.assign(document.documentElement.dataset, { tema: 'escuro', temaFixo: 'escuro' });
 `;
 const feito = [], falta = [], perto = f => relative(join(BRAND, '..'), f);
 const criar = (alvo, conteudo) => { if (existsSync(alvo)) return; if (checar) { falta.push(perto(alvo)); return; } mkdirSync(dirname(alvo), { recursive: true }); writeFileSync(alvo, conteudo); feito.push(perto(alvo)); };
@@ -133,8 +132,9 @@ const doSistema = folhas.filter(f => !/antigo\.css$/.test(f)), montar = vite && 
 /* os scripts de entrada, como as páginas os chamam: /src/controle/main.tsx */
 const entradas = noPacote ? [...new Set((paginas.length ? paginas : ['index.html']).flatMap(f => [...lerSe(f).matchAll(/<script\b[^>]*type="module"[^>]*src="\/?([^"]+)"/g)].map(m => m[1])))] : [], relativo = (de, para) => relative(dirname(de), para).split('\\').join('/').replace(/^(?!\.)/, './');
 const passos = [
-  noPacote && `No <head>${paginas.length ? ` de ${paginas.join(' e ')}` : ''}, antes de tudo, o tema, escrito na página (quem só serve o build não serve public/):
-       <script>${soEscuro ? "try { localStorage.setItem('nd.tema', 'escuro') } catch {} document.documentElement.dataset.tema = 'escuro'" : "try { document.documentElement.dataset.tema = localStorage.getItem('nd.tema') || 'claro' } catch {}"}</script>`,
+  noPacote && (soEscuro ? `Na etiqueta <html>${paginas.length ? ` de ${paginas.join(' e ')}` : ''}, o tema único:
+       <html lang="pt-BR" data-tema="escuro" data-tema-fixo="escuro">` : `No <head>${paginas.length ? ` de ${paginas.join(' e ')}` : ''}, antes de tudo, o tema, escrito na página (quem só serve o build não serve public/):
+       <script>try { document.documentElement.dataset.tema = localStorage.getItem('nd.tema') || 'claro' } catch {}</script>`),
   noPacote && `Nas primeiras linhas de cada entrada (${entradas.join(', ') || 'main.tsx'}), antes dos outros imports:
        import '${'@@'}/nro-ui.css';
        import '${'@@'}/nro-ui.js';`.replaceAll('@@', entradas[0] ? relativo(entradas[0], ui) : ui),
