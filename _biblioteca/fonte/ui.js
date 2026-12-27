@@ -141,6 +141,12 @@
      Comportamento
      ============================================================ */
   const doc = raiz.document;
+  /* ao abrir, o navegador foca o primeiro botão que acha: se for o (i) do título, a dica abre sozinha. O foco vai ao que vem depois dele */
+  function focoNaJanela(d) {
+    if (!doc.activeElement?.matches?.('.n-info')) return;
+    const l = [...d.querySelectorAll('input:not([type=hidden]),select,textarea,button:not(.n-info),a[href],[tabindex="0"]')].find(e => !e.disabled && e.offsetParent !== null);
+    if (l) l.focus({ preventScroll:true }); else { d.tabIndex = -1; d.focus({ preventScroll:true }); }
+  }
   /* <dialog> nativo. O navegador prende o foco e o devolve ao fechar. */
   function camada(classe, conteudo, { persistente, rotulo, aoFechar } = {}) {
     const d = doc.createElement('dialog'); d.className = classe; d.innerHTML = conteudo;
@@ -150,7 +156,7 @@
     let baixou = false; d.addEventListener('pointerdown', e => { baixou = e.target === d; });
     d.addEventListener('click', e => { if (e.target.closest?.('[data-fecha]')) return d.close(e.target.closest('[data-fecha]').dataset.fecha);
       if (e.target === d && baixou && !persistente) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } });
-    doc.body.append(d); d.showModal(); return d;
+    doc.body.append(d); d.showModal(); focoNaJanela(d); return d;
   }
   const janela = (conteudo, op = {}) => camada(junta('n-janela', op.tamanho), conteudo, op);
   const folha = ({ titulo, subtitulo, corpoHtml, peHtml, larga, ...op } = {}) => camada(junta('n-folha', larga && 'larga'),
@@ -228,5 +234,5 @@
   if (doc) { aplicarTema(); raiz.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', aplicarTema); raiz.addEventListener?.('storage', e => { if ([TEMA, TEXTO, BASE].includes(e.key)) aplicarTema(); }); }
 
   raiz.UI = Object.assign(raiz.UI || {}, { esc, ic, info, estado, quadro, tomDe, iniciais, retrato, pessoa, pessoas, data, hora, dataCurta, quando, prazo, horas, cab, secao, widget, item, lista, vazio, nota, metricas, partes, riscos, feito, pares, indice, esqueleto, secoes, recorte, campo, opcoes, escolhas, erroNoCampo, caminho, tempo, dia:diaRiscos });
-  raiz.NRO = Object.assign(raiz.NRO || {}, { janela, folha, perguntar, menu, recado, ocupado, tema, texto, base, temaEscolhido, aplicarTema });
+  raiz.NRO = Object.assign(raiz.NRO || {}, { janela, folha, focoNaJanela, perguntar, menu, recado, ocupado, tema, texto, base, temaEscolhido, aplicarTema });
 })(typeof window !== 'undefined' ? window : globalThis);
