@@ -2,39 +2,125 @@
 
 `matheusmarcondes1/studio`, no ar em `studio.neurodynamics.dev`, versão 1.6.0. Vite 5 e TypeScript, sem React, com três módulos grandes que vieram do SOMA. Mesma conta e **mesmo banco** do portal, em produção. Leia `README.md` e `PLANO.md` do repositório.
 
-Não há ponto de partida em código. Em troca, o portal tem as mesmas telas já migradas, e [studio-no-portal.md](studio-no-portal.md) mostra onde: **copie o desenho de lá**.
+As telas de números e a casca estão prontas, com os gráficos em barrinhas. Faltam os três módulos que vieram do SOMA: publicação, banco de imagens e criador. O portal já migrou os dois primeiros, e [studio-no-portal.md](studio-no-portal.md) mostra onde: **copie o desenho de lá**.
 
-## Situação medida em 27/12
+![Início, com o caminho da ideia à publicação](telas/studio-inicio.webp)
 
-17 telas, em 1440 e em 390 px. Nenhuma estoura a largura e nenhuma dá erro.
+## Aplicar
 
-| Problema | Onde |
+Em `brand`, com o Studio clonado ao lado. O patch vale sobre `b92e49c`.
+
+```bash
+git -C ../studio apply "$PWD/sistema-visual/passagem/partida/studio.patch"
+```
+
+```bash
+cp -r sistema-visual/passagem/partida/studio-auditoria scripts/auditoria/apps/studio
+```
+
+```bash
+node scripts/preparar-sistema.mjs ../studio --nome Studio
+```
+
+```bash
+npm ci --prefix ../studio
+```
+
+O patch não leva a biblioteca (`public/ui`), as skills nem o workflow: quem os põe é o `preparar-sistema`. A pasta `scripts/auditoria/apps/studio` entra num commit de `brand`.
+
+O patch se apresenta como **1.9.0**, porque `feat/mesa-editorial` já usa 1.7.0 e 1.8.0. Se ela não entrar antes, mude o número em `package.json`, `package-lock.json`, `src/config.ts` e `src/versoes.ts`.
+
+## Ver sem conta nem banco
+
+```bash
+cd ../studio && node ../brand/sistema-visual/passagem/partida/studio-vitrine.mjs ../studio-vitrine
+```
+
+Gera páginas soltas, que abrem em qualquer servidor de arquivos, com as telas de verdade e dados inventados.
+
+## Como ficou
+
+| Tela | O que tem |
 |---|---|
-| Alvos com menos de 36 px | calendário (67 de 86), criador (66 de 110), ideias (34 de 68), configurações (25 de 48) |
-| Rótulo em caixa alta acima do título | `mod-criador.js` (8), `soma.js` (3), `pacote.ts` (1) |
-| Synapse como botão principal em quase toda tela | troque por Cortex; Synapse só em "Aprovar" e "Publicar" |
-| Mancha de luz no fundo, navegação repetida, descrição da própria tela | casca e início |
-| Zoom bloqueado | `index.html:5`, `user-scalable=no`: libere, com fonte de 16 px nos campos |
-| Título da aba igual em todas as telas | `casca.ts` |
+| **Início** | Um sinóptico: ideias, produção, aprovação, pronta para publicar e a conta no Instagram, um traço por publicação. Abaixo, seguidores, alcance, engajamento num mostrador, o último post e os próximos 7 dias numa régua de horas |
+| **Quadro** | Quatro contagens em régua e, em cada coluna, um traço por cartão na cor do pilar. O menu leva a contagem do que espera a pessoa |
+| **Analytics** | O melhor pilar, formato, dia e horário contra a média; barras por pilar e formato; o relógio de 24 horas; seguidores por dia; idade e cidade; os melhores posts |
+| **Publicados** | Alcance por post, e em cada cartão as quatro medidas em régua, na escala do maior |
+| **Prévia do feed, Integrações** | A grade com o que está programado; o estado de cada conta e de cada execução |
 
-## Ordem de trabalho
+![Analytics e publicados](telas/studio-dados.webp)
 
-1. **Instale** com `preparar-sistema.mjs`. Em `index.html`, `tema.js`, `nro-ui.css`, `antigo.css` e `nro-ui.js` entram no lugar das folhas de `ds/`. `soma-base.css` vai para a camada `antigo`; `studio.css`, para `telas`. Apague o `* { margin:0; padding:0 }` de `soma-base.css`.
-2. **Casca** (`src/nucleo/casca.ts`, 465 linhas). Menu, busca, plataformas, conta e tema com `NRO.*` e as classes `n-*`. O modelo é `membro/index.html` e `membro/nucleo/menu.js`. Os itens de baixo no celular são cinco, no máximo.
-3. **`soma.js`** (790 linhas) é cópia das utilidades antigas do portal. Troque as que desenham (`cabecalho`, `ibtn`, `abreModal`, `confirma`, `toast`, `chip`) por funções de mesmo nome sobre `UI.*` e `NRO.*`. Isso muda quase todas as telas de uma vez.
-4. **Telas novas**, em TypeScript, nesta ordem: `inicio.ts` 166, `publicados.ts` 124, `analytics.ts` 95, `feed.ts` 58, `integracoes.ts` 124, `revisao.ts` 200, `fora.ts` 97, `publicacao-ig.ts` 103, `banco.ts` 631. Gráficos com `--serie-1..6`, com legenda e tabela.
-5. **`mod-studio.js`** (1099) e **`mod-fotos.js`** (705): quadro, calendário, ideias, publicação, configurações e banco de imagens. O portal já fez: `NRO.quadro`, `NRO.calendario`, `UI.campo`, `NRO.folha`.
-6. **O criador de peças** (`mod-criador.js`, 3175) por último, e só a interface em volta. Ver abaixo.
+![Quadro e prévia do feed](telas/studio-quadro-e-feed.webp)
+
+![Tema claro](telas/studio-claro.webp)
+
+![Celular](telas/studio-celular.webp)
+
+Todo gráfico tem o número escrito, a dica ao passar o ponteiro ou com as setas do teclado, e "Ver os números", que abre a tabela. As funções estão em `src/graficos/graficos.ts`, sobre `UI.barrinhas`.
+
+Regras que os números seguem:
+
+- post sem pilar aparece nas barras, mas não disputa "melhor pilar" nem entra na média;
+- com um só valor, a tela diz "sem outro para comparar", em vez de uma porcentagem;
+- conta de coisas (publicações, posts) é um traço por coisa, com no mínimo 12 casas; medida grande é régua contínua.
+
+## O que já está feito
+
+1. **Instalação.** `tema.js`, `nro-ui.css`, `antigo.css` e `nro-ui.js` no `index.html`; as folhas do Studio em camadas (`src/estilos/index.css`). O zoom com os dedos foi liberado.
+2. **Casca** (`src/nucleo/casca.ts`): menu, plataformas, busca, conta e tema da biblioteca. O título da aba muda com a tela.
+3. **`soma.js`**: `cabecalho`, janela, confirmação, recado e etiqueta desenham com a biblioteca, com os mesmos nomes. O (i) entra por `cabecalho({ info })`.
+4. **Início, analytics, publicados, feed e integrações**, refeitos.
+5. **Quadro e calendário** só com a organização nova por cima do módulo antigo. A escala de letras, os cantos e o contraste dos três módulos antigos já usam os valores da biblioteca.
+
+## O que falta, na ordem
+
+1. **`mod-studio.js`** (1103 linhas): quadro, calendário, ideias, publicação e configurações com `NRO.quadro`, `NRO.calendario`, `UI.campo` e `NRO.folha`. Toque: calendário e configurações ainda têm alvos menores que 44 px no celular.
+2. **`mod-fotos.js`** (705) e **`banco.ts`** (631): o banco de imagens. O auditor acusa um botão dentro de outro em `.ft-cartao`, na avaliação.
+3. **`revisao.ts`, `fora.ts`, `publicacao-ig.ts`**: usam os blocos por meio de `soma.js`; troque pelas chamadas da biblioteca.
+4. **O criador de peças** (`mod-criador.js`, 3175) por último, e só a interface em volta. Ver abaixo.
+5. **Carga.** A folha da abertura tem 82 kB, para uma meta de 50, porque `antigo.css` e `soma-base.css` ainda descem inteiros: some quando os módulos saírem. `mod-criador.js` tem 56 kB, para 30: divida por etapa. As logos do criador são PNG grandes: 291 kB na abertura de `/criar`.
 
 `membro/_3.0/ONDA2.md` descreve o vocabulário e a forma de cada tipo de tela em JavaScript sem React.
 
+## Situação medida em 27/12
+
+Num clone limpo, com o caminho acima: tipos e build passam, 55 testes de unidade e 386 verificações de navegador.
+
+| Auditor | Antes | Agora |
+|---|---|---|
+| Marca | 759 desvios, 78 que impedem | 534, nenhum que impeça. Todos nos três módulos antigos |
+| Acesso | | Contraste, nome, teclado e movimento com 10. Falta toque no calendário, nas configurações e no criador |
+| Carga | | Pedidos, velocidade e estabilidade com 10. Fora da meta, o que está no item 5 |
+
+Mudança nos testes, para revisar: em `fotos.mjs`, `studio.mjs` e `studio-artes.mjs`, de `testes/soma`, a espera pelo menu passou de "visível" a "presente", porque no celular ele agora é uma gaveta fechada. Nenhuma verificação saiu.
+
 ## O criador de peças
 
-Do começo até a função `crPaginaCriar` está o motor que desenha a arte publicada, com 26 modelos. **Nenhum pixel muda.** No portal, a prova é `REF=<commit> node testes/pecas-iguais.mjs`, que compara 289 saídas por hash. Leve esse teste para `testes/soma/` antes de tocar no arquivo.
+Do começo até a função `crPaginaCriar` está o motor que desenha a arte publicada, com 26 modelos. **Nenhum pixel muda.** A prova compara as peças do Studio de antes com as de agora, uma a uma, por hash. Rode a cada mudança no arquivo ou nas fontes, com um clone intocado ao lado:
+
+```bash
+git -C ../studio worktree add ../studio-antes b92e49c
+```
+
+```bash
+npm ci --prefix ../studio-antes
+```
+
+```bash
+(cd ../studio-antes && npx vite build --mode teste); (cd ../studio && npx vite build --mode teste)
+```
+
+```bash
+cd ../studio && node ../brand/sistema-visual/passagem/partida/studio-pecas-iguais.mjs ../studio-antes .
+```
+
+Com o patch, 263 de 263 saem iguais. Usa a internet, para as fontes que a versão de antes carrega.
+
+**Cuidado com o peso da letra.** Antes, a página só tinha o Archivo em 500, 600 e 700, e um pedido de 400 no canvas saía em 500. A biblioteca tem o 400 de verdade, e o crédito da foto ficou mais fino em 72 peças até o código pedir 500. Peso novo no canvas pede a prova.
 
 As cores de tema e de acento do canvas são conteúdo da peça e ficam fixas. Os textos de exemplo dos modelos também são conteúdo. O arquivo que se dá a uma IA (`crREADME`) entra na mesma conferência.
 
-Pendências de acesso, medidas: a lâmina tem `aria-label="Lâmina 1"` diferente do texto à vista; no celular, os acentos têm 28 px, os temas 42 e a chave "Área segura" 20.
+Pendências de acesso, medidas: no celular, os acentos têm 28 px, os temas 42 e a chave "Área segura" 20.
 
 O portal também não migrou o criador. Faça aqui, e não lá: ver "Qual Studio vale".
 
@@ -53,6 +139,7 @@ npx vite build --mode teste
 ```
 
 - `npm test` faz o build falso e roda 13 arquivos, 386 verificações. Leva alguns minutos. `node testes/rodar.mjs casca legado` roda só alguns.
+- `npx vitest run` roda os 55 de unidade.
 - O build falso sai em `dist-teste`, com `testes/stub-supabase.js` no lugar do banco. As publicações que existem nele são `POST-2` a `POST-6`; `POST-14` cai em "não encontrada".
 - **`npm run dev` usa o banco de verdade.** Trabalhe pelo build de teste.
 
@@ -69,7 +156,7 @@ Em duas etapas. O Studio já está em `destinos` do `nro-sso`.
 1. Copiar `nro-sso.js` e `nro-sso.mjs` de `membro/sso/` e `nro-sso.d.mts` do Projects para `src/sso/`.
 2. Subir `@supabase/supabase-js` para 2.120.0.
 3. Em `src/nucleo/estado.ts:68`, criar o cliente com `NROSSO.cliente({ url, chave, modo:'local', fluxo:'implicit', criarCliente:createClient })`.
-4. Em `src/nucleo/casca.ts:390`, `signOut({ scope:'local' })`: hoje, sair do Studio encerra os outros aparelhos da pessoa.
+4. Em `src/nucleo/casca.ts:353`, `signOut({ scope:'local' })`: hoje, sair do Studio encerra os outros aparelhos da pessoa.
 
 **Só quando a sessão única estiver ligada em produção** (`SSO.md`, passo 9): `NROSSO.iniciar` com `modo:'cookie'`, `exigirSessao()` em `boot()` e fim do formulário próprio. Antes disso, `exigirSessao()` e `irParaEntrada()` deixariam a pessoa indo e voltando entre os dois endereços.
 
@@ -77,5 +164,5 @@ Em duas etapas. O Studio já está em `destinos` do `nro-sso`.
 
 | Branch | O que é | O que fazer |
 |---|---|---|
-| `feat/mesa-editorial` | 1.8.0: campanhas, pautas e entregas por canal, com migração. Mexe em 16 arquivos de código, entre eles `mod-studio.js`, `mod-criador.js` e `casca.ts` | **Pergunte antes de começar.** Se for entrar, comece depois dela, ou a migração visual terá de ser refeita |
+| `feat/mesa-editorial` | 1.8.0: campanhas, pautas e entregas por canal, com migração. Mexe em 16 arquivos de código, entre eles `mod-studio.js`, `mod-criador.js` e `casca.ts` | **Pergunte antes de começar.** Se for entrar, aplique o patch depois dela, com `git apply --3way`. Ensaiado sobre `6b42e38`: 9 conflitos pequenos em 7 arquivos, quatro deles só do número da versão. Os outros são `casca.ts`, `inicio.ts` (2) e `integracoes.ts` |
 | `design/fundacao-identidade-v1` ([PR 3](https://github.com/matheusmarcondes1/studio/pull/3)) | NRO Serif na interface | Não use como base |

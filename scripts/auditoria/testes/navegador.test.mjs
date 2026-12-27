@@ -30,6 +30,13 @@ test('acesso: aponta a tela errada e poupa a certa', { timeout: 90_000 }, async 
   assert.ok(novosDeAcesso([...r.achados, { codigo: 'A01', regra: 'color-contrast', rota: '/certa', vista: 'celular', tema: 'papel', n: 1 }], base).length === 1);
 });
 
+test('acesso: a exceção da ficha vale só com motivo, só naquela verificação, e aparece no relatório', { timeout: 90_000 }, async () => {
+  const a = app([]); a.rotas.rotas = [{ rota: '/errada', aceitos: { A10: 'o gesto da tela disputaria com a pinça', A12: ' ' } }];
+  const r = await auditarAcesso(a, { todas: true }), cods = new Set(r.achados.map(x => x.codigo));
+  assert.ok(!cods.has('A10')); assert.ok(cods.has('A12') && cods.has('A01'), 'sem motivo não vale, e o resto continua contando');
+  assert.deepEqual(resumirAcesso({ ...a, repo: '/' }, r).aceitos, [{ codigo: 'A10', rota: '/errada', motivo: 'o gesto da tela disputaria com a pinça' }]);
+});
+
 test('marca: planos, linhas, luz, Synapse e serifa na tela aberta', { timeout: 90_000 }, async () => {
   const a = app([]); a.rotas.rotas = [{ rota: '/planos-errados' }, { rota: '/planos-certos' }];
   const r = await auditarTelas(a, { achados: [], usos: { Cor: 0, Letra: 0, Forma: 0 } }, { todas: true }), de = t => r.achados.filter(x => x.arquivo === `tela /${t}`);

@@ -37,7 +37,7 @@ node scripts/distribuir-biblioteca.mjs
 <script src="ui/nro-ui.js" defer></script>
 ```
 
-- `UI.*` devolve HTML: `UI.cab`, `UI.lista`, `UI.linha`, `UI.pares`, `UI.caminho`, `UI.metricas`, `UI.vazio`, `UI.selo`.
+- `UI.*` devolve HTML: `UI.cab`, `UI.lista`, `UI.linha`, `UI.pares`, `UI.caminho`, `UI.metricas`, `UI.vazio`, `UI.selo`, `UI.barrinhas`, `UI.instrumento`, `UI.fios`.
 - `NRO.*` faz acontecer: `NRO.menu`, `NRO.janela`, `NRO.folha`, `NRO.busca`, `NRO.tema`, `NRO.base`.
 - O CSS próprio de uma tela entra na camada `telas` e só arruma o que é daquela tela.
 
@@ -93,6 +93,22 @@ O mínimo é Safari 17, Chrome 114 e Firefox 125: os menus e os recados dependem
 - **Texto por cima.** O CSS do lugar declara `--pintura-texto:1` quando o texto fica à esquerda, ou `2` quando o bloco é cheio de texto. A luz sai do caminho, também em movimento.
 - **Movimento.** `vivo:true` anda sozinha enquanto está à vista. Sem isso, só com o ponteiro ou o foco no bloco. Para com movimento reduzido, na aba escondida, em aparelho sem placa de vídeo, com `NRO.pinturas.parar(true)` e quando a pessoa desliga (`NRO.pinturas.movimento = false`).
 - **Custo.** Um contexto de vídeo para a página toda, até 30 quadros por segundo; se cada quadro passar de 9 ms, congela. Sem WebGL, fica o degradê do CSS.
+
+## Barrinhas e sinóptico
+
+Para tela de medida: transmissão, aparelho, redes sociais, bancada. O traço aceso é o que há, o apagado é o que cabe. O número vai sempre escrito; o gráfico o repete.
+
+| Forma | Quando | Exemplo |
+|---|---|---|
+| `regua` | uma medida numa escala | bateria, disco, som; `casas` quando cada traço é uma unidade |
+| `historico` | a medida no tempo | taxa de envio, alcance por dia; `previsto` apaga o que ainda não veio |
+| `arco` | uma medida com faixas de risco, ou uma posição | temperatura; com `agulha`, o giro da câmera |
+| `onda` | som | microfone |
+
+- `UI.barrinhas({ forma, v, de, ate, zonas, meta, casas, … })` desenha, e `el.pinta({ v })` troca o valor ao vivo. `UI.instrumento` junta nome, número e gráfico. Os campos estão no alto de `fonte/blocos/barrinhas.js`.
+- **Cor.** Sem `tom`, a da casa. `zonas` muda para atenção e erro no ponto em que a pessoa precisa agir, e só ali.
+- **Sinóptico.** `.n-sinoptico[data-sinoptico]` põe blocos em colunas, na ordem em que a coisa acontece, e `UI.fios` liga um `data-no` a outro: `vivo` corre, `parado` apaga, `cortado` abre no meio. Serve quando há caminho de verdade, da câmera ao ar ou da ideia à publicação. Sem caminho, é uma grade.
+- Um traço por coisa conta melhor que uma barra cheia quando são poucas: 3 publicações, 5 cenas.
 
 ## Ligação com a marca
 

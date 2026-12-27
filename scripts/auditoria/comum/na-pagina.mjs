@@ -35,7 +35,7 @@ export function saude() {
   return {
     texto: m.innerText.trim().length, h1: h1.map(e => e.innerText.trim())[0] || null, titulo: document.title, rota: location.hash,
     quebrou: /^(Não carregou|Tela indisponível)$/.test(h1[0]?.innerText.trim() || ''),
-    login: !!document.querySelector('input[type=password],input[autocomplete~=username],input[autocomplete~=one-time-code]'),
+    login: [...document.querySelectorAll('input[type=password],input[autocomplete~=username],input[autocomplete~=one-time-code]')].some(__aud.visivel),
     zoomPreso: /user-scalable\s*=\s*(no|0)/.test(v) || maximo && maximo < 2 ? v : null,
   };
 }

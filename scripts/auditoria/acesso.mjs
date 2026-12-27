@@ -61,7 +61,13 @@ export async function auditarAcesso(app, op = {}) {
   if (!op.todas && !op.tema && !op.largura) for (let i = vistas.length; i--;) if (vistas[i].w < 700 && vistas[i].tema !== Object.keys(temas)[0]) vistas.splice(i, 1);
   const vivo = await subir(app, { url: op.url }), nav = await abrirNavegador();
   let semDesenho = 0; const achados = [], telas = [], titulos = new Map(), logins = new Set(), primeiroTema = Object.keys(temas).find(t => !op.tema || t === op.tema);
-  const por = (codigo, onde, x = {}) => achados.push({ codigo, gravidade: x.gravidade || VERIFICACOES[codigo][1], rota: onde.rota, vista: onde.vista, tema: onde.tema, regra: x.regra || null, alvo: x.alvo || null, n: x.n || 1, detalhe: x.detalhe || null });
+  /* o que a tela tem licença para fazer, com o motivo na ficha: sai da conta e fica escrito no relatório */
+  const licenca = new Map(app.rotas.rotas.map(r => [r.rota, r.aceitos || {}])), aceitos = new Map();
+  const por = (codigo, onde, x = {}) => {
+    const motivo = licenca.get(onde.rota)?.[codigo];
+    if (typeof motivo === 'string' && motivo.trim()) return void aceitos.set(`${codigo}|${onde.rota}`, { codigo, rota: onde.rota, motivo });
+    achados.push({ codigo, gravidade: x.gravidade || VERIFICACOES[codigo][1], rota: onde.rota, vista: onde.vista, tema: onde.tema, regra: x.regra || null, alvo: x.alvo || null, n: x.n || 1, detalhe: x.detalhe || null });
+  };
 
   const medir = async ({ rota, vista, w, h, tema }) => {
     const onde = { rota, vista, tema }, celular = w < 700;
@@ -155,7 +161,7 @@ export async function auditarAcesso(app, op = {}) {
   await emParalelo(vezes, +(op.paginas || 3), async ({ j, v }) => { motivos.get(j).push(await conferirCamada(nav, app, vivo, j, { ...v, valor: temas[v.tema], primeiro: v.tema === primeiroTema }, por, axeJs, pt, op)); });
   for (const [j, l] of motivos) { const motivo = l.find(Boolean); abertas.push({ nome: j.nome, rota: j.rota, conferida: !motivo, ...(motivo ? { motivo } : {}) }); }
   await nav.close(); vivo.fechar();
-  return { achados, telas, janelas: abertas, semDesenho };
+  return { achados, telas, janelas: abertas, semDesenho, aceitos: [...aceitos.values()] };
 }
 
 /** Abre a camada pelo teclado e confere: recebe o foco, prende, fecha com Esc e devolve. Devolve o motivo quando não abriu. */
@@ -214,7 +220,7 @@ export function resumirAcesso(app, r) {
     const medidas = r.telas.filter(so).length, fora = [...ruins].filter(k => !k.includes(', ')).length; /* as camadas entram na lista, não na nota da tela */
     grupos[g] = { nota: medidas ? Math.max(0, Math.round(100 * (1 - Math.min(fora, medidas) / medidas)) / 10) : 10, fora: Math.min(fora, medidas), usos: medidas };
   }
-  return { ...cabecalhoDoRelatorio('acesso', app), telas: total, ...(r.semDesenho ? { pinturasSemDesenho: r.semDesenho } : {}), janelas: r.janelas.map(({ nome, conferida, motivo }) => ({ nome, conferida, ...(motivo ? { motivo } : {}) })), notas: grupos, porCodigo, chaves };
+  return { ...cabecalhoDoRelatorio('acesso', app), telas: total, ...(r.semDesenho ? { pinturasSemDesenho: r.semDesenho } : {}), ...(r.aceitos?.length ? { aceitos: r.aceitos } : {}), janelas: r.janelas.map(({ nome, conferida, motivo }) => ({ nome, conferida, ...(motivo ? { motivo } : {}) })), notas: grupos, porCodigo, chaves };
 }
 /** Junta por código, regra e alvo: em quantas telas aparece e um exemplo. */
 export function agrupar(achados) {
@@ -249,6 +255,7 @@ if (process.argv[1]?.endsWith('acesso.mjs')) {
       if (l.length > max) console.log(`    e mais ${br(l.length - max)} (--max ${l.length})`);
     }
     for (const j of rel.janelas) if (!j.conferida) console.log(`\n    janela "${j.nome}" não conferida: ${j.motivo}`);
+    for (const x of rel.aceitos || []) console.log(`\n    aceito em ${x.rota}: ${x.codigo}, ${VERIFICACOES[x.codigo][2]}. Motivo: ${x.motivo}`);
     if (rel.pinturasSemDesenho) console.log(`\n    ${plural(rel.pinturasSemDesenho, 'pintura não desenhou', 'pinturas não desenharam')} em 8 s: o texto foi medido sobre o degradê do CSS`);
     console.log(`\n${app.nome}: ${plural(rel.telas, 'tela medida', 'telas medidas')}, ${plural(rel.janelas.filter(j => j.conferida).length, 'janela', 'janelas')}`);
     console.log('  ' + Object.entries(rel.notas).map(([n, x]) => `${n} ${br(x.nota, 1)}`).join('   '));

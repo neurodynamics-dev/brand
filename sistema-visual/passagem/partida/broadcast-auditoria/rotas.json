@@ -8,7 +8,8 @@
   "celular": [390, 844]
  },
  "rotas": [
-  { "rota": "/controle.html", "principal": true },
+  { "rota": "/controle.html", "principal": true,
+    "aceitos": { "A10": "o manche e a alavanca do zoom pedem dois dedos ao mesmo tempo, e a pinça do navegador tomaria o gesto no meio da transmissão" } },
   { "rota": "/estudio.html", "principal": true }
  ],
  "//janelas": "Busca, menu, janela e folha: de que tela e por qual botão. Ex.: { \"nome\": \"Novo documento\", \"rota\": \"/\", \"abrir\": \"button:has-text('Novo documento')\" }. Em sequência, 'abrir' aceita uma lista.",

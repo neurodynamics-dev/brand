@@ -1,0 +1,8 @@
+/* ---------- SINÓPTICO (UI.fios) ----------
+   Uma malha discreta no fundo, blocos cheios por cima e o fio no vão. */
+@layer blocos{
+.n-sinoptico{--malha:color-mix(in srgb,var(--linha) 55%,transparent);display:grid;min-width:0;min-height:0;background:linear-gradient(var(--malha) 1px,transparent 1px) 0 -1px/100% 48px,linear-gradient(90deg,var(--malha) 1px,transparent 1px) -1px 0/48px 100%} /* auditar: ok, a malha do painel: fio de 1px, da mesma família da hachura */
+n-fios{--barra:var(--acento);--barra-vazia:var(--linha-2);position:relative;display:block;min-width:0;pointer-events:none}
+n-fios canvas{position:absolute;inset:0;width:100%;height:100%}
+@media (forced-colors:active){n-fios{--barra:CanvasText;--barra-vazia:GrayText}}
+}

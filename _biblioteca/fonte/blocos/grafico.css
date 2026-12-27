@@ -13,13 +13,13 @@
 .n-g-cols,.n-g-x{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .n-g-cols{position:absolute;inset:0}
 .n-g-col{display:flex;align-items:flex-end;justify-content:center;gap:2px;outline-offset:-2px;border-radius:var(--raio-p,8px) var(--raio-p,8px) 0 0}
-.n-g-col i{position:relative;flex:0 1 24px;min-width:2px;max-width:24px;border-radius:4px 4px 0 0;background:var(--c)}
+.n-g-col i{position:relative;flex:0 1 24px;height:var(--h);min-width:2px;max-width:24px;border-radius:4px 4px 0 0;background:var(--c)}
 .pilha .n-g-col{flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:0}
 .pilha .n-g-col i{flex:none;width:min(24px,72%);border-radius:0;box-shadow:inset 0 2px 0 var(--superficie)}
 .pilha .n-g-col i:last-child{border-radius:4px 4px 0 0;box-shadow:none}
 .n-g-col.viva{background:var(--toque)}
 .n-g-col i.prev,.n-gf i.prev{background:repeating-linear-gradient(115deg,var(--c) 0 1.5px,transparent 1.5px 5px)} /* auditar: ok, a hachura: o que ainda não aconteceu */
-.n-g-col b{position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);font-weight:550;color:var(--tinta);white-space:nowrap}
+.n-g-col b{position:absolute;font-style:normal;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);font-weight:550;color:var(--tinta);white-space:nowrap}
 .n-g-x{margin:8px 0 0 var(--ge)}.n-g-x span{text-align:center;white-space:nowrap;overflow:visible;min-width:0;display:flex;justify-content:center}
 /* linhas */
 .n-g-lin svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -43,6 +43,7 @@
 /* a tabela dos números */
 .n-gt{margin-top:var(--e3)}
 .n-gt summary{display:inline-flex;align-items:center;min-height:32px;cursor:pointer;color:var(--tinta-3);text-decoration:underline;text-decoration-color:var(--linha-2);text-underline-offset:3px;list-style:none}
+@media (max-width:700px){.n-gt summary{min-height:var(--alvo)}}
 .n-gt summary::-webkit-details-marker{display:none}.n-gt summary:hover{color:var(--tinta)}
 .n-gt-rola{overflow-x:auto;max-height:280px}
 .n-gt table{width:100%;border-collapse:collapse;color:var(--tinta-2)}

@@ -5,8 +5,8 @@ Instruções para os times que vão levar o sistema visual da NeuroDynamics aos 
 | Sistema | Repositório | Guia | Ponto de partida |
 |---|---|---|---|
 | Docs | `neurodynamics-dev/docs` | [docs.md](docs.md) | [partida/docs.patch](partida/docs.patch): casca, blocos e o mapa das change requests prontos |
-| Broadcast | `matheusmarcondes1/broadcast-software` | [broadcast.md](broadcast.md) | [partida/broadcast.patch](partida/broadcast.patch): todas as telas prontas, com uma vitrine navegável. Falta provar com um celular de verdade |
-| Studio | `matheusmarcondes1/studio` | [studio.md](studio.md) | nenhum: começa pela instalação |
+| Broadcast | `matheusmarcondes1/broadcast-software` | [broadcast.md](broadcast.md) | [partida/broadcast.patch](partida/broadcast.patch): todas as telas prontas, com a mesa em painel sinóptico e uma vitrine navegável. Falta provar com um celular de verdade |
+| Studio | `matheusmarcondes1/studio` | [studio.md](studio.md) | [partida/studio.patch](partida/studio.patch): casca, início, analytics, publicados, feed e integrações prontos, com os gráficos novos. Falta a interface dos três módulos que vieram do SOMA |
 | SOMA e Projects | `neurodynamics-dev/membro` e `projects` | `membro/_3.0/PASSAGEM.md` | branch `claude/funny-feynman-iqlw6c` |
 
 Um time por sistema. Os três podem correr ao mesmo tempo: não dividem arquivo, a não ser a biblioteca, em `brand/_biblioteca`.
@@ -20,7 +20,7 @@ A biblioteca chama NRO UI e mora em [`_biblioteca`](../../_biblioteca/LEIAME.md)
 ## Começar
 
 1. Clone o sistema ao lado de `brand`, e fique em `brand` na branch `claude/funny-feynman-iqlw6c`, enquanto o [PR 37](https://github.com/neurodynamics-dev/brand/pull/37) não for juntado.
-2. No Docs e no Broadcast, aplique o ponto de partida **antes** de instalar a biblioteca, porque os dois criam alguns dos mesmos arquivos:
+2. Aplique o ponto de partida **antes** de instalar a biblioteca, porque os dois criam alguns dos mesmos arquivos:
 
 ```bash
 git -C ../docs apply "$PWD/sistema-visual/passagem/partida/docs.patch"
@@ -28,6 +28,10 @@ git -C ../docs apply "$PWD/sistema-visual/passagem/partida/docs.patch"
 
 ```bash
 git -C ../broadcast-software apply "$PWD/sistema-visual/passagem/partida/broadcast.patch"
+```
+
+```bash
+git -C ../studio apply "$PWD/sistema-visual/passagem/partida/studio.patch"
 ```
 
 3. Instale a biblioteca, as skills e os auditores. O comando não troca nada que já exista:
@@ -44,11 +48,11 @@ node scripts/preparar-sistema.mjs ../broadcast-software --id broadcast --nome Br
 node scripts/preparar-sistema.mjs ../studio --nome Studio
 ```
 
-   O Broadcast pede uma cópia a mais entre os passos 2 e 3, a ficha dos auditores: os quatro comandos estão em [broadcast.md](broadcast.md), "Aplicar".
+   O Broadcast e o Studio pedem uma cópia a mais entre os passos 2 e 3, a ficha dos auditores: os comandos estão em [broadcast.md](broadcast.md) e em [studio.md](studio.md), "Aplicar".
 
 4. Meça antes de mudar qualquer tela e guarde a medida como linha de base. O comando está no fim da saída do passo 3 e em [`scripts/auditoria/LEIAME.md`](../../scripts/auditoria/LEIAME.md), "Sistema novo".
 
-Este caminho foi ensaiado em clones limpos em 27/12: Docs em `aed943d` (tipos, 70 testes e build passam), Broadcast em `8e1a7e2` (tipos, os dois builds e a vitrine passam), Studio em `b92e49c` (386 verificações passam). Se a `main` andou, confira o patch com `git apply --check` e aplique com `--3way`.
+Este caminho foi ensaiado em clones limpos em 27/12: Docs em `aed943d` (tipos, 70 testes e build passam), Broadcast em `8e1a7e2` (tipos, os dois builds e a vitrine passam), Studio em `b92e49c` (tipos, build, 55 testes e 386 verificações passam). Se a `main` andou, confira o patch com `git apply --check` e aplique com `--3way`.
 
 **Acesso.** Os três repositórios se leem sem credencial. Para enviar, a sessão precisa anexá-los com escrita (`add_repo` com `access: "push"`). Broadcast e Studio estão na conta pessoal de quem coordena, e não na organização.
 
@@ -65,6 +69,9 @@ São de quem coordena o projeto, na ordem em que vieram. A mais nova vale mais. 
 7. **Avisos e widgets podem ter pintura** (`NRO.pinturas`), e as pendências da pessoa vêm primeiro.
 8. **Textos** pelo contrato [`TEXTOS.md`](https://github.com/neurodynamics-dev/membro/blob/claude/funny-feynman-iqlw6c/_3.0/TEXTOS.md): "Solicitar acesso", e não "Pedir um acesso"; "Quadro de atividades", e não "O quadro de atividades". Frase que não muda o que a pessoa faz sai; a que muda e não se vê vai no (i).
 9. **Change requests do Docs como um mapa vivo de ramos.** Pronto, no ponto de partida.
+10. **Dado de medida vira gráfico, com o número ao lado.** Transmissão, temperatura, microfone, bateria, processador, disco e rede no Broadcast; alcance, seguidores e filas no Studio. O gráfico repete o número, e não o substitui.
+11. **Barrinhas.** O gráfico da casa é feito de traços, como na marca de antes: `UI.barrinhas`, em quatro formas. Onde a coisa tem um caminho, da câmera ao ar ou da ideia à publicação, a tela é um painel sinóptico.
+12. **O zoom com os dedos fica bloqueado no controle do Broadcast**, e só ali. O motivo está na ficha dos auditores.
 
 ## Como a biblioteca funciona
 
@@ -122,7 +129,7 @@ O SOMA é a porta. A biblioteca `membro/sso/nro-sso.js` (e `.mjs`) lê a sessão
 ## Ordem sugerida
 
 1. **Docs.** É o mais adiantado e não toca produção: não tem login, e os dados são de demonstração.
-2. **Studio.** Mesmo banco do SOMA, então exige mais cuidado; o maior ganho visível.
+2. **Studio.** As telas de números estão prontas; restam o quadro, o calendário, o banco de imagens e o criador. Mesmo banco do SOMA, então exige mais cuidado.
 3. **Broadcast.** A interface está pronta; o que resta é prova com um celular de verdade e a mudança no aplicativo Android. Operação ao vivo: combine o dia da troca.
 
 ## Perguntas para quem coordena
@@ -131,7 +138,7 @@ Nenhuma impede de começar.
 
 1. **Studio, qual vale?** O portal ainda tem um Studio próprio, já migrado, menos o criador. Dois PRs abertos ([72](https://github.com/neurodynamics-dev/membro/pull/72) e [77](https://github.com/neurodynamics-dev/membro/pull/77)) o tiram de lá. Assumimos que o canônico é o repositório `studio`.
 2. **PRs `design/fundacao-identidade-v1`**, abertos nos três sistemas e em `brand`, `membro` e `projects`: usam a NRO Serif na interface, o que a decisão 1 contraria. Fechar?
-3. **Zoom com os dedos.** Foi liberado no SOMA e no Projects. No controle do Broadcast ficou bloqueado, para não atrapalhar a operação ao vivo. Manter?
+3. **Studio, a mesa editorial entra antes?** `feat/mesa-editorial` leva o sistema à 1.8.0 e mexe em 16 dos mesmos arquivos. O patch já se apresenta como 1.9.0, contando que ela entre primeiro.
 
 ## O que não foi conferido
 

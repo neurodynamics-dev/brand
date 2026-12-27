@@ -22,6 +22,7 @@ Todos aceitam `--json`, `--base`, `--rotas`, `--todas` e `--raiz`, e saem com 1 
 - **Tela, janela ou menu novo:** `apps/<sistema>/rotas.json`. O que não está lá não é aberto.
 - **Metas de peso e tempo:** `apps/<sistema>/orcamento.json`.
 - **Exceção numa linha:** `/* auditar: ok, <motivo> */`. Sem motivo, vira desvio.
+- **Exceção numa tela, só no acesso:** em `rotas.json`, `{ "rota": "/controle.html", "aceitos": { "A10": "<motivo>" } }`. Vale para aquela verificação naquela tela, sem motivo não vale, e o relatório sempre a escreve. É decisão de quem responde pelo sistema.
 - **Linha de base:** `sistema-visual/auditoria/base-AAAA-MM-DD.json`, de todos, ou `base-<sistema>-AAAA-MM-DD.json`, de um. `--base ultima` usa a mais recente que tem o sistema; sem nenhuma, tudo conta. Refaça com `tudo.mjs --app membro --app projects --sair <caminho sem extensão>` quando os números caírem, nunca para deixar passar um desvio.
 
 Mudou uma regra? `npm test --prefix scripts/auditoria`: cada uma tem um caso certo e um errado.
