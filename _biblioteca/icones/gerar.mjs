@@ -3,7 +3,7 @@
    gerar.mjs · monta os ícones a partir dos SVG
 
    svg/*.svg e svg/estado/{16,20}/*.svg são a fonte. Daqui saem
-   icones.js, icones.mjs, icones.d.ts e icones.d.mts. Não edite os
+   icones.js, icones.mjs, icones.d.ts, icones.d.mts e ../react/nomes.d.ts. Não edite os
    gerados: mude o SVG ou o apelidos.json e rode de novo.
 
      node _biblioteca/icones/gerar.mjs            escreve
@@ -142,7 +142,8 @@ if (Buffer.byteLength(js) >= LIMITE) falha(`icones.js tem ${Buffer.byteLength(js
 if (erros.length) { console.error(erros.map(e => '  ' + e).join('\n')); process.exit(1); }
 
 const confere = process.argv.includes('--check'); let fora = 0;
-for (const [f, txt] of [['icones.js', js], ['icones.mjs', mjs], ['icones.d.ts', dts], ['icones.d.mts', dmts]]) {
+/* os nomes também vão para a camada React, que é copiada inteira para o app */
+for (const [f, txt] of [['icones.js', js], ['icones.mjs', mjs], ['icones.d.ts', dts], ['icones.d.mts', dmts], ['../react/nomes.d.ts', dts]]) {
   const p = join(aqui, f);
   if (existsSync(p) && readFileSync(p, 'utf8') === txt) continue;
   fora++; if (!confere) writeFileSync(p, txt); else console.log(`  ${f}: fora da fonte`);

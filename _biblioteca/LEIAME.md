@@ -9,6 +9,7 @@ A pasta começa com `_` para o GitHub Pages não a publicar. O site da marca nã
 | Pasta | O que é |
 |---|---|
 | `fonte/` | Onde se edita. Seis folhas em ordem de camada, `ui.js` e um par `.css` e `.js` por bloco grande em `blocos/` |
+| `react/` | Os mesmos blocos em componentes, para os sistemas com React |
 | `icones/` | O conjunto de ícones, com gerador e licença |
 | `fontes/`, `marca/` | As letras e as assinaturas |
 | `dist/` | O que os sistemas recebem. É gerado: não edite |
@@ -40,7 +41,26 @@ node scripts/distribuir-biblioteca.mjs
 - `NRO.*` faz acontecer: `NRO.menu`, `NRO.janela`, `NRO.folha`, `NRO.busca`, `NRO.tema`, `NRO.base`.
 - O CSS próprio de uma tela entra na camada `telas` e só arruma o que é daquela tela.
 
-Com React, as classes são as mesmas. O componente devolve o mesmo HTML.
+### Com React
+
+`react/` tem os mesmos blocos em componentes tipados: a casca inteira (menu, plataformas, busca, sino, conta e entrada), cabeçalho, seção, abas, campo, escolha, janela, folha, lista, widget e estados. Vai junto com a biblioteca para a pasta que o sistema indicar em `scripts/auditoria/apps/<sistema>/app.json`:
+
+```json
+"react": "src/nro"
+```
+
+```tsx
+import { Botao, Cabecalho, Casca, Secao } from './nro';
+```
+
+- A cópia não se edita no sistema. Falta algo que outro sistema também usaria? Entra aqui.
+- O que é só de um sistema fica em volta: no Projects, `src/ui/blocos.tsx` acrescenta o rosto pelo número de registro e nada mais.
+- O que ainda não tem componente entra por `<Html html={UI.caminho(etapas)} />`. `UI.*` escapa o texto que recebe; HTML de outra origem não passa por ali.
+- Os componentes esperam Vite (`import.meta.env.BASE_URL`), React 18 ou mais novo e `nro-ui.js` já carregado na página.
+
+### Navegadores
+
+O mínimo é Safari 17, Chrome 114 e Firefox 125: os menus e os recados dependem de `popover`, sem alternativa. Sistema que precise de aparelho mais antigo confere isso antes de adotar a biblioteca.
 
 ## As regras em uma página
 
