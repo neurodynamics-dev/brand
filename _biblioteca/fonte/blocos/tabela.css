@@ -82,7 +82,9 @@
   .n-tab .n-tabela td.c-rot{color:var(--tinta)}
   .n-tab .n-tabela td.n-tab-marca{order:0;width:22px}
   .n-tab .n-tabela td.n-tab-marca input{width:22px;height:22px}
-  .n-tab .n-tabela td.n-tab-acao{order:3;width:auto;margin-left:-6px}
+  /* o menu da linha fica no canto, mesmo com a última coluna larga */
+  .n-tab .n-tabela tbody tr:has(>.n-tab-acao){position:relative;padding-right:44px}
+  .n-tab .n-tabela td.n-tab-acao{position:absolute;top:6px;right:-10px;width:auto}
   .n-tab .n-tabela tr.n-tab-grupo{display:block;padding:0;border:0}
   .n-tab .n-tabela tr.n-tab-grupo::after{content:none}
   .n-tab .n-tabela tr.n-tab-grupo th{display:block;padding-inline:0}

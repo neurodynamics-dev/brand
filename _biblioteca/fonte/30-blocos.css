@@ -245,6 +245,7 @@ a:hover>.n-seta,a:hover .n-item-fim>.n-seta{transform:translateX(2px)}
 .tabela tbody tr:hover,.n-tabela tbody tr:hover{background:var(--toque)}
 .n-tabela td small{display:block;font-size:var(--t-menor);color:var(--tinta-3)}
 .n-tabela th button{display:inline-flex;align-items:center;gap:4px;min-height:34px}
+@media (pointer:coarse){.n-tabela th button{min-height:44px}}
 .n-tabela .fixa{position:sticky;left:0;background:var(--superficie)}
 
 /* ---------- nota (aviso dentro da página) ---------- */
@@ -316,6 +317,7 @@ a.n-metrica{transition:background var(--rapido)}a.n-metrica:hover{background:var
 .n-folha-pe{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:var(--e4) var(--e5);border-top:1px solid var(--linha);background:var(--camada)}
 .n-janela>.acts,.n-janela>.n-acoes{justify-content:flex-end;margin-top:var(--e6)}
 .n-janela h3+p{margin-top:10px;color:var(--tinta-2)}
+:is(.n-janela,#modal)>:is(h3,.n-tit)+:is(.fld,.n-pares,.n-duas-col,fieldset,form){margin-top:var(--e4)}
 @media (prefers-reduced-motion:no-preference){
   .n-janela[open]{animation:n-abre var(--medio) var(--curva)}
   .n-folha[open]{animation:n-desliza var(--medio) var(--curva)}
