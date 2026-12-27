@@ -121,6 +121,12 @@ test('a linha de base cala o antigo, aponta o novo e aceita mudança de arquivo'
   assert.deepEqual(novosDeMarca(mais.achados, base).map(a => `${a.arquivo}:${a.linha}`), ['css/z.css:1', 'css/z.css:2']);
 });
 
+test('tela lida de longe: a letra e o raio em rem acompanham a TV, e o mínimo continua valendo', () => {
+  const tv = t => rodar({ 'tv.css': t, 'index.html': '' }, { estatico: { incluir: ['*.css'], ignorar: ['ui'], pecas: [], icones: ['icones.js'], deLonge: ['tv.css'] } }).regras;
+  assert.deepEqual(tv('.a{font-size:7.6rem;border-radius:1rem} .b{font-size:clamp(28px,4vw,52px)}'), []);
+  assert.deepEqual(tv('.a{font-size:10px} .b{border-radius:7px}'), ['M02', 'M04']);
+  assert.deepEqual(css('.a{font-size:7.6rem;border-radius:1rem}'), ['M03', 'M04']);
+});
 test('M29: a cor de texto da luz é medida contra o verde e contra o fundo dela', () => {
   const luz = erro => `:root{--axon:#00594F} .luz{--fundo:var(--axon);--miolo:rgba(255,255,255,.1);--tinta:#FFFFFF;--erro:${erro};--erro-fundo:rgba(255,255,255,.1)}`;
   assert.deepEqual(paresNaLuz(luz('#B3231A')).map(x => [x.token, x.mal.length]), [['--erro', 3]]);

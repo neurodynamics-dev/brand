@@ -204,6 +204,8 @@ export function auditarMarca(app, { alvos = [], regras = null } = {}) {
     const comeco = [0]; for (const l of linhas) comeco.push(comeco.at(-1) + l.length + 1);
     const linhaDe = pos => { let a = 0, b = comeco.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (comeco[m] <= pos) a = m; else b = m - 1; } return a; };
     const peca = app.estatico.pecas.some(p => casa(p, nome));
+    /* TV e painel de parede: a letra cresce com a tela e não cabe na escala do computador; o mínimo (M02) continua valendo */
+    const deLonge = (app.estatico.deLonge || []).some(p => casa(p, nome));
     const deTokens = (app.estatico.tokens || []).some(t => casa(t, nome)), deIcones = app.estatico.icones.includes(nome), podeDefinir = (app.estatico.defineTokens || []).some(t => casa(t, nome));
     linhas.forEach((l, n) => {
       if (!/auditar:\s*ok/.test(l)) return;
@@ -265,7 +267,7 @@ export function auditarMarca(app, { alvos = [], regras = null } = {}) {
         const pilula = /var\(--pilula\)/.test(cru) || maior >= 99 || alta >= 14 && maior * 2 > alta;
         if (pilula && fora.length && !redondo) apontar('M27', d.pos, onde, /var\(--pilula\)/.test(cru) || maior >= 99 ? undefined : `raio ${br(maior)} em ${br(alta)} px de altura`);
         else if (!pilula) {
-          const ruins = partes.filter(x => !(/^0(px|%)?$|^(inherit|initial|unset)$|calc\(|\uE000/.test(x) || RAIO.has(x.match(/^var\((--[\w-]+)\)$/)?.[1]) || /^(50|100)%$/.test(x) && redondo));
+          const ruins = partes.filter(x => !(/^0(px|%)?$|^(inherit|initial|unset)$|calc\(|\uE000/.test(x) || RAIO.has(x.match(/^var\((--[\w-]+)\)$/)?.[1]) || /^(50|100)%$/.test(x) && redondo || deLonge && /^[\d.]+rem$/.test(x)));
           if (ruins.length) apontar('M04', d.pos, onde, /%$/.test(ruins[0]) ? 'círculo que não é retrato, ponto nem marca de estado' : [...RAIO].find(([, l]) => l.includes(ruins[0])) ? `escreva var(${[...RAIO].find(([, l]) => l.includes(ruins[0]))[0]})` : cru === v ? undefined : `vale ${cru}`);
         }
       }
@@ -291,8 +293,8 @@ export function auditarMarca(app, { alvos = [], regras = null } = {}) {
       const r = resolverVar(tam, tokens).trim(), porToken = /^var\(/.test(tam);
       const px = r.match(/^([\d.]+)(px|rem|pt)$/), menor = r.match(/^clamp\(\s*([\d.]+)(px|rem)/), rel = r.match(/^([\d.]+)(em|%)$/);
       const valor = m => +m[1] * ({ px: 1, rem: 16, pt: 4 / 3 })[m[2]];
-      if (px) { const n = valor(px); if (n && n < (naHora ? CFG.minimo : CFG.minimoForaDaHora)) apontar('M02', d.pos, onde, porToken ? `vale ${r}` : undefined); else if (n && !CFG.escala.includes(n)) apontar('M03', d.pos, onde, porToken ? `vale ${r}` : undefined); }
-      else if (menor) { if (valor(menor) < CFG.minimoForaDaHora) apontar('M02', d.pos, onde); else if (!porToken) apontar('M03', d.pos, onde); }
+      if (px) { const n = valor(px); if (n && n < (naHora ? CFG.minimo : CFG.minimoForaDaHora)) apontar('M02', d.pos, onde, porToken ? `vale ${r}` : undefined); else if (n && !deLonge && !CFG.escala.includes(n)) apontar('M03', d.pos, onde, porToken ? `vale ${r}` : undefined); }
+      else if (menor) { if (valor(menor) < CFG.minimoForaDaHora) apontar('M02', d.pos, onde); else if (!porToken && !deLonge) apontar('M03', d.pos, onde); }
       else if (rel) { if (+rel[1] !== (rel[2] === 'em' ? 1 : 100)) apontar('M03', d.pos, onde, 'tamanho relativo: muda com o que está em volta'); }
     };
 
