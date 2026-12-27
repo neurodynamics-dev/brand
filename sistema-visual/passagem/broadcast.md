@@ -1,90 +1,167 @@
 # Broadcast
 
-`matheusmarcondes1/broadcast-software`, interface em `web/`. React 19, Vite 8, TypeScript, Tailwind 4 e Radix. Duas páginas, `/` (controle, no celular) e `/estudio` (computador), mais a de conexão do app de computador. Leia `docs/protocolo.md` antes: a interface conversa com o celular por HTTP e WebSocket, e o protocolo não muda aqui.
+`matheusmarcondes1/broadcast-software`, interface em `web/`. React 19, Vite 8 e TypeScript. Três páginas: `/` (controle, no celular), `/estudio` (computador) e a de conexão do app de computador.
 
-![Controle e estúdio com o ponto de partida](telas/broadcast.png)
+A interface está pronta: todas as telas foram refeitas com a NRO UI e rodam com o celular de mentira. O trabalho agora é aplicar, provar com um celular de verdade e juntar. A proposta é uma só.
+
+![Mesa do estúdio, ao vivo](telas/broadcast-mesa.webp)
+
+## Aplicar
+
+Em `brand`, com o Broadcast clonado ao lado. O patch vale sobre `8e1a7e2`.
+
+```bash
+git -C ../broadcast-software apply "$PWD/sistema-visual/passagem/partida/broadcast.patch"
+```
+
+```bash
+cp -r sistema-visual/passagem/partida/broadcast-auditoria scripts/auditoria/apps/broadcast
+```
+
+```bash
+node scripts/preparar-sistema.mjs ../broadcast-software --id broadcast --nome Broadcast --ui src/nro-ui
+```
+
+```bash
+npm ci --prefix ../broadcast-software/web
+```
+
+O patch não leva a biblioteca, as skills nem o workflow: quem os põe é o `preparar-sistema`. Sem ele, o build não passa. A pasta `scripts/auditoria/apps/broadcast` entra num commit de `brand`, senão o workflow do Broadcast não acha a ficha.
+
+## Ver antes de ligar um celular
+
+```bash
+npm run vitrine --prefix ../broadcast-software/web
+```
+
+Gera `web/vitrine/dist`, páginas soltas que abrem em qualquer servidor de arquivos. São as telas de verdade com um celular simulado: o estúdio e o controle mexem no mesmo aparelho, e a barra de cima escolhe a situação (ao vivo, transmissão caída, celular quente, sem conexão). Não entra no APK nem no app do computador.
+
+Para desenvolver, dois terminais em `web/`: `npm run mock` e `npm run dev`. O PIN do celular de mentira é 246810.
+
+## Como ficou
+
+### Estúdio
+
+Três abas no alto. Gravar, Transmitir e foto ficam sempre no mesmo lugar, à direita, em todas elas.
+
+| Aba | O que tem |
+|---|---|
+| **Mesa** | Tudo o que se usa durante a transmissão, sem rolar: programa, cenas, telas, áudio, câmera e tarja |
+| **Preparar** | Cenas, movimentos, telas, tarjas, áudio, câmera, transmissão e, no app do computador, este computador. O programa e o manche continuam à vista |
+| **Gravações** | Vídeos e fotos do celular |
+
+Celular e temperatura abrem a folha com os gráficos; as pessoas conectadas abrem a folha com o QR do controle.
+
+![Preparar: cenas e áudio](telas/broadcast-preparar.webp)
+
+| Janela | O que muda na mesa |
+|---|---|
+| 1720 px ou mais | Áudio, câmera e tarja lado a lado |
+| Até 840 px de altura | Cenas e telas dividem uma faixa, e a câmera inteira sai para o áudio crescer |
+| Celular em pé (9:16) | Programa e câmera inteira lado a lado no palco |
+| Menos de 1100 px de largura | Uma coluna, que rola |
+
+### Controle no celular
+
+O programa e o transporte ficam fixos. Embaixo, quatro abas ao alcance do polegar: Cenas, Câmera, Áudio e Telas. Deitado, a imagem vai para a esquerda e o resto para a direita. A entrada pede PIN e nome.
+
+![Controle e entrada](telas/broadcast-celular.webp)
+
+### Conexão, no app do computador
+
+Quatro passos (cabo, autorização, app, pronto), um título com o que falta e um botão. A rede, o Lark, o OBS, a cópia para o OneDrive e o registro ficam abaixo.
+
+![Conexão: sem cabo, instalar, pronto](telas/broadcast-conexao.webp)
+
+### Quando algo sai do normal
+
+| Situação | O que aparece |
+|---|---|
+| Transmissão caída | Aviso no alto com o motivo no (i), e Transmitir vira "Voltar ao ar". A gravação segue |
+| Tela no ar | Etiqueta com "Tirar" sobre o programa, e a saída marca Mudo |
+| Celular quente ou bateria no fim | Aviso no alto, com o que fazer no (i). No controle, por extenso |
+| Sem conexão | A última imagem fica apagada, os medidores descem e nada responde ao toque |
+| Gimbal desligado | O manche fica cinza, com "Procurar" |
+
+![Tela no ar, transmissão caída, celular em pé, sem conexão](telas/broadcast-situacoes.webp)
+
+## As regras desta interface
+
+1. **Synapse é o que está no ar:** a cena, a tela, a tarja e o recorte da câmera. Fora isso, só no botão que confirma ("Transmitir", "Entrar", "Abrir o estúdio").
+2. **Impulso (vermelho) é gravação e transmissão ligadas:** os dois botões e a moldura do programa.
+3. **O escolhido que não está no ar** usa a cor da casa.
+4. **Nada muda de lugar** quando a transmissão começa. Os botões têm largura fixa.
+5. **Uma palavra para cada coisa:** cena, movimento, tela, tarja, transmissão. "Enquadramento" e "live" saíram.
+6. **Só o tema escuro.** Tela clara atrapalha quem opera.
+7. **Quem não se desfaz pergunta:** parar a gravação, transmitir, encerrar e excluir. Trocar de cena, não.
+
+## Onde está cada coisa
+
+| Pasta | O que tem |
+|---|---|
+| `src/shared` | O que o estúdio e o controle dividem: `Cenas`, `Telas`, `Canais`, `Camera`, `Tarja`, `Transporte`, `Vitais`, `Entrada`, `Monitor` |
+| `src/estudio` | `Topo`, `Mesa`, `Palco`, `Preparar` e as seções em `preparar/`, `Gravacoes`, `Pessoas`, `atalhos.ts` |
+| `src/controle`, `src/computador` | As duas outras páginas |
+| `src/ui` | O que faltou na biblioteca: ajuste deslizante, linha com chave e a ponte para `NRO.perguntar` e os recados |
+| `src/shared/tarja.css` | A tarja aprovada, com as medidas do render do celular. Não muda |
+| `mock/celular.mjs` | O celular de mentira, usado pelo `npm run mock` e pela vitrine |
+
+Tailwind, `lucide-react`, `clsx`, `tailwind-merge` e três pacotes do Radix saíram. Fica só `@radix-ui/react-slider`.
 
 ## O que é diferente neste sistema
 
-1. **A biblioteca entra pelo pacote do Vite.** O celular que grava serve as páginas, e só responde a `/`, `/estudio`, `/app`, `/marca`, `/manifest.webmanifest` e `/icon.svg` (`android/.../remote/RemoteServer.kt`). Uma pasta `/ui` daria 404 no aparelho e funcionaria no seu computador. Por isso ela mora em `web/src/nro-ui` e entra por `import`.
-2. **Tailwind e a biblioteca convivem por camadas.** A primeira linha de `styles.css` fixa a ordem. Não a mova para depois do `@import "tailwindcss"`.
-3. **Só o tema escuro.** `data-tema-fixo="escuro"` nos três HTML. Tela clara atrapalha quem opera.
-4. **Rede local, sem internet garantida e sem https.** Nada de CDN, fonte externa, `navigator.clipboard` sem alternativa ou service worker.
-5. **É operação ao vivo.** Um toque errado vai ao ar. Botão que muda a transmissão não muda de lugar sem combinar.
-6. **Impulso (vermelho) é o que está gravando.** Synapse é a régua da tarja e o ato que confirma. O que está escolhido usa a marca da casa.
+1. **A biblioteca entra pelo pacote do Vite.** O celular que grava só responde a `/`, `/estudio`, `/app`, `/marca`, `/manifest.webmanifest` e `/icon.svg` (`android/.../remote/RemoteServer.kt`). Uma pasta `/ui` daria 404 no aparelho e funcionaria no seu computador.
+2. **Rede local, sem internet garantida e sem https.** Nada de CDN, fonte externa, `navigator.clipboard` sem alternativa ou service worker.
+3. **A primeira tela está no HTML.** `controle.html` e `estudio.html` trazem a entrada antes do JavaScript. Mudou `Entrada.tsx`, mude os dois.
+4. **O build mira `safari17`, `chrome114` e `firefox125`.** Antes era `safari15`: confira o navegador dos celulares da equipe.
 
-## O que o ponto de partida já traz
+## O que mudou no contrato com o celular
 
-- `src/styles.css`: os nomes `--nd-*` viraram apelidos dos tokens da biblioteca, então as telas em Tailwind já têm as cores, letras e cantos novos. O vidro virou superfície chapada.
-- `src/ui/{button,field,menu,segmented,sheet,slider,switch,toaster}.tsx` reescritos sobre os blocos, com os mesmos nomes e propriedades.
-- Dependências sem uso retiradas: as duas `fontsource`, `sonner`, `class-variance-authority`, `react-switch` e `react-toggle-group`.
-- Alvo do build em `safari17`, `chrome114` e `firefox125`. Antes era `safari15`: **confira o navegador dos celulares da equipe.**
-- **Um defeito antigo corrigido:** com o celular deitado, a imagem do programa sumia e os widgets eram cortados (`Programa.tsx` e `Controle.tsx`).
+O protocolo é o mesmo (versão 2), e `types.ts` não mudou. Em `link.ts` e `auth.ts`:
 
-Medido depois: nenhuma tela estoura a largura em 390, 844, 1024 e 1440 px, e não há erro no console. O pacote passou de 768 kB para 1 MB, sem compressão; na rede local não pesa, mas a biblioteca inteira entra, e metade não é usada.
+- `hello` deixou de mandar `soma`, que já era opcional. O nome vem do campo Nome da entrada.
+- Sem nome, o estúdio se apresenta como "Estúdio", e não mais como "Controle".
+- `api` e `apiFetch` foram para `src/lib/api.ts`.
 
-## Depois de instalar
+**Falta no Android:** tirar a conta do SOMA do aplicativo. A lista de arquivos está na parte 8 do [`SSO.md`](https://github.com/neurodynamics-dev/membro/blob/claude/funny-feynman-iqlw6c/_3.0/SSO.md), em "Broadcast". A interface nova funciona antes e depois disso. O `nro-sso` não serve aqui: o controle roda num endereço de rede local.
 
-O `preparar-sistema` imprime os passos. Dos que ele lista, o ponto de partida já fez o tema, os `import` nos `main.tsx` e as camadas de `styles.css`. Faltam dois:
-
-1. Em `web/testes/preparar.mjs`, `LOCAL = { 'nd.token': 'mock-token' }`. Sem isso, os auditores só veem o PIN.
-2. Em `brand/scripts/auditoria/apps/broadcast/app.json`, pôr `src/shared/Tarja.tsx` e `src/shared/Fundos.tsx` em `pecas`: são arte que vai ao ar, com regra própria.
-
-Se usar a `Casca` ou a `Porta` da camada React: elas buscam a assinatura em `ui/marca/`, que aqui não existe (`react/casca.tsx`, linhas 162 e 326). Primeiro, dê a elas uma propriedade para receber o SVG importado, na biblioteca.
-
-## O que falta
-
-| Onde | O que fazer |
-|---|---|
-| `src/estudio/Topo.tsx` | Em 390 px a barra quebra e o seletor de quadros por segundo é cortado |
-| `src/estudio/Cenas.tsx` (294 linhas) | Dois nomes de cena se sobrepõem no mapa: desloque o rótulo ou mostre só o da cena sob o ponteiro. A frase abaixo do mapa vai para o (i) |
-| `src/estudio/*` | 55 alvos com menos de 36 px em 1440, a maioria nas linhas de cena e de áudio. No toque, 44 |
-| `src/estudio/Painel.tsx` | Trocar pela `Secao` da biblioteca, com o quadro de ícone (`UI.quadro`) |
-| `src/controle/{Barra,Doca,Widgets,Ajustes}.tsx` | `Abas`, `Folha` e `Botao` da camada React. As abas de baixo continuam ao alcance do polegar |
-| `src/shared/Meter.tsx`, `LineChart.tsx`, `Vitals.tsx` | Cores `--serie-*` e os estados `ok`, `atencao`, `erro`, com texto junto da cor |
-| `src/shared/Joystick.tsx`, `ZoomRocker.tsx` | Só cor e foco. O gesto fica igual |
-| `src/shared/TelaMenu.tsx` | `NRO.menu` no lugar do Radix; depois sai `react-dropdown-menu` |
-| `src/computador/Conexao.tsx` (331 linhas) | É a primeira tela que a pessoa vê: use `Porta`. Os passos da depuração USB são `UI.caminho` |
-| Ícones | 24 arquivos com `lucide-react` viram `<Ic n="..." />`. Faltando um desenho, ele entra em `brand/_biblioteca/icones` |
-| `/broadcast` em `brand` | Aberturas, espera e tarja já seguem a marca. A tarja aprovada (régua Synapse, duas linhas, sem caixa) não muda |
-
-Diga "enquadramento" ou "cena", nunca os dois para a mesma coisa. `Live` é "Transmissão". Decimais com vírgula, já é assim.
-
-## Testar
-
-Dois terminais, em `web/`:
+## Conferir
 
 ```bash
-npm run mock
+npm run build --prefix ../broadcast-software/web
 ```
 
 ```bash
-npm run dev
-```
-
-O PIN do celular de mentira é 246810. Abra `http://localhost:5173/#pin=246810` e `/estudio#pin=246810` (a porta é a que o Vite disser).
-
-```bash
-npm run build
+npm run build:desktop --prefix ../broadcast-software/web
 ```
 
 ```bash
-npm run build:desktop
+node scripts/auditoria/marca.mjs --app broadcast
 ```
 
-- `npm run build` gera `web/dist`, que o Gradle põe no APK. O GitHub gera o APK e o instalador a cada envio para `main` e `claude/**`.
-- **Não dê por pronto sem um celular de verdade.** O simulador não prova a rede, a câmera nem o aquecimento. O roteiro é `docs/TESTE.md`; peça a quem coordena.
-- Confira o caso sem internet: desligue a rede externa e recarregue. As letras têm de continuar certas.
+```bash
+node scripts/auditoria/acesso.mjs --app broadcast
+```
 
-## Não mude sem combinar
+```bash
+node scripts/auditoria/carga.mjs --app broadcast
+```
 
-- `docs/protocolo.md`, `src/lib/link.ts` e `src/lib/types.ts`: o celular em uso pode estar numa versão anterior.
-- O bloqueio de zoom em `controle.html`: existe para o dedo não ampliar a tela no meio da operação.
-- `src/lib/auth.ts` e `android/.../soma/Soma.kt`: a conta do SOMA é opcional, e a transmissão tem de funcionar sem ela.
+Medido em 27/12 num clone limpo, com este mesmo caminho: tipos e os dois builds passam; marca sem desvio, com 44 exceções justificadas na linha; carga dentro do orçamento, com 219 kB no controle e 301 kB no estúdio, comprimidos. O auditor de acesso acusa uma coisa só, o bloqueio do zoom com os dedos em `controle.html` (A10): é decisão em aberto de quem coordena.
 
-## Entrada única
+**Só um celular de verdade prova o resto.** O roteiro é `docs/TESTE.md`. Olhe com atenção:
 
-O controle roda num endereço de rede local, onde o cookie de `neurodynamics.dev` não existe: o `nro-sso` **não serve aqui**, e o acesso continua sendo o PIN. A conta do SOMA só dava o nome de quem opera, e por isso **sai do controle**: fica o campo Nome. Faça isso junto com a tela de entrada. A lista de arquivos, no controle e no aplicativo Android, está na parte 8 do [`SSO.md`](https://github.com/neurodynamics-dev/membro/blob/claude/funny-feynman-iqlw6c/_3.0/SSO.md), em "Broadcast".
+- [ ] o gesto do manche e da alavanca do zoom, com o gimbal ligado;
+- [ ] a imagem do programa e da câmera inteira ao mesmo tempo, por meia hora: temperatura e quadros por segundo;
+- [ ] "Ouvir" no navegador, que só começa depois de um toque;
+- [ ] a rede externa desligada: recarregue, e as letras têm de continuar certas;
+- [ ] o controle num iPhone e num Android, em pé e deitado;
+- [ ] o app do computador no Windows: cabo, instalação, OBS, cópia para o OneDrive e Lark na porta USB;
+- [ ] a imagem de cada cena, que aparece depois que a cena vai ao ar pela primeira vez naquele aparelho.
+
+## Combinar com quem opera
+
+Gravar e Transmitir mudaram de lugar, e as cenas no estúdio respondem às teclas de 1 a 9. Mostre a vitrine a quem opera antes de trocar a versão em uso, e não troque em dia de transmissão.
 
 ## Branches abertas
 

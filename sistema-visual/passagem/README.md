@@ -5,7 +5,7 @@ Instruções para os times que vão levar o sistema visual da NeuroDynamics aos 
 | Sistema | Repositório | Guia | Ponto de partida |
 |---|---|---|---|
 | Docs | `neurodynamics-dev/docs` | [docs.md](docs.md) | [partida/docs.patch](partida/docs.patch): casca, blocos e o mapa das change requests prontos |
-| Broadcast | `matheusmarcondes1/broadcast-software` | [broadcast.md](broadcast.md) | [partida/broadcast.patch](partida/broadcast.patch): tokens, tema e os oito componentes de `src/ui` prontos |
+| Broadcast | `matheusmarcondes1/broadcast-software` | [broadcast.md](broadcast.md) | [partida/broadcast.patch](partida/broadcast.patch): todas as telas prontas, com uma vitrine navegável. Falta provar com um celular de verdade |
 | Studio | `matheusmarcondes1/studio` | [studio.md](studio.md) | nenhum: começa pela instalação |
 | SOMA e Projects | `neurodynamics-dev/membro` e `projects` | `membro/_3.0/PASSAGEM.md` | branch `claude/funny-feynman-iqlw6c` |
 
@@ -44,9 +44,11 @@ node scripts/preparar-sistema.mjs ../broadcast-software --id broadcast --nome Br
 node scripts/preparar-sistema.mjs ../studio --nome Studio
 ```
 
+   O Broadcast pede uma cópia a mais entre os passos 2 e 3, a ficha dos auditores: os quatro comandos estão em [broadcast.md](broadcast.md), "Aplicar".
+
 4. Meça antes de mudar qualquer tela e guarde a medida como linha de base. O comando está no fim da saída do passo 3 e em [`scripts/auditoria/LEIAME.md`](../../scripts/auditoria/LEIAME.md), "Sistema novo".
 
-Este caminho foi ensaiado em clones limpos em 27/12: Docs em `aed943d` (tipos, 70 testes e build passam), Broadcast em `8e1a7e2` (os dois builds passam), Studio em `b92e49c` (386 verificações passam). Se a `main` andou, confira o patch com `git apply --check` e aplique com `--3way`.
+Este caminho foi ensaiado em clones limpos em 27/12: Docs em `aed943d` (tipos, 70 testes e build passam), Broadcast em `8e1a7e2` (tipos, os dois builds e a vitrine passam), Studio em `b92e49c` (386 verificações passam). Se a `main` andou, confira o patch com `git apply --check` e aplique com `--3way`.
 
 **Acesso.** Os três repositórios se leem sem credencial. Para enviar, a sessão precisa anexá-los com escrita (`add_repo` com `access: "push"`). Broadcast e Studio estão na conta pessoal de quem coordena, e não na organização.
 
@@ -121,7 +123,7 @@ O SOMA é a porta. A biblioteca `membro/sso/nro-sso.js` (e `.mjs`) lê a sessão
 
 1. **Docs.** É o mais adiantado e não toca produção: não tem login, e os dados são de demonstração.
 2. **Studio.** Mesmo banco do SOMA, então exige mais cuidado; o maior ganho visível.
-3. **Broadcast.** Operação ao vivo. Troque o visual sem mexer em protocolo, e só dê por pronto com um celular de verdade.
+3. **Broadcast.** A interface está pronta; o que resta é prova com um celular de verdade e a mudança no aplicativo Android. Operação ao vivo: combine o dia da troca.
 
 ## Perguntas para quem coordena
 

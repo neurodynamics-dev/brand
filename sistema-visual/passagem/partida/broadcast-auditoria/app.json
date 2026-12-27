@@ -1,0 +1,23 @@
+{
+ "//": "A ficha de um sistema. preparar-sistema.mjs copia este arquivo e troca o que está entre chaves; ajuste depois à mão.",
+ "nome": "Broadcast",
+ "repositorio": "../broadcast-software/web",
+ "//servir": "A pasta que vai ao ar: '.' sem build, 'dist' com Vite (rode o build antes de medir).",
+ "servir": "dist",
+ "//enderecos": "'hash' para #/caixa, 'caminho' para /caixa.",
+ "enderecos": "caminho",
+ "abertura": "sistema",
+ "//preparar": "O módulo do repositório que finge o banco e a conta. Sem ele, os auditores só veem o login.",
+ "preparar": "testes/preparar.mjs",
+ "estatico": {
+  "//": "incluir: o que é interface. ignorar: cópias, builds e testes. pecas: o que gera documento ou e-mail, com regra própria. icones: o arquivo com os desenhos.",
+  "incluir": ["*.html", "src", "public"],
+  "ignorar": ["node_modules", ".git", ".github", ".claude", "dist", "src/nro-ui", "vendor", "testes", "tests", "e2e", "scripts", "supabase", "db"],
+  "pecas": ["src/shared/Tarja.tsx", "src/shared/tarja.css"],
+  "icones": []
+ },
+ "biblioteca": ["src/nro-ui/nro-ui.css"],
+ "tokens": ["src/nro-ui/nro-ui.css"],
+ "//react": "Onde fica a cópia de _biblioteca/react. Quem escreve ali é o distribuir-biblioteca.mjs.",
+ "react": "src/nro"
+}
