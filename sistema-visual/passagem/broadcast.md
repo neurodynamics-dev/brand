@@ -84,7 +84,7 @@ npm run build:desktop
 
 ## Entrada única
 
-O controle roda num endereço de rede local (`http://192.168...`), onde o cookie de `neurodynamics.dev` não existe. O `nro-sso` **não serve aqui**: continua o PIN, com a conta do SOMA opcional que `Soma.kt` confere.
+O controle roda num endereço de rede local, onde o cookie de `neurodynamics.dev` não existe: o `nro-sso` **não serve aqui**, e o acesso continua sendo o PIN. A conta do SOMA só dava o nome de quem opera, e por isso **sai do controle**: fica o campo Nome. Faça isso junto com a tela de entrada. A lista de arquivos, no controle e no aplicativo Android, está na parte 8 do [`SSO.md`](https://github.com/neurodynamics-dev/membro/blob/claude/funny-feynman-iqlw6c/_3.0/SSO.md), em "Broadcast".
 
 ## Branches abertas
 

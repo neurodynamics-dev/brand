@@ -62,13 +62,16 @@ As tabelas `studio_*`, `fotos` e `foto_temas` são as mesmas do portal. Escrita 
 
 ## Entrada única
 
-O login é próprio (`casca.ts:360`, `390`, `456` e `estado.ts`). Para entrar pela porta do SOMA:
+Em duas etapas. O Studio já está em `destinos` do `nro-sso`.
 
-1. Em `membro/sso/nro-sso.js`, acrescentar o Studio à lista `destinos` (`https://studio.neurodynamics.dev`, caminho `/`). Hoje ele não está.
-2. Copiar `nro-sso.js` e `nro-sso.mjs` para `src/sso/`, criar o cliente do Supabase por ela e trocar a tela de login pelo envio à entrada.
-3. Deixar atrás de `VITE_ENTRADA_UNICA`, vazio por padrão, como no Projects.
+**Agora**, sem mudar nada para quem usa:
 
-Ligar em produção é a parte 9 de `membro/_3.0/SSO.md`, e não é tarefa de agente.
+1. Copiar `nro-sso.js` e `nro-sso.mjs` de `membro/sso/` e `nro-sso.d.mts` do Projects para `src/sso/`.
+2. Subir `@supabase/supabase-js` para 2.120.0.
+3. Em `src/nucleo/estado.ts:68`, criar o cliente com `NROSSO.cliente({ url, chave, modo:'local', fluxo:'implicit', criarCliente:createClient })`.
+4. Em `src/nucleo/casca.ts:390`, `signOut({ scope:'local' })`: hoje, sair do Studio encerra os outros aparelhos da pessoa.
+
+**Só quando a sessão única estiver ligada em produção** (`SSO.md`, passo 9): `NROSSO.iniciar` com `modo:'cookie'`, `exigirSessao()` em `boot()` e fim do formulário próprio. Antes disso, `exigirSessao()` e `irParaEntrada()` deixariam a pessoa indo e voltando entre os dois endereços.
 
 ## Branches abertas
 

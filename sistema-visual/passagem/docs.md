@@ -108,7 +108,9 @@ npm run build
 
 ## Entrada única
 
-O Docs já consta dos destinos do `nro-sso`. Quando sair da demonstração: copiar `membro/sso/nro-sso.mjs` e `nro-sso.js` para `web/src/sso/`, chamar a entrada antes de montar a casca, trocar `api.sessao()` pela pessoa do SOMA e tirar "Trocar pessoa". O Projects fez o mesmo e serve de modelo.
+Ainda não. O Docs já está em `destinos` do `nro-sso`, mas depende de duas coisas: o motor (Cascadia) aceitar o token do SOMA, o que falta desenhar, e a sessão única estar ligada em produção (`SSO.md`, passo 9). Até lá, a demonstração segue sem login.
+
+Quando as duas existirem, a parte 8 do [`SSO.md`](https://github.com/neurodynamics-dev/membro/blob/claude/funny-feynman-iqlw6c/_3.0/SSO.md) traz arquivo por arquivo o que trocar: `exigirSessao()` em `main.tsx`, menos em `/validar`; o token no cabeçalho em `CascadiaApi.ts`; `exigirNivel('aal2')` ao aprovar e ao dar Release em `Ordem.tsx`.
 
 ## Branches abertas
 

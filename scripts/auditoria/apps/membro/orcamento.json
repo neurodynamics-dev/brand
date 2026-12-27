@@ -10,6 +10,6 @@
     "modulo_kb": 30, "sem_dimensao": 0, "sem_display": 0, "terceiros": 0
   },
   "modulos": ["mod-*.js"],
-  "simulado": ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"],
+  "simulado": [],
   "rotas": {}
 }
