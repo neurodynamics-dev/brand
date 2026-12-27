@@ -21,7 +21,7 @@ html = html.replace(/<title>[^<]*/, '<title>Studio: proposta de interface').repl
 writeFileSync(join(saida, 'index.html'), html);
 
 /* a sessão falsa e, no lugar de cada foto de fora, um desenho nas cores da casa */
-writeFileSync(join(saida, 'vitrine.js'), `window.__teste = {};
+writeFileSync(join(saida, 'vitrine.js'), `window.__teste = { postRecente: true };
 (() => {
   const F = ['#004D45', '#2C6E63', '#5F827E', '#CEDC00', '#93E6D7', '#1C1C1C', '#A9B8B4'], D = ['#93E6D7', '#CEDC00', '#F2F4F0', '#004D45', '#004D45', '#93E6D7', '#114433'], vistos = new Map();
   const desenho = n => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="' + F[n % 7] + '"/><circle cx="' + (90 + n * 23 % 120) + '" cy="' + (150 + n * 37 % 90) + '" r="' + (60 + n * 11 % 50) + '" fill="none" stroke="' + D[n % 7] + '" stroke-width="10"/><rect x="30" y="' + (290 + n * 7 % 40) + '" width="' + (110 + n * 19 % 110) + '" height="14" fill="' + D[n % 7] + '"/></svg>');

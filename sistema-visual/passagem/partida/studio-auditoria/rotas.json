@@ -18,6 +18,7 @@
   { "rota": "/banco", "principal": true },
   { "rota": "/publicados", "principal": true },
   { "rota": "/analytics", "principal": true },
+  { "rota": "/interacoes", "principal": true },
   { "rota": "/feed", "principal": true },
   { "rota": "/config", "principal": true },
   { "rota": "/config/contas", "principal": true },
@@ -25,5 +26,7 @@
   { "rota": "/config/integracoes" }
  ],
  "//janelas": "Busca, menu, janela e folha: de que tela e por qual botão. Ex.: { \"nome\": \"Novo documento\", \"rota\": \"/\", \"abrir\": \"button:has-text('Novo documento')\" }. Em sequência, 'abrir' aceita uma lista.",
- "janelas": []
+ "janelas": [
+  { "nome": "Relatório do dia", "rota": "/interacoes", "abrir": ".gr-dia.melhor" }
+ ]
 }

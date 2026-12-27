@@ -46,9 +46,14 @@ Gera páginas soltas, que abrem em qualquer servidor de arquivos, com as telas d
 | **Quadro** | Quatro contagens em régua e, em cada coluna, um traço por cartão na cor do pilar. O menu leva a contagem do que espera a pessoa |
 | **Analytics** | O melhor pilar, formato, dia e horário contra a média; barras por pilar e formato; o relógio de 24 horas; seguidores por dia; idade e cidade; os melhores posts |
 | **Publicados** | Alcance por post, e em cada cartão as quatro medidas em régua, na escala do maior |
+| **Interações** | O mês num calendário, com o raio de cada dia na medida das interações, cada tipo com o seu peso; o relatório do dia, ao clicar; a semana hora a hora, com a hora em que cada post saiu; as curtidas por minuto nas primeiras 12 horas |
 | **Prévia do feed, Integrações** | A grade com o que está programado; o estado de cada conta e de cada execução |
 
 ![Analytics e publicados](telas/studio-dados.webp)
+
+![Interações: o mês, a semana e as primeiras 12 horas](telas/studio-interacoes.webp)
+
+![Interações: o relatório de um dia](telas/studio-relatorio-do-dia.webp)
 
 ![Quadro e prévia do feed](telas/studio-quadro-e-feed.webp)
 
@@ -62,6 +67,10 @@ Regras que os números seguem:
 
 - post sem pilar aparece nas barras, mas não disputa "melhor pilar" nem entra na média;
 - com um só valor, a tela diz "sem outro para comparar", em vez de uma porcentagem;
+- **cor por formato**, sempre com o nome por perto: azul é imagem, amarelo é carrossel, rosa é reels, lilás é stories; vídeo no feed e o que não é do Instagram ficam neutros. Estão em `src/instagram/formatos.ts` e em `--fmt-*` (`src/estilos/graficos.css`), medidas nos dois temas para quem não distingue todas as cores;
+- no calendário de Interações não há número escrito: ele está na dica, no leitor de tela, na tabela e no relatório do dia;
+- a hora de cada interação só existe nas primeiras 48 horas do post, com leitura de hora em hora. Depois disso a leitura é diária, e a tela diz quanto ficou "sem hora";
+- a agenda do relatório traz só o que a equipe toda vê: nem evento de convidados, nem cancelado, nem marco pessoal;
 - conta de coisas (publicações, posts) é um traço por coisa, com no mínimo 12 casas; medida grande é régua contínua.
 
 ## O que já está feito
@@ -70,7 +79,8 @@ Regras que os números seguem:
 2. **Casca** (`src/nucleo/casca.ts`): menu, plataformas, busca, conta e tema da biblioteca. O título da aba muda com a tela.
 3. **`soma.js`**: `cabecalho`, janela, confirmação, recado e etiqueta desenham com a biblioteca, com os mesmos nomes. O (i) entra por `cabecalho({ info })`.
 4. **Início, analytics, publicados, feed e integrações**, refeitos.
-5. **Quadro e calendário** só com a organização nova por cima do módulo antigo. A escala de letras, os cantos e o contraste dos três módulos antigos já usam os valores da biblioteca.
+5. **Interações** (`src/telas/interacoes.ts` e `interacoes-dia.ts`, contas puras em `src/instagram/interacoes.ts`). Pede a migração `db/studio-1.9.0_interacoes.sql`; sem ela, a tela diz qual falta e o resto do Studio segue igual.
+6. **Quadro e calendário** só com a organização nova por cima do módulo antigo. A escala de letras, os cantos e o contraste dos três módulos antigos já usam os valores da biblioteca.
 
 ## O que falta, na ordem
 
@@ -84,13 +94,13 @@ Regras que os números seguem:
 
 ## Situação medida em 27/12
 
-Num clone limpo, com o caminho acima: tipos e build passam, 55 testes de unidade e 386 verificações de navegador.
+Num clone limpo, com o caminho acima: tipos e build passam, 81 testes de unidade e 451 verificações de navegador. No banco, 55 da migração nova.
 
 | Auditor | Antes | Agora |
 |---|---|---|
-| Marca | 759 desvios, 78 que impedem | 534, nenhum que impeça. Todos nos três módulos antigos |
-| Acesso | | Contraste, nome, teclado e movimento com 10. Falta toque no calendário, nas configurações e no criador |
-| Carga | | Pedidos, velocidade e estabilidade com 10. Fora da meta, o que está no item 5 |
+| Marca | 759 desvios, 78 que impedem | 536, nenhum que impeça. Quatro em cada cinco nos dois módulos antigos e na folha que veio com eles |
+| Acesso | | Contraste, nome, teclado e movimento com 10. Falta toque no calendário, nas configurações e no criador. Interações, com o relatório do dia aberto: 10 em tudo |
+| Carga | | Pedidos, velocidade e estabilidade com 10. Fora da meta, o que está no item 5 e o tempo sem responder ao abrir Interações: 525 ms para 300, num celular lento e com as três partes chegando juntas, como só acontece no banco falso |
 
 Mudança nos testes, para revisar: em `fotos.mjs`, `studio.mjs` e `studio-artes.mjs`, de `testes/soma`, a espera pelo menu passou de "visível" a "presente", porque no celular ele agora é uma gaveta fechada. Nenhuma verificação saiu.
 
@@ -138,8 +148,8 @@ npm test
 npx vite build --mode teste
 ```
 
-- `npm test` faz o build falso e roda 13 arquivos, 386 verificações. Leva alguns minutos. `node testes/rodar.mjs casca legado` roda só alguns.
-- `npx vitest run` roda os 55 de unidade.
+- `npm test` faz o build falso e roda 14 arquivos, 451 verificações. Leva alguns minutos. `node testes/rodar.mjs casca legado` roda só alguns.
+- `npx vitest run` roda os 81 de unidade.
 - O build falso sai em `dist-teste`, com `testes/stub-supabase.js` no lugar do banco. As publicações que existem nele são `POST-2` a `POST-6`; `POST-14` cai em "não encontrada".
 - **`npm run dev` usa o banco de verdade.** Trabalhe pelo build de teste.
 
