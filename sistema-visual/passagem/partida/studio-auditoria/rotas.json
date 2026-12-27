@@ -27,6 +27,9 @@
  ],
  "//janelas": "Busca, menu, janela e folha: de que tela e por qual botão. Ex.: { \"nome\": \"Novo documento\", \"rota\": \"/\", \"abrir\": \"button:has-text('Novo documento')\" }. Em sequência, 'abrir' aceita uma lista.",
  "janelas": [
-  { "nome": "Relatório do dia", "rota": "/interacoes", "abrir": ".gr-dia.melhor" }
+  { "nome": "Relatório do dia", "rota": "/interacoes", "abrir": ".gr-dia.melhor" },
+  { "nome": "Análise do alcance", "rota": "/", "abrir": "#mt-conta-alcance" },
+  { "nome": "Análise do prazo", "rota": "/calendario", "abrir": "#mt-cal-aderencia" },
+  { "nome": "Análise de um indicador", "rota": "/analytics", "abrir": "#mt-an-engajamento" }
  ]
 }

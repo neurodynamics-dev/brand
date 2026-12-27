@@ -6,7 +6,7 @@ Instruções para os times que vão levar o sistema visual da NeuroDynamics aos 
 |---|---|---|---|
 | Docs | `neurodynamics-dev/docs` | [docs.md](docs.md) | [partida/docs.patch](partida/docs.patch): casca, blocos e o mapa das change requests prontos |
 | Broadcast | `matheusmarcondes1/broadcast-software` | [broadcast.md](broadcast.md) | [partida/broadcast.patch](partida/broadcast.patch): todas as telas prontas, com a mesa em painel sinóptico e uma vitrine navegável. Falta provar com um celular de verdade |
-| Studio | `matheusmarcondes1/studio` | [studio.md](studio.md) | [partida/studio.patch](partida/studio.patch): casca, início, analytics, publicados, feed e integrações prontos, com os gráficos novos. Falta a interface dos três módulos que vieram do SOMA |
+| Studio | `matheusmarcondes1/studio` | [studio.md](studio.md) | [partida/studio.patch](partida/studio.patch): casca, início, analytics, interações, publicados, feed e integrações prontos, com os gráficos novos e a satisfação em cada indicador. Falta a interface dos três módulos que vieram do SOMA |
 | SOMA e Projects | `neurodynamics-dev/membro` e `projects` | `membro/_3.0/PASSAGEM.md` | branch `claude/funny-feynman-iqlw6c` |
 
 Um time por sistema. Os três podem correr ao mesmo tempo: não dividem arquivo, a não ser a biblioteca, em `brand/_biblioteca`.
