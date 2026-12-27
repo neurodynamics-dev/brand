@@ -43,7 +43,7 @@ node scripts/distribuir-biblioteca.mjs
 
 ### Com React
 
-`react/` tem os mesmos blocos em componentes tipados: a casca inteira (menu, plataformas, busca, sino, conta e entrada), cabeçalho, seção, abas, campo, escolha, janela, folha, lista, widget e estados. Vai junto com a biblioteca para a pasta que o sistema indicar em `scripts/auditoria/apps/<sistema>/app.json`:
+`react/` tem os mesmos blocos em componentes tipados: a casca inteira (menu, plataformas, busca, sino, conta e entrada), cabeçalho, seção, abas, campo, escolha, janela, folha, lista, widget, estados e o mapa de ramos (`MapaDeRamos`: um tronco, o que espera decisão em cima da linha do agora e o histórico embaixo). Vai junto com a biblioteca para a pasta que o sistema indicar em `scripts/auditoria/apps/<sistema>/app.json`:
 
 ```json
 "react": "src/nro"
@@ -59,6 +59,8 @@ import { Botao, Cabecalho, Casca, Secao } from './nro';
 - Os componentes esperam Vite (`import.meta.env.BASE_URL`), React 18 ou mais novo e `nro-ui.js` já carregado na página.
 
 ### Navegadores
+
+Sistema de um tema só escreve `data-tema="escuro" data-tema-fixo="escuro"` no `<html>`. Sem `data-tema-fixo`, vale a escolha da pessoa.
 
 O mínimo é Safari 17, Chrome 114 e Firefox 125: os menus e os recados dependem de `popover`, sem alternativa. Sistema que precise de aparelho mais antigo confere isso antes de adotar a biblioteca.
 
