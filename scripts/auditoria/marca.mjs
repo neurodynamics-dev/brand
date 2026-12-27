@@ -28,6 +28,7 @@
 import { readFileSync, statSync, readdirSync, existsSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { contraste, lerCor, sobre } from './comum/cor.mjs';
+import { NRO_ICONES } from '../../_biblioteca/icones/icones.mjs';
 import { AQUI, BRAND, argumentos, lista, sair, json, lerApp, lerBase, chave, contar, cabecalhoDoRelatorio, br, plural, terminar, ROTULO, GRAVIDADES } from './comum/base.mjs';
 import { lerFolha, lerAtributo, lerTokens, resolverVar, separar, sujeito, classesDe } from './comum/css.mjs';
 import { lerArquivo, lerScript, VALOR, TAG } from './comum/texto.mjs';
@@ -48,7 +49,8 @@ export const REGRAS = {
   M08: ['Letra', 'corrigir', 'caixa alta por estilo', 'frase normal: só a primeira letra maiúscula'],
   M09: ['Cor', 'impede', 'Synapse fora de contador, "agora" e .confirma', 'para o que se aperta e a etapa atual, --marca; para link, hoje e item aberto, --acento'],
   M10: ['Letra', 'impede', 'NRO Serif na interface', 'use --f-titulo; a serifa é das peças da marca'],
-  M11: ['Biblioteca', 'corrigir', 'ícone copiado à mão', 'chame pelo nome: UI.ic(\'lixo\') no portal, <Ic n="lixo"/> no Projects; falta um? peça na biblioteca'],
+  M11: ['Biblioteca', 'corrigir', 'ícone copiado à mão', 'chame pelo nome: UI.ic(\'lixo\'), ou <Ic n="lixo"/> com React; falta um? peça na biblioteca'],
+  M35: ['Biblioteca', 'corrigir', 'ícone que não existe na biblioteca', 'o lugar fica vazio: veja o nome certo em _biblioteca/icones/icones.d.ts, ou peça o desenho na biblioteca'],
   M12: ['Biblioteca', 'corrigir', 'classe da biblioteca redefinida na tela', 'use uma variante do bloco; se falta, proponha na biblioteca'],
   M13: ['Biblioteca', 'corrigir', 'estilo solto em style=""', 'classe da biblioteca; para um valor que só se sabe na hora, style="--v:…"'],
   M14: ['Texto', 'impede', 'emoji', 'tire; ícone da biblioteca ou só a palavra'],
@@ -69,6 +71,8 @@ export const REGRAS = {
   M31: ['Texto', 'corrigir', 'pintura sem o número ou o nome escrito ao lado', 'a pintura não informa sozinha: escreva o valor no mesmo bloco', 'tela'],
   M32: ['Letra', 'corrigir', 'texto sobre a pintura sem --pintura-texto', 'no CSS do lugar, --pintura-texto:1 com texto à esquerda, ou 2 num bloco cheio de texto', 'tela'],
   M27: ['Forma', 'corrigir', 'pílula fora da escolha de várias opções', 'use --raio ou --raio-p, até metade da altura; pílula só em UI.escolhas({ varias:true })'],
+  M33: ['Texto', 'corrigir', 'título com artigo, pergunta ou frase', 'o nome da coisa ou o ato: "Solicitar acesso", "Entradas e saídas"; pergunta só em NRO.perguntar'],
+  M34: ['Texto', 'corrigir', 'vazio com mais de uma linha', 'uma linha ("Nenhuma atividade aberta."); o próximo passo é o botão, em acaoHtml'],
   M28: ['Forma', 'corrigir', 'rótulo acima do título: eyebrow, etiqueta em caixa ou pílula', 'tire, ou ponha a informação na linha de meta, abaixo do título, ou no fim dela'],
 };
 
@@ -85,6 +89,12 @@ const RAIO = new Map(CFG.raios.aceitos.map(n => [n, []])), VAR_RAIO = new RegExp
 for (const r of lerFolha(readFileSync(join(BRAND, CFG.raios.arquivo), 'utf8'))) for (const d of r.decls) RAIO.get(d.prop)?.push(d.valor);
 const PULSO = /\bUI\.pulso\b|(?<![\w-])n-pulso\b|class(?:Name)?=["'][^"']*\b(?:pulso|batimento|ecg)\b/g;
 const VOCAB = CFG.vocabulario.map(v => ({ ...v, re: new RegExp(v.re, 'giu') }));
+
+/* o texto de <h1> a <h3>, o titulo: de um bloco e o titulo="" de um componente, quando estão escritos por inteiro */
+const TITULO = /<h[1-3]\b[^>]*>([^<{]*[^<{\s][^<{]*)<\/h[1-3]>|\btitulo\s*[:=]\s*(?:'((?:[^'\\\n]|\\.)*)'|"([^"\n]*)"|`((?:[^`$\\\n]|\\.|\$(?!\{)|\$\{(?:[^{}`]|`[^`]*`|\{[^{}]*\})*\})*)`)/g;
+const ARTIGO = /^(?:os?|as?|uma?|uns|umas)\s+(?!partir(?=\s)|\p{L}+(?:ar|er|ir)(?=\s|$))/iu, FRASE = /^(?:quem|como|quando|quantos?|quantas?|onde|qual|quais|que|por que)(?=\s)/iu;
+/* erro conta o que houve, numa frase */
+const ERRO = /\bnão (?:abriu|carregou|chegou|respondeu|existe|foi|pôde|deu|encontrad[oa]s?|carregad[oa]s?)(?=[\s.,]|$)|\b(?:indisponível|sem vínculo)(?=[\s.,]|$)|^(?:erro|falha|sem permissão)(?=[\s.,]|$)/iu;
 
 /* ---------------- arquivos ---------------- */
 const casa = (padrao, caminho) => {
@@ -174,6 +184,12 @@ function rotulosAcimaDoTitulo(tags) {
   return r;
 }
 
+/* os nomes que se pode chamar: os da biblioteca, os da camada React e os que o sistema dá aos dele (NOME, em icones.tsx) */
+const camadaReact = join(BRAND, '_biblioteca/react'), daCamada = existsSync(camadaReact) ? readdirSync(camadaReact, { recursive: true }).filter(f => /(?:^|[\\/])icones\.tsx?$/.test(f)).map(f => join(camadaReact, f)) : [];
+const chaves = t => [...(t.match(/\bNOMES?\b[^={]*=\s*\{([^{}]*)\}/)?.[1] || '').matchAll(/(?:^|[,\s])(['"]?)([\w-]+)\1\s*:/g)].map(m => m[2]);
+const nomesDeIcone = app => new Set([...Object.keys(NRO_ICONES), ...[...daCamada, ...app.estatico.icones.map(f => join(app.repo, f)).filter(existsSync)].flatMap(f => chaves(readFileSync(f, 'utf8')))]);
+const CHAMA_ICONE = /\bUI\.ic\(\s*(['"])([\w-]+)\1\s*[,)]|<Ic\b[^>]*?\sn=(?:\{\s*)?(['"])([\w-]+)\3/g;
+
 /* ---------------- a auditoria ---------------- */
 export function auditarMarca(app, { alvos = [], regras = null } = {}) {
   const achados = [], usos = { Cor: 0, Letra: 0, Forma: 0, Biblioteca: 0, Texto: 0 }, excecoes = { com: 0, sem: 0 };
@@ -181,7 +197,7 @@ export function auditarMarca(app, { alvos = [], regras = null } = {}) {
   const semRaios = new Map([...tokens].filter(([k]) => !RAIO.has(k) && k !== '--pilula'));
   const daBiblioteca = classesDeBase([...lerSeExiste(app, app.biblioteca), ...lerSeExiste(app, app.bibliotecaAntiga)]);
   const synapse = CFG.synapse.toLowerCase();
-  const arquivos = arquivosDoApp(app, alvos);
+  const arquivos = arquivosDoApp(app, alvos), icones = nomesDeIcone(app);
 
   for (const nome of arquivos) {
     const bruto = readFileSync(join(app.repo, nome), 'utf8'), linhas = bruto.split('\n');
@@ -332,11 +348,25 @@ export function auditarMarca(app, { alvos = [], regras = null } = {}) {
       if (m[1] === m[2] && +m[1] <= 32 && !/^\s*\$?\{/.test(bruto.slice(t.pos + t.texto.length))) apontar('M11', t.pos, bruto.slice(t.pos, t.pos + 220).replace(/\s(?:fill|stroke[\w-]*|xmlns|width|height|aria-hidden)=(?:"[^"]*"|\{[^}]*\})/g, ''));
     }
 
+    if (!nome.endsWith('.css')) for (const m of lerScriptOuHtml(nome, bruto).matchAll(CHAMA_ICONE)) { usos.Biblioteca++; if (!icones.has(m[2] || m[4])) apontar('M35', m.index, m[0], m[2] || m[4]); }
+
     for (const x of rotulosAcimaDoTitulo(tags)) apontar('M28', x.pos, x.texto);
     if (!peca) {
       for (const m of (nome.endsWith('.css') ? '' : lerScriptOuHtml(nome, bruto)).matchAll(PULSO)) apontar('M22', m.index, bruto.slice(Math.max(0, m.index - 10), m.index + 50));
       for (const l of literais) for (const m of l.texto.matchAll(/NRO Serif|Instrument Serif/g)) if (!folhas.some(f => l.pos + m.index >= f.pos && l.pos + m.index < f.pos + f.texto.length) && !estilos.some(e => l.pos + m.index >= e.pos && l.pos + m.index < e.pos + e.texto.length)) apontar('M10', l.pos + m.index, l.texto.slice(Math.max(0, m.index - 30), m.index + 30));
       for (const x of superficiesAninhadas(tags)) { usos.Forma++; if (x.fora) apontar('M23', x.pos, x.texto, `dentro de .${x.fora}`); }
+    }
+
+    /* títulos e vazios, no que está escrito no código. No portal, testes/textos.mjs vê também o que se monta na hora */
+    if (!nome.endsWith('.css') && !peca) {
+      const limpo = lerScriptOuHtml(nome, bruto), livre = (app.estatico.titulosLivres || []).some(p => casa(p, nome));
+      for (const m of limpo.matchAll(TITULO)) {
+        const t = (m[1] ?? m[2] ?? m[3] ?? m[4]).replace(/\$\{(?:[^{}`]|`[^`]*`|\{[^{}]*\})*\}/g, '…').replace(/\s+/g, ' ').trim(); if (!/^[^\p{L}]*\p{Lu}/u.test(t) || livre || ERRO.test(t)) continue;
+        usos.Texto++;
+        const confirma = /(?:perguntar|confirmar)\s*\([^;]*$/.test(limpo.slice(Math.max(0, m.index - 300), m.index)) || /^[^;]{0,400}?\bbotao\s*:/.test(limpo.slice(m.index + m[0].length)), d = ARTIGO.test(t) ? 'começa com artigo' : confirma ? null : /\?$/.test(t) ? 'é uma pergunta' : FRASE.test(t) ? 'é uma frase' : null;
+        if (d) apontar('M33', m.index, t.slice(0, 60), d);
+      }
+      for (const m of limpo.matchAll(/\bvazio\(\{[^{}]*\btitulo\s*:\s*(?:['"`]([^'"`\n]*))?[^{}]*\btexto\s*:[^{}]*/g)) if (!ERRO.test(m[1] || '')) apontar('M34', m.index, bruto.slice(m.index, m.index + 90));
     }
 
     /* texto de interface */

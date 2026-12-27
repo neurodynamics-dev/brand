@@ -3,7 +3,8 @@
   "repositorio": ".",
   "estatico": {
     "incluir": [
-      "_biblioteca/fonte"
+      "_biblioteca/fonte",
+      "_biblioteca/react"
     ],
     "ignorar": [
       "node_modules",
@@ -14,7 +15,8 @@
     ],
     "pecas": [],
     "icones": [
-      "_biblioteca/fonte/ui.js"
+      "_biblioteca/fonte/ui.js",
+      "_biblioteca/react/icones.tsx"
     ],
     "tokens": [
       "_biblioteca/fonte/10-tokens.css"

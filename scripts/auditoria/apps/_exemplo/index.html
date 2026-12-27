@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>{nome} | NeuroDynamics</title>
+<script src="tema.js"></script>
+<link rel="preload" href="{ui}/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{ui}/fontes/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{ui}/nro-ui.css">
+<link rel="stylesheet" href="estilo.css">
+<script src="{ui}/nro-ui.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="salto" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Pular para o conteúdo</a>
+<div class="n-app" id="app">
+  <header class="n-topo">
+    <button type="button" class="n-bic" id="burger" aria-label="Abrir o menu" aria-controls="menu" aria-expanded="false"></button>
+    <a class="n-marca" href="#/">{assinatura}</a>
+    <button type="button" class="n-conta topo-fim" id="conta" aria-haspopup="menu" aria-expanded="false"></button>
+  </header>
+  <aside class="n-trilho" id="menu"><nav aria-label="Menu"></nav></aside>
+  <div class="n-gaveta-veu" id="veu"></div>
+  <div class="n-principal"><main id="main" tabindex="-1"></main></div>
+</div>
+</body>
+</html>

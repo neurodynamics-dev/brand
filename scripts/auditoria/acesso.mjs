@@ -60,7 +60,7 @@ export async function auditarAcesso(app, op = {}) {
   /* sem --todas, o celular fica no primeiro tema: cabe em um minuto, e o contraste do segundo é conferido no computador */
   if (!op.todas && !op.tema && !op.largura) for (let i = vistas.length; i--;) if (vistas[i].w < 700 && vistas[i].tema !== Object.keys(temas)[0]) vistas.splice(i, 1);
   const vivo = await subir(app, { url: op.url }), nav = await abrirNavegador();
-  let semDesenho = 0; const achados = [], telas = [], titulos = new Map(), primeiroTema = Object.keys(temas).find(t => !op.tema || t === op.tema);
+  let semDesenho = 0; const achados = [], telas = [], titulos = new Map(), logins = new Set(), primeiroTema = Object.keys(temas).find(t => !op.tema || t === op.tema);
   const por = (codigo, onde, x = {}) => achados.push({ codigo, gravidade: x.gravidade || VERIFICACOES[codigo][1], rota: onde.rota, vista: onde.vista, tema: onde.tema, regra: x.regra || null, alvo: x.alvo || null, n: x.n || 1, detalhe: x.detalhe || null });
 
   const medir = async ({ rota, vista, w, h, tema }) => {
@@ -70,9 +70,12 @@ export async function auditarAcesso(app, op = {}) {
       const a = await abrirRota(nav, app, vivo, { rota, tema: temas[tema], largura: w, altura: h, toque: celular }); ctx = a.ctx;
       const { p, erros } = a;
       await assentar(p); await p.evaluate(pagina.instalar);
-      const s = await p.evaluate(pagina.saude);
+      let s = await p.evaluate(pagina.saude);
+      /* vazia pode ser só a primeira resposta do servidor que ainda não chegou */
+      if (!s.quebrou && s.texto < 20) { await p.waitForFunction(() => document.body.innerText.trim().length >= 20, null, { timeout: 5000 }).catch(() => {}); await assentar(p); s = await p.evaluate(pagina.saude); }
       if (op.capturas) await p.screenshot({ path: join(op.capturas, `${app.id}-${vista}-${tema}-${rota.replace(/\W+/g, '_')}.png`) });
       if (s.quebrou || s.texto < 20) por('A00', onde, { detalhe: s.quebrou ? s.h1 : 'a tela ficou vazia' });
+      if (s.login) logins.add(rota);
       for (const e of new Set(erros)) por('A00', onde, { gravidade: 'corrigir', detalhe: `console: ${e}` });
       if (s.zoomPreso) por('A10', onde, { alvo: 'meta viewport', detalhe: s.zoomPreso });
       if (vista === Object.keys(larguras)[0] && tema === primeiroTema && !s.quebrou) (titulos.get(s.titulo) || titulos.set(s.titulo, []).get(s.titulo)).push(rota);
@@ -110,7 +113,8 @@ export async function auditarAcesso(app, op = {}) {
           let f = await p.evaluate(pagina.emFoco);
           /* com a máquina ocupada a tela atrasa: o que parece errado é olhado de novo */
           if (f && !f.repetiu && (f.escondido || f.fora || f.coberto || !f.marcou)) { await p.waitForTimeout(250); f = await p.evaluate(pagina.emFoco, true); }
-          if (!f) { if (++vazios > 1) break; continue; }
+          /* saiu da página e voltou ao começo: não é salto */
+          if (!f) { antes = null; if (++vazios > 1) break; continue; }
           if (f.repetiu) break;
           if (f.escondido || f.fora || f.coberto) contar(ruim, `${f.alvo}|${f.escondido ? 'escondido' : f.fora ? 'fora da tela' : 'coberto'}|${f.texto}`);
           else if (!f.marcou) contar(sem, `${f.alvo}|${f.texto}`);
@@ -142,6 +146,8 @@ export async function auditarAcesso(app, op = {}) {
   if (fila.length) await medir(fila.shift());
   await emParalelo(fila, +(op.paginas || 3), medir);
 
+  /* a mesma entrada em quase toda rota: o banco de mentira não deu sessão, e o resto da medida não vale */
+  if (rotas.length > 1 && logins.size > rotas.length * .7) por('A00', { rota: [...logins][0], vista: 'todas', tema: 'todos' }, { n: logins.size, detalhe: `só o login, em ${logins.size} de ${rotas.length} telas: falta a sessão em ${app.preparar || 'preparar, no app.json'}` });
   for (const [t, l] of titulos) if (l.length > 1) por('A14', { rota: l[0], vista: 'todas', tema: 'todos' }, { n: l.length, alvo: 'title', detalhe: `"${t}" em ${l.length} telas` });
   /* busca, menus e janelas: em cada tema e largura */
   const janelas = (app.rotas.janelas || []).filter(j => !op.rotas?.length || op.rotas.includes(j.rota)), abertas = [];

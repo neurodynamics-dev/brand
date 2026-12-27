@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Leva as skills e os agentes de interface do brand para os sistemas que os usam.
 
-     node scripts/levar-skills.mjs                       para membro e projects, se estiverem ao lado
+     node scripts/levar-skills.mjs                       para os sistemas de auditoria/apps/ que estiverem ao lado
      node scripts/levar-skills.mjs ../website             só para este
      node scripts/levar-skills.mjs --check               não grava: sai com 1 se alguma cópia estiver diferente
 
@@ -10,13 +10,15 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { raizDoRepositorio, sistemas } from './auditoria/comum/base.mjs';
 
 const BRAND = join(dirname(fileURLToPath(import.meta.url)), '..'), ORIGEM = join(BRAND, '.claude');
 const AVISO = 'Cópia de neurodynamics-dev/brand', SO_AQUI = new Set(['banco-de-imagens']);
 const checar = process.argv.includes('--check'), ditos = process.argv.slice(2).filter(a => !a.startsWith('--'));
-const destinos = (ditos.length ? ditos.map(d => resolve(d)) : ['membro', 'projects'].map(n => join(BRAND, '..', n)).filter(existsSync));
-for (const d of destinos) if (!existsSync(d)) { console.error(`não achei ${d}`); process.exit(2); }
-if (!destinos.length) { console.error('nenhum destino ao lado de brand/. Diga a pasta: node scripts/levar-skills.mjs ../membro'); process.exit(2); }
+for (const d of ditos) if (!existsSync(resolve(d))) { console.error(`não achei ${resolve(d)}`); process.exit(2); }
+/* .claude fica na raiz do repositório, mesmo que o sistema more numa subpasta (docs/web). O que mora no brand já lê a origem */
+const destinos = [...new Set(ditos.length ? ditos.map(d => raizDoRepositorio(resolve(d))) : sistemas().filter(s => existsSync(s.repo)).map(s => s.raiz))].filter(d => d !== resolve(BRAND));
+if (!destinos.length) { console.log('nenhum destino além do brand'); process.exit(ditos.length ? 0 : 2); }
 
 const pastas = d => (existsSync(d) ? readdirSync(d, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name) : []);
 const arquivos = [

@@ -1,0 +1,21 @@
+{
+ "//": "A ficha de um sistema. preparar-sistema.mjs copia este arquivo e troca o que está entre chaves; ajuste depois à mão.",
+ "nome": "{nome}",
+ "repositorio": "{repositorio}",
+ "//servir": "A pasta que vai ao ar: '.' sem build, 'dist' com Vite (rode o build antes de medir).",
+ "servir": "{servir}",
+ "//enderecos": "'hash' para #/caixa, 'caminho' para /caixa.",
+ "enderecos": "hash",
+ "abertura": "sistema",
+ "//preparar": "O módulo do repositório que finge o banco e a conta. Sem ele, os auditores só veem o login.",
+ "preparar": "testes/preparar.mjs",
+ "estatico": {
+  "//": "incluir: o que é interface. ignorar: cópias, builds e testes. pecas: o que gera documento ou e-mail, com regra própria. icones: o arquivo com os desenhos.",
+  "incluir": ["*"],
+  "ignorar": ["node_modules", ".git", ".github", ".claude", "dist", "{ui}", "vendor", "testes", "tests", "e2e", "scripts", "supabase", "db"],
+  "pecas": [],
+  "icones": []
+ },
+ "biblioteca": ["{ui}/nro-ui.css"],
+ "tokens": ["{ui}/nro-ui.css"]
+}

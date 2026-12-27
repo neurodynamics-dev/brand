@@ -1,0 +1,10 @@
+{
+ "//": "As telas que os auditores abrem. 'principal' entra sem --todas: até 12, para caber em um minuto. O que não está aqui não é aberto.",
+ "temas": { "papel": "claro", "noite": "escuro" },
+ "larguras": { "computador": [1440, 900], "celular": [390, 844] },
+ "rotas": [
+  { "rota": "/", "principal": true }
+ ],
+ "//janelas": "Busca, menu, janela e folha: de que tela e por qual botão. Ex.: { \"nome\": \"Novo documento\", \"rota\": \"/\", \"abrir\": \"button:has-text('Novo documento')\" }. Em sequência, 'abrir' aceita uma lista.",
+ "janelas": []
+}

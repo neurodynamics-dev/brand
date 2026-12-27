@@ -56,6 +56,8 @@ const CASOS = [
   ['M10', () => js("el.style.font = `30px 'NRO Serif'`"), () => js("// NRO Serif só nas peças\nel.className = 'n-cab'")],
   ['M11', () => js('const a = `<svg viewBox="0 0 24 24"><path d="M1 1"/></svg>`'), () => js('const a = `<svg viewBox="0 0 ${w} ${h}"><path d="${d}"/></svg><svg viewBox="0 0 16 16">${m}</svg>`')],
   ['M11', () => tsx('export const A = () => <svg viewBox="0 0 24 24"><path d="M1 1"/></svg>;'), () => tsx('export const A = () => <Ic n="lixo" />;')],
+  ['M35', () => js("x = UI.ic('nao-existe')"), () => js("x = UI.ic('excluir', 'p') + UI.ic(nome)")],
+  ['M35', () => tsx('export const A = () => <Ic tam="p" n="nao-existe" />;'), () => tsx('export const A = () => <Ic className="a" n="excluir" />;')],
   ['M12', () => css('.minha-tela .botao{padding:20px}'), () => css('.minha-tela .botao{margin-left:auto} .minha-tela .nome{color:var(--tinta)}')],
   ['M13', () => js('const a = `<p style="margin-top:12px">x</p>`'), () => js('const a = `<i style="--v:40%"></i><i style="width:${p}%"></i>`')],
   ['M13', () => tsx("export const A = () => <p style={{ marginTop: 12 }}>x</p>;"), () => tsx("export const A = () => <p style={{ ['--v' as string]: v, left: pos.left }}>x</p>;")],
@@ -69,6 +71,10 @@ const CASOS = [
   ['M17', () => js("const a = `<p>${s.nome} está sem dono</p>`"), () => js("const a = `<p>${s.nome} está sem responsável</p>`; const b = s.dono?.nome")],
   ['M17', () => js("const a = '<button>Dar acesso</button>'"), () => js("const a = '<button>Conceder acesso</button><p>O portal pede a segunda etapa.</p>'")],
   ['M17', () => js("toast('Usuário apagado.')"), () => js("toast('Conta excluída.'); const a = '<label>Usuário do GitHub</label>'")],
+  ['M33', () => js("const a = `<h2>O quadro de atividades</h2>`"), () => js("const a = `<h2>Quadro de atividades</h2>`; NRO.perguntar({ titulo:'Excluir o aviso?' }); const b = '<h2>A definir</h2>'")],
+  ['M33', () => js("UI.secao({ titulo:'Que solicitação demora mais?' })"), () => js("UI.secao({ titulo:'Tempo por tipo de solicitação' })")],
+  ['M33', () => tsx('export const A = () => <h1>Quem entra e quem sai</h1>;'), () => tsx('export const A = () => <h1>Entradas e saídas</h1>;')],
+  ['M34', () => js("UI.vazio({ titulo:'Nada aqui', texto:'O que for atribuído a você aparece aqui.' })"), () => js("UI.vazio({ titulo:'Nenhuma atividade aberta.', acaoHtml:b }); UI.vazio({ titulo:'A agenda não carregou', texto:'Confira a conexão.' }); UI.vazio({ titulo:'Edital não encontrado.', texto:'O link pode estar errado.' })")],
   ['M18', () => css(".a{font-family:'Archivo',sans-serif}"), () => css('.a{font-family:var(--f-titulo)}')],
   ['M19', () => css('.a{text-align:center}'), () => css('.a{text-align:left}')],
   ['M20', () => css('.a{transition:opacity .5s}'), () => css('.a{transition:opacity 200ms ease 1s}')],
@@ -88,6 +94,9 @@ for (const [i, [regra, errado, certo]] of CASOS.entries()) test(`${regra} (${i +
 
 /* as que só se veem na tela aberta estão em navegador.test.mjs */
 test('toda regra tem caso', () => assert.deepEqual(Object.keys(REGRAS).filter(k => !['M00', 'M29'].includes(k) && REGRAS[k][4] !== 'tela' && !CASOS.some(c => c[0] === k)), []));
+test('style={{…} as T} termina onde o objeto termina', () => {
+  assert.deepEqual(tsx("export const A = () => <i style={{ '--p': `${v}%` } as CSSProperties} />;\nconst b = { role: 'img', x: { y: 1 }};"), []);
+});
 test('M17: a palavra que só vale num sistema não é acusada nos outros', () => {
   const texto = { 'x.js': "const a = '<b>Nova tarefa</b>'" };
   assert.deepEqual(rodar(texto, { id: 'membro' }).regras, ['M17']);

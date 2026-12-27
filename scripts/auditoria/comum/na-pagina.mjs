@@ -35,6 +35,7 @@ export function saude() {
   return {
     texto: m.innerText.trim().length, h1: h1.map(e => e.innerText.trim())[0] || null, titulo: document.title, rota: location.hash,
     quebrou: /^(Não carregou|Tela indisponível)$/.test(h1[0]?.innerText.trim() || ''),
+    login: !!document.querySelector('input[type=password],input[autocomplete~=username],input[autocomplete~=one-time-code]'),
     zoomPreso: /user-scalable\s*=\s*(no|0)/.test(v) || maximo && maximo < 2 ? v : null,
   };
 }
@@ -54,6 +55,8 @@ export function alvos({ minimo, linha, dentro }) {
     if (rot && e.matches('[type=checkbox],[type=radio],[type=file]')) { const x = rot.getBoundingClientRect(); w = Math.max(c.right, x.right) - Math.min(c.left, x.left); h = Math.max(c.bottom, x.bottom) - Math.min(c.top, x.top); }
     if (e.matches('[type=checkbox],[type=radio]') && w <= 2) continue;
     if (Math.round(w) >= minimo && Math.round(h) >= minimo) continue;
+    /* link só de texto, numa palavra curta ("Tour"): basta a altura */
+    if (e.matches('a') && !e.querySelector('svg,img') && nome(e) && Math.round(h) >= minimo && w >= linha) continue;
     /* a área pode ser maior que a caixa: confere os quatro lados. O que nem rolando aparece (o "pular para o conteúdo") só existe no teclado */
     e.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
     const q = e.getBoundingClientRect(); if (q.bottom <= 0 || q.right <= 0) continue;
@@ -141,7 +144,8 @@ export async function emFoco(denovo) {
   const x = Math.max(0, Math.min(innerWidth - 1, r.left + r.width / 2)), y = Math.max(0, Math.min(innerHeight - 1, r.top + r.height / 2));
   const o = document.elementFromPoint(x, y);
   const coberto = !!o && !(o === e || e.contains(o) || o.contains(e) || o.closest('label')?.control === e) && !(o.closest('label') && e.closest('label') === o.closest('label'));
-  const escondido = !visivel(e) || (soLeitor(e) && !e.matches('input') && !marcou), fora = r.bottom < 0 || r.right < 0 || r.top > innerHeight || r.left > innerWidth;
+  /* o campo transparente dentro de um rótulo à vista (UI.escolhas): quem se vê e se toca é o cartão */
+  const cartao = e.matches('input') && e.closest('label'), escondido = !visivel(e) && !(cartao && visivel(cartao)) || (soLeitor(e) && !e.matches('input') && !marcou), fora = r.bottom < 0 || r.right < 0 || r.top > innerHeight || r.left > innerWidth;
   return { repetiu: n >= 0, alvo: nome(e), texto: rotulo(e), marcou, coberto, escondido, fora, topo: Math.round(r.top + scrollY), esq: Math.round(r.left), alt: Math.round(r.height), menu: !!e.closest('header,nav,footer,aside,[role=dialog],dialog') };
 }
 
@@ -244,6 +248,8 @@ export function marcaNaTela({ synapse, redondo, dentro }) {
 export function textosSobreImagem(dentro) {
   const raiz = (dentro && document.querySelector(dentro)) || document.body, blocos = new Set();
   for (const e of raiz.querySelectorAll('n-pintura,.luz,[style*="background-image"]')) if (__aud.visivel(e)) blocos.add(e.localName === 'n-pintura' ? e.parentElement : e);
+  /* o axe não calcula contraste sobre gradiente nem sobre foto de fundo: esses blocos também vão para os pontos */
+  for (const e of raiz.querySelectorAll('*')) if (!blocos.has(e) && /gradient|url\(/.test(getComputedStyle(e).backgroundImage) && e.textContent.trim() && __aud.visivel(e)) blocos.add(e);
   const soltos = [...blocos].filter(b => ![...blocos].some(o => o !== b && o.contains(b)));
   document.querySelectorAll('[data-aud-sobre]').forEach(e => delete e.dataset.audSobre); soltos.forEach((b, i) => { b.dataset.audSobre = i; });
   return soltos.map((b, i) => ({ i, nome: __aud.nome(b) }));
@@ -265,7 +271,7 @@ export function retangulosDoBloco(i) {
   while (tw.nextNode()) {
     const t = tw.currentNode, e = t.parentElement; if (!t.data.trim() || e.closest('.sr,[aria-hidden=true],[inert],[hidden],script,style')) continue;
     const c = getComputedStyle(e); if (c.visibility === 'hidden' || +c.opacity === 0) continue;
-    cv.clearRect(0, 0, 1, 1); cv.fillStyle = c.color; cv.fillRect(0, 0, 1, 1); const [R, G, B, A] = cv.getImageData(0, 0, 1, 1).data, g = document.createRange(); g.selectNodeContents(t);
+    cv.clearRect(0, 0, 1, 1); cv.fillStyle = e.closest('svg') ? c.fill : c.color; cv.fillRect(0, 0, 1, 1); const [R, G, B, A] = cv.getImageData(0, 0, 1, 1).data, g = document.createRange(); g.selectNodeContents(t);
     for (const x of g.getClientRects()) {
       if (x.width <= 3 || x.left < 0 || x.top < 0 || x.right > innerWidth + 1 || x.bottom > innerHeight + 1) continue;
       const z = document.elementFromPoint(x.x + x.width / 2, x.y + x.height / 2); if (z && !r.contains(z)) continue;

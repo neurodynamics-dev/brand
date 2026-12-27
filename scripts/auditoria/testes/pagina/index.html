@@ -12,6 +12,9 @@
   .miudo{width:20px;height:20px;padding:0}
   .miudo-certo{position:relative;width:20px;height:20px;padding:0;margin:16px}
   .miudo-certo::after{content:'';position:absolute;inset:-14px}
+  .cartao{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
+  .cartao input{position:absolute;opacity:0;pointer-events:none}
+  .cartao:has(:focus-visible){outline:2px solid #000}
   .corta{height:24px;width:180px;overflow:hidden;white-space:nowrap}
   .larga{width:900px;height:10px}
   .gira{width:20px;height:20px;animation:gira 1s linear infinite}
@@ -46,7 +49,9 @@ const TELAS = {
     <a href="#/errada" class="escondido">Fora da tela</a>
     <button id="abre" onclick="document.getElementById('falsa').hidden=false">Abrir a janela falsa</button>
     <div id="falsa" class="janela" role="dialog" hidden><button>Dentro</button></div>`,
-  '#/certa': `<p>Texto legível</p><button style="min-height:44px">Com marca de foco</button> <button class="miudo-certo" aria-label="Fechar"></button>
+  '#/certa': `<p>Texto legível</p><p><a href="#/certa" style="display:inline-flex;align-items:center;min-height:44px">Tour</a></p><button style="min-height:44px">Com marca de foco</button> <button class="miudo-certo" aria-label="Fechar"></button>
+    <div role="radiogroup" aria-label="Quando"><label class="cartao"><input type="radio" name="q" checked>Hoje de manhã</label></div>
+    <iframe title="Prévia" sandbox="allow-same-origin" tabindex="-1" srcdoc="<!DOCTYPE html><html lang='pt-BR'><title>Prévia</title><p>Olá</p></html>"></iframe>
     <label for="n">Nome</label> <input id="n" type="text" style="min-height:44px"> <div>Um texto comprido</div>
     <button id="abre" style="min-height:44px" onclick="document.getElementById('boa').showModal()">Abrir a janela boa</button>
     <dialog id="boa" aria-label="Boa"><button style="min-height:44px">Dentro</button> <button style="min-height:44px" onclick="this.closest('dialog').close()">Fechar</button></dialog>`,

@@ -3,7 +3,8 @@
 
    Um servidor próprio entrega a pasta do app (comprimida, como o
    GitHub Pages). O Supabase é o de mentira de cada repositório: o stub
-   do portal e o mock do e2e do Projects. O que vem de
+   do portal e o mock do e2e do Projects; num sistema novo, o que o
+   app.json disser em `preparar` ou `stub`. O que vem de
    brand.neurodynamics.dev sai da pasta ao lado; as fontes do Google e
    as bibliotecas de CDN são baixadas uma vez e guardadas na memória;
    todo o resto da rede é recusado.
@@ -25,7 +26,8 @@ const COMPRIME = /html|javascript|css|svg|json/;
 /* o "hoje" dos auditores é o mesmo do e2e do Projects: a medida não muda com a data */
 export const HOJE = '2026-12-04T12:00:00-03:00';
 const FONTES = /^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)$/;
-const SUPABASE_JS = /@supabase\/supabase-js/;
+/* de CDN ou servida pelo próprio sistema (sso/supabase-js-2.120.0.js) */
+const SUPABASE_JS = /supabase-js[@-]/, daCasa = u => /^(127\.0\.0\.1|localhost)$/.test(u.hostname);
 
 export async function abrirNavegador() {
   const { chromium } = await importarPacote('playwright');
@@ -70,7 +72,7 @@ function certificado() {
     return { key: readFileSync(join(d, 'k')), cert: readFileSync(join(d, 'c')) };
   } catch { return null; } finally { rmSync(d, { recursive: true, force: true }); }
 }
-function servir(pasta, { reescrever, stub } = {}) {
+function servir(pasta, { reescrever, stub, caminhos } = {}) {
   const cache = new Map(), par = reescrever ? certificado() : null, sessoes = new Set();
   let raiz;
   const trocar = t => t.replace(/https:\/\/(brand\.neurodynamics\.dev|fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com)\//g, `${raiz}/__fora/$1/`);
@@ -82,11 +84,14 @@ function servir(pasta, { reescrever, stub } = {}) {
       const x = host && (stub && SUPABASE_JS.test(resto) ? { tipo: MIME['.js'], corpo: Buffer.from(stub) } : deFora(`https://${host}${resto}${u.search}`));
       if (!x) { r.writeHead(404).end(); return; }
       corpo = x.corpo; tipo = x.tipo;
+    } else if (stub && SUPABASE_JS.test(u.pathname)) { corpo = Buffer.from(stub); tipo = MIME['.js'];
     } else {
       const alvo = join(pasta, normalize(decodeURIComponent(u.pathname)));
       const f = existsSync(alvo) && statSync(alvo).isDirectory() ? join(alvo, 'index.html') : existsSync(alvo) ? alvo : `${alvo}.html`;
-      if (!f.startsWith(pasta) || !existsSync(f)) { r.writeHead(404).end(); return; }
-      corpo = readFileSync(f); tipo = MIME[extname(f)] || 'application/octet-stream';
+      /* endereço por caminho: o que não é arquivo é tela do index.html, como no servidor de verdade */
+      const g = !existsSync(f) && caminhos && !extname(u.pathname) ? join(pasta, 'index.html') : f;
+      if (!g.startsWith(pasta) || !existsSync(g)) { r.writeHead(404).end(); return; }
+      corpo = readFileSync(g); tipo = MIME[extname(g)] || 'application/octet-stream';
     }
     if (reescrever && /html|javascript|css/.test(tipo)) corpo = Buffer.from(trocar(corpo.toString('utf8')));
     const cab = { 'content-type': tipo, 'cache-control': 'max-age=600', 'access-control-allow-origin': '*' };
@@ -106,10 +111,26 @@ function servir(pasta, { reescrever, stub } = {}) {
 }
 
 /* ---------------- como cada app abre sem banco ---------------- */
+/* o módulo que finge o banco, em .mjs ou .ts: compila na memória, sem tocar no repositório */
+async function lerPreparar(arquivo) {
+  if (!existsSync(arquivo)) sair(`falta ${arquivo}, o módulo que finge o banco`);
+  const { build } = await importarPacote('esbuild');
+  const { outputFiles } = await build({
+    entryPoints: [arquivo], bundle: true, format: 'esm', platform: 'node', write: false,
+    define: { 'import.meta.url': JSON.stringify(pathToFileURL(arquivo).href) }, external: ['node:*'],
+    plugins: [{ name: 'sem-expect', setup: b => {
+      b.onResolve({ filter: /^@playwright\/test$/ }, () => ({ path: 'pw', namespace: 'pw' }));
+      b.onLoad({ filter: /.*/, namespace: 'pw' }, () => ({ contents: 'export const expect = () => { throw new Error("só nos testes") }' }));
+    } }],
+  });
+  const { preparar } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
+  if (typeof preparar !== 'function') sair(`${arquivo} precisa exportar preparar(page, { tema })`);
+  return (p, tema) => preparar(p, { tema });
+}
 const ABERTURAS = {
   /* página solta, sem banco: as dos testes dos auditores */
   livre: () => ({ preparar: (p, tema) => p.addInitScript(t => { try { localStorage.setItem('nd.tema', t); } catch { /* sem armazenamento */ } }, tema) }),
-  membro: app => {
+  membro: (app, { proprio }) => {
     const stub = readFileSync(join(app.repo, 'testes/stub-supabase.js'), 'utf8');
     /* os complementos que a 3.0 acrescentar entram na mesma ordem dos testes */
     const mais = (app.rotas.complementosDoStub || []).map(f => join(app.repo, f)).filter(existsSync).map(f => readFileSync(f, 'utf8'));
@@ -118,24 +139,24 @@ const ABERTURAS = {
       stub: corpo,
       preparar: async (p, tema) => {
         await p.clock.setFixedTime(new Date(HOJE));
-        await p.route(u => SUPABASE_JS.test(u.href) && !u.pathname.startsWith('/__fora/'), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: corpo }));
+        await p.route(u => SUPABASE_JS.test(u.href) && !(proprio && daCasa(u)), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: corpo }));
         await p.addInitScript(t => { try { localStorage.setItem('nd.tema', t); } catch { /* sem armazenamento */ } }, tema);
       },
     };
   },
-  projects: async app => {
-    /* o mock é TypeScript e lê o demo.json ao lado: compila na memória, sem tocar no repositório */
-    const { build } = await importarPacote('esbuild'), mock = join(app.repo, 'e2e/mock.ts');
-    const { outputFiles } = await build({
-      entryPoints: [mock], bundle: true, format: 'esm', platform: 'node', write: false,
-      define: { 'import.meta.url': JSON.stringify(pathToFileURL(mock).href) }, external: ['node:*'],
-      plugins: [{ name: 'sem-expect', setup: b => {
-        b.onResolve({ filter: /^@playwright\/test$/ }, () => ({ path: 'pw', namespace: 'pw' }));
-        b.onLoad({ filter: /.*/, namespace: 'pw' }, () => ({ contents: 'export const expect = () => { throw new Error("só nos testes") }' }));
-      } }],
-    });
-    const { preparar } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
-    return { preparar: (p, tema) => preparar(p, { tema }) };
+  projects: async app => ({ preparar: await lerPreparar(join(app.repo, 'e2e/mock.ts')) }),
+  /* qualquer outro. O app.json diz, se houver: `preparar`, o módulo que exporta preparar(page, { tema }) e
+     responde pelo banco; `stub`, os arquivos que entram no lugar do supabase-js de CDN */
+  sistema: async (app, { proprio }) => {
+    const corpo = (app.stub || []).map(f => readFileSync(join(app.repo, f), 'utf8')).join('\n;\n'), dele = app.preparar && await lerPreparar(join(app.repo, app.preparar));
+    return {
+      stub: corpo || undefined,
+      preparar: async (p, tema) => {
+        if (corpo) await p.route(u => SUPABASE_JS.test(u.href) && !(proprio && daCasa(u)), r => r.fulfill({ status: 200, contentType: 'application/javascript', body: corpo }));
+        await p.addInitScript(t => { try { localStorage.setItem('nd.tema', t); } catch { /* sem armazenamento */ } }, tema);
+        await dele?.(p, tema);
+      },
+    };
   },
 };
 
@@ -143,10 +164,12 @@ const ABERTURAS = {
 export async function subir(app, { url, reescrever = false } = {}) {
   if (!ABERTURAS[app.abertura]) sair(`${app.id} não tem tela para abrir: só o marca.mjs vale para ele`);
   const pasta = join(app.repo, app.servir);
-  if (!url && !existsSync(join(pasta, 'index.html'))) sair(`${app.nome}: falta ${pasta}/index.html${app.servir === 'dist' ? '. Rode npm run build no repositório' : ''}`);
-  const { preparar, stub } = await ABERTURAS[app.abertura](app);
-  const srv = url ? { url: url.replace(/\/$/, ''), fechar() {} } : await servir(pasta, { reescrever, stub });
-  return { base: srv.url, http2: !!srv.http2, preparar, fechar: srv.fechar, guardado };
+  /* sem index.html, vale a página da primeira tela: controle.html, estudio.html */
+  const primeira = app.enderecos === 'caminho' && /\.html$/.test(app.rotas?.rotas?.[0]?.rota || '') ? app.rotas.rotas[0].rota.slice(1) : 'index.html';
+  if (!url && !existsSync(join(pasta, primeira))) sair(`${app.nome}: falta ${join(pasta, primeira)}${app.servir === '.' ? '' : `. Rode ${app.montar || 'npm run build'} em ${app.repo}`}`);
+  const { preparar, stub } = await ABERTURAS[app.abertura](app, { proprio: !url });
+  const srv = url ? { url: url.replace(/\/$/, ''), fechar() {} } : await servir(pasta, { reescrever, stub, caminhos: app.enderecos === 'caminho' });
+  return { base: srv.url, http2: !!srv.http2, preparar, stub: !!stub, fechar: srv.fechar, guardado };
 }
 
 /** Uma página pronta numa rota: { p, ctx, erros }. Quem chama fecha o ctx. */
@@ -154,12 +177,13 @@ export async function abrirRota(nav, app, vivo, { rota, tema = 'claro', largura 
   const ctx = await nav.newContext({ viewport: { width: largura, height: altura }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', isMobile: toque, hasTouch: toque, reducedMotion: semMovimento ? 'reduce' : 'no-preference', serviceWorkers: 'block', ignoreHTTPSErrors: true });
   if (cercada) await cercar(ctx);
   const p = await ctx.newPage(), erros = [];
-  p.on('console', m => { if (m.type() === 'error' && !/net::ERR_FAILED|Failed to load resource/.test(m.text())) erros.push(m.text().slice(0, 200)); });
+  /* o aviso do srcdoc é o próprio auditor tentando entrar numa moldura que não deixa rodar script (a prévia de e-mail) */
+  p.on('console', m => { if (m.type() === 'error' && !/net::ERR_FAILED|Failed to load resource|Blocked script execution in 'about:srcdoc'/.test(m.text())) erros.push(m.text().slice(0, 200)); });
   p.on('pageerror', e => erros.push(String(e).slice(0, 200)));
   p.on('dialog', d => d.dismiss().catch(() => {}));
   await vivo.preparar(p, tema);
   if (aoAbrir) await aoAbrir(p, ctx);
-  await p.goto(`${vivo.base}/index.html#${rota}`, { waitUntil: 'load', timeout: 60_000 });
+  await p.goto(app.enderecos === 'caminho' ? `${vivo.base}${rota}` : `${vivo.base}/index.html#${rota}`, { waitUntil: 'load', timeout: 60_000 });
   return { p, ctx, erros };
 }
 
@@ -180,7 +204,7 @@ export async function assentar(p, limite = 6000, calma = 450) {
 export async function contrasteNosPontos(p, { instantes = 3, passos = [], dentro } = {}) {
   const leitora = await p.context().newPage(), piores = new Map(); let textos = 0, semDesenho = 0;
   await p.bringToFront();
-  const capa = await p.addStyleTag({ content: '[data-aud-sobre].aud-sem-texto *,[data-aud-sobre].aud-sem-texto{-webkit-text-fill-color:transparent!important;text-shadow:none!important}' });
+  const capa = await p.addStyleTag({ content: '[data-aud-sobre].aud-sem-texto *,[data-aud-sobre].aud-sem-texto{-webkit-text-fill-color:transparent!important;text-shadow:none!important}[data-aud-sobre].aud-sem-texto :is(text,tspan){fill:transparent!important}' });
   const contar = async () => p.evaluate(textosSobreImagem, dentro), vistos = new Set();
   for (const passo of passos.length ? passos : [null]) {
     if (passo) { await p.evaluate(passo); await p.waitForTimeout(250); }

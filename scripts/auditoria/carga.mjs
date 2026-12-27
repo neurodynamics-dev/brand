@@ -20,7 +20,7 @@
    O que esta medida não é: o banco responde na hora, porque é o de
    mentira. O tempo real tem mais a espera do Supabase.
    ============================================================ */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { join, dirname, basename } from 'node:path';
 import { argumentos, lista, sair, lerApp, lerBase, cabecalhoDoRelatorio, br, plural, terminar, ROTULO } from './comum/base.mjs';
@@ -86,9 +86,11 @@ export async function auditarCarga(app, op = {}) {
   const nav = await abrirNavegador();
   /* aquece: baixa uma vez as fontes e a biblioteca de verdade que o stub substitui */
   const morno = await subir(app, {}), extra = orc.simulado || [];
-  { const { p, ctx } = await abrirRota(nav, app, morno, { rota: '/' }); await assentar(p); await p.evaluate(l => Promise.all(l.map(u => fetch(u).then(r => r.arrayBuffer()).catch(() => 0))), extra); await p.waitForTimeout(400); await ctx.close(); }
+  { const { p, ctx } = await abrirRota(nav, app, morno, { rota: rotas[0]?.rota || '/' }); await assentar(p); await p.evaluate(l => Promise.all(l.map(u => fetch(u).then(r => r.arrayBuffer()).catch(() => 0))), extra); await p.waitForTimeout(400); await ctx.close(); }
   const real = Object.fromEntries(extra.map(u => [new URL(u).pathname, morno.guardado.get(u) ? gzipSync(morno.guardado.get(u).corpo).length : null]));
   morno.fechar();
+  /* a supabase-js servida pelo próprio sistema também é a de mentira: vale o peso da de verdade */
+  const daCasa = new Map(), pesoReal = c => { if (!daCasa.has(c)) { const f = join(app.repo, app.servir, c); daCasa.set(c, existsSync(f) ? gzipSync(readFileSync(f)).length : null); } return daCasa.get(c); };
 
   const vivo = await subir(app, { reescrever: true }), telas = [], js = [];
   /* o peso não muda de uma vez para outra: basta uma, sem frear. O tempo muda: rede e processador freados, e a mediana. */
@@ -116,7 +118,7 @@ export async function auditarCarga(app, op = {}) {
           const u = new URL(x.url), f = u.pathname.match(/^\/__fora\/([^/]+)(\/.*)$/);
           if (f) fora.add(f[1]); else if (u.origin !== vivo.base) { if (!/supabase\.co$/.test(u.hostname)) fora.add(u.hostname); continue; }
           const sim = f && real[f[2]] !== undefined;
-          const tipo = TIPOS[x.tipo] || 'outros', bytes = sim ? real[f[2]] ?? x.bytes : x.bytes;
+          const tipo = TIPOS[x.tipo] || 'outros', bytes = sim ? real[f[2]] ?? x.bytes : !f && vivo.stub && /supabase-js[@-]/.test(u.pathname) ? pesoReal(u.pathname) ?? x.bytes : x.bytes;
           soma[tipo] = (soma[tipo] || 0) + bytes; arquivos.push({ nome: f ? `${f[1]}${decodeURIComponent(f[2])}` : decodeURIComponent(u.pathname).replace(/^\//, '') || 'index.html', tipo, kb: Math.round(bytes / KB * 10) / 10 });
         }
         const kb = k => Math.round((soma[k] || 0) / KB);

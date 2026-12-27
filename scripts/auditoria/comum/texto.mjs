@@ -125,7 +125,7 @@ function doScript(s, desloca, tsx) {
     for (const p of partes) for (let k = p.ini; k < p.ini + p.texto.length; k++) if (semTexto[k] !== '\n') semTexto[k] = VALOR;
     r.textos.push(...textosDoTSX(semTexto.join('')).map(t => ({ ...t, pos: t.pos + desloca })));
     for (const m of limpo.matchAll(/<svg\b[^>]*>/g)) r.tags.push({ pos: m.index + desloca, texto: m[0] });
-    for (const m of limpo.matchAll(/\bstyle=\{\{([\s\S]*?)\}\}/g)) r.estilos.push({ pos: m.index + desloca + 8, tsx: true, texto: m[1] });
+    for (const m of limpo.matchAll(/\bstyle=\{\{([\s\S]*?)\}(?:\s*as\s+[\w.<>, ]+)?\s*\}/g)) r.estilos.push({ pos: m.index + desloca + 8, tsx: true, texto: m[1] });
   }
   return r;
 }
