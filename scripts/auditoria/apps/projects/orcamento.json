@@ -1,0 +1,15 @@
+{
+  "//": "O que cada tela pode pesar e demorar ao abrir do zero. Os números são metas da 3.0, não o que se mede hoje. 'rotas' abre exceção por tela, com o motivo no commit.",
+  "rede": { "nome": "4G lento", "latencia_ms": 150, "baixa_kbps": 1638, "sobe_kbps": 750 },
+  "cpu": 4,
+  "repeticoes": 3,
+  "folga": { "peso": 0.1, "tempo": 0.5 },
+  "abertura": {
+    "total_kb": 450, "js_kb": 220, "css_kb": 50, "fontes_kb": 130, "imagens_kb": 60,
+    "pedidos": 45, "script_ms": 900, "bloqueio_ms": 300, "lcp_ms": 2500, "cls": 0.1,
+    "modulo_kb": 30, "sem_dimensao": 0, "sem_display": 0, "terceiros": 0
+  },
+  "modulos": ["assets/*.js"],
+  "simulado": [],
+  "rotas": {}
+}

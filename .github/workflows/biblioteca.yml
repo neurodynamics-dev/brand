@@ -1,0 +1,46 @@
+# A biblioteca de interface a cada mudança: o que foi montado bate com a fonte,
+# os auditores funcionam e a própria biblioteca segue as regras que ela dita.
+name: Biblioteca
+
+on:
+  push:
+    branches: [main]
+    paths: ['_biblioteca/**', 'scripts/**', 'sistema-visual/auditoria/**', '.claude/**', '.github/workflows/biblioteca.yml']
+  pull_request:
+    paths: ['_biblioteca/**', 'scripts/**', 'sistema-visual/auditoria/**', '.claude/**', '.github/workflows/biblioteca.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: biblioteca-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  biblioteca:
+    name: Biblioteca
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/auditoria/package-lock.json
+      - name: Sintaxe
+        run: find _biblioteca/fonte _biblioteca/montar.mjs scripts -path '*/node_modules' -prune -o \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n1 node --check
+      - name: O que foi montado bate com a fonte
+        run: |
+          node _biblioteca/montar.mjs
+          git diff --exit-code --stat -- _biblioteca/dist
+      - name: A biblioteca segue a marca
+        run: node scripts/auditoria/marca.mjs --app biblioteca --base ultima
+      - run: npm ci --prefix scripts/auditoria
+      - name: Navegador do Playwright
+        run: cd scripts/auditoria && npx playwright install --with-deps chromium
+      - name: Os auditores apontam o errado e poupam o certo
+        run: npm test --prefix scripts/auditoria

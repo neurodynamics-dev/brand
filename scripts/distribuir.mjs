@@ -32,8 +32,9 @@ const ARQUIVOS = [
   ['marca/imagotipo-branco.webp', 'marca/imagotipo-branco.webp'],
 ];
 /* [repositório, pasta do ds/ dentro dele]. O Studio tem build (Vite): o que
-   é servido como está mora em public/, e o ds/ vai para lá. */
-const CONSUMIDORES = [['../membro', 'ds'], ['../website', 'ds'], ['../selecao', 'ds'], ['../studio', 'public/ds'], ['../projects', 'ds']];
+   é servido como está mora em public/, e o ds/ vai para lá.
+   O Projects saiu desta lista: usa a biblioteca NRO UI, por distribuir-biblioteca.mjs. */
+const CONSUMIDORES = [['../membro', 'ds'], ['../website', 'ds'], ['../selecao', 'ds'], ['../studio', 'public/ds']];
 const pastaDs = alvo => (CONSUMIDORES.find(([c]) => c === alvo) || [alvo, 'ds'])[1];
 
 const args = process.argv.slice(2);

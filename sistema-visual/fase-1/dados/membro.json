@@ -1,0 +1,2875 @@
+{
+ "app": "membro",
+ "capturas": 165,
+ "total": {
+  "fonte": {
+   "13.5px": 7741,
+   "13px": 2596,
+   "10.5px": 2147,
+   "12.5px": 1809,
+   "9.5px": 1519,
+   "11.5px": 1456,
+   "10px": 1044,
+   "12px": 987,
+   "9px": 966,
+   "11px": 830,
+   "17px": 189,
+   "14.5px": 166,
+   "20px": 165,
+   "15px": 138,
+   "16.5px": 120,
+   "11.745px": 108,
+   "42px": 98,
+   "16px": 84,
+   "14px": 66,
+   "22px": 51,
+   "26px": 51,
+   "18px": 42,
+   "30px": 42,
+   "15.5px": 30,
+   "12.15px": 30,
+   "44px": 9,
+   "7.5px": 9,
+   "19px": 7,
+   "29px": 3,
+   "40px": 2,
+   "24px": 1
+  },
+  "familiaTipo": {
+   "Instrument Sans": 11843,
+   "Archivo": 8480,
+   "IBM Plex Mono": 2168,
+   "Arial": 15
+  },
+  "peso": {
+   "400": 10454,
+   "500": 3822,
+   "600": 6664,
+   "650": 639,
+   "700": 927
+  },
+  "raio": {
+   "10px": 2883,
+   "7px": 2625,
+   "8px": 2226,
+   "50%": 1797,
+   "6px": 1655,
+   "9px": 868,
+   "11px": 700,
+   "14px": 699,
+   "5px": 575,
+   "18px": 503,
+   "4px": 284,
+   "13px": 123,
+   "12px": 111,
+   "3px": 96,
+   "16px": 72,
+   "2px": 15,
+   "20px": 6,
+   "24%": 3,
+   "24px": 3
+  },
+  "sombra": {
+   "rgb(5, 8, 7) 0px 0px 0px 2px": 328,
+   "rgb(232, 237, 235) 0px 0px 0px 2px": 164,
+   "rgba(255, 255, 255, 0.05) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 1px 1px 0px, rgba(0, 0, 0, 0.6) 0px 5px 12px -6px": 14,
+   "rgba(0, 0, 0, 0.18) 0px 0px 0px 1px inset": 9,
+   "rgba(29, 29, 31, 0.05) 0px 1px 0px 0px inset, rgba(24, 40, 34, 0.118) 0px 1px 1px 0px, rgba(24, 40, 34, 0.157) 0px 5px 12px -6px": 7,
+   "rgba(255, 255, 255, 0.03) 0px 0px 0px 2px": 6,
+   "rgba(0, 0, 0, 0.22) 0px 8px 22px 0px": 4,
+   "rgb(5, 8, 7) 0px 0px 0px 2px, rgb(206, 220, 0) 0px 0px 0px 4px": 4,
+   "rgba(255, 45, 32, 0.6) 0px 0px 0px 1px inset": 3,
+   "rgba(255, 255, 255, 0.74) 0px 0px 0px 2px": 3,
+   "rgb(11, 18, 16) 0px 0px 0px 2px, rgb(206, 220, 0) 0px 0px 0px 4px": 2,
+   "rgba(206, 220, 0, 0.2) 0px 0px 0px 3px, rgba(0, 0, 0, 0.22) 0px 8px 22px 0px": 2,
+   "rgba(0, 0, 0, 0.6) 0px 30px 90px 0px": 2,
+   "rgba(0, 0, 0, 0.8) 0px 20px 50px -18px": 2,
+   "rgba(0, 0, 0, 0.28) 0px 10px 32px 0px": 2,
+   "rgba(24, 40, 34, 0.06) 0px 8px 22px 0px": 2,
+   "rgb(232, 237, 235) 0px 0px 0px 2px, rgb(0, 89, 79) 0px 0px 0px 4px": 2,
+   "rgba(0, 0, 0, 0.8) 0px 12px 28px -8px": 2,
+   "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(0, 89, 79) 0px 0px 0px 4px": 1,
+   "rgba(0, 89, 79, 0.2) 0px 0px 0px 3px, rgba(24, 40, 34, 0.06) 0px 8px 22px 0px": 1,
+   "rgba(24, 40, 34, 0.157) 0px 30px 90px 0px": 1,
+   "rgba(24, 40, 34, 0.208) 0px 20px 50px -18px": 1,
+   "rgba(24, 40, 34, 0.075) 0px 10px 32px 0px": 1
+  }
+ },
+ "formas": {
+  "botao": {
+   "h32 · r9px · Archivo 12px/600": 69,
+   "h44 · r11px · Archivo 13.5px/600": 51,
+   "h30 · r9px · Archivo 11.5px/600": 7,
+   "h44 · r11px · Archivo 14.5px/600": 2,
+   "h44 · r0px · Archivo 13.5px/600": 2,
+   "h32 · r9px · Archivo 12.5px/600": 1,
+   "h34 · r11px · Archivo 12.5px/600": 1
+  },
+  "botaoDeIcone": {
+   "h30 · r9px": 46,
+   "h30 · r8px": 4,
+   "h36 · r10px": 3,
+   "h26 · r5px": 2,
+   "h32 · r6px": 1
+  },
+  "botaoSemClasse": {
+   "h30 · r0px · Instrument Sans 13.5px/400": 275,
+   "h28 · r6px · Instrument Sans 11.5px/400": 82,
+   "h24 · r6px · IBM Plex Mono 11.5px/400": 82,
+   "h30 · r8px · Archivo 10.5px/600 CX": 55,
+   "h21 · r6px · Instrument Sans 11.5px/400": 18,
+   "h29 · r6px · Instrument Sans 12px/400": 17,
+   "h42 · r10px · IBM Plex Mono 10px/400": 15,
+   "h28 · r50% · Instrument Sans 14.5px/400": 14,
+   "h48 · r10px · Instrument Sans 12px/400": 11,
+   "h22 · r50% · Instrument Sans 10px/700": 9,
+   "h27 · r6px · Instrument Sans 12px/400": 8,
+   "h20 · r50% · Instrument Sans 12px/400": 8,
+   "h20 · r50% · Archivo 16.5px/400": 7,
+   "h29 · r6px · Instrument Sans 12px/600": 7,
+   "h31 · r10px · Instrument Sans 12px/400": 7,
+   "h178 · r18px · Instrument Sans 14.5px/400": 7,
+   "h33 · r11px · Instrument Sans 12px/400": 6,
+   "h28 · r6px · Instrument Sans 13px/400": 6,
+   "h21 · r0px · Instrument Sans 11.5px/400": 5,
+   "h20 · r50% · Instrument Sans 14.5px/400": 4,
+   "h22 · r7px · Instrument Sans 12px/400": 4,
+   "h25 · r8px · Instrument Sans 12px/600": 4,
+   "h24 · r6px · Instrument Sans 12px/500": 3,
+   "h78 · r18px · Instrument Sans 14.5px/400": 3,
+   "h20 · r50% · Instrument Sans 15px/400": 3,
+   "h32 · r8px · Instrument Sans 12.5px/500": 3,
+   "h24 · r0px · Instrument Sans 13px/600": 2,
+   "h28 · r6px · Instrument Sans 11.5px/600": 2,
+   "h24 · r6px · IBM Plex Mono 11.5px/600": 2,
+   "h20 · r0px · Archivo 14.5px/600": 2,
+   "h26 · r50% · Instrument Sans 14.5px/400": 2,
+   "h62 · r13px · Instrument Sans 14.5px/400": 2,
+   "h53 · r13px · Instrument Sans 14.5px/400": 2,
+   "h46 · r7px · Instrument Sans 12px/400": 1,
+   "h70 · r7px · Instrument Sans 12px/400": 1,
+   "h20 · r7px · Instrument Sans 12px/400": 1,
+   "h94 · r7px · Instrument Sans 12px/400": 1,
+   "h38 · r11px · Instrument Sans 14px/400": 1,
+   "h30 · r8px · IBM Plex Mono 11.5px/400": 1,
+   "h36 · r6px · Instrument Sans 11.5px/400": 1,
+   "h27 · r0px · Instrument Sans 14.5px/400": 1,
+   "h100 · r8px · Instrument Sans 14.5px/400": 1,
+   "h96 · r8px · Instrument Sans 14.5px/400": 1,
+   "h32 · r8px · Instrument Sans 12.5px/600": 1,
+   "h18 · r4px · Instrument Sans 13px/400": 1,
+   "h15 · r0px · Instrument Sans 12px/400": 1,
+   "h20 · r50% · Instrument Sans 13px/400": 1,
+   "h53 · r11px · Instrument Sans 14.5px/400": 1,
+   "h20 · r50% · Archivo 10.5px/400": 1
+  },
+  "campo": {
+   "h45 · r11px · Instrument Sans 15px/400": 27,
+   "h47 · r11px · Instrument Sans 15px/400": 5,
+   "h38 · r11px · Instrument Sans 13.5px/400": 3,
+   "h38 · r11px · Instrument Sans 14.5px/400": 3,
+   "h42 · r11px · Instrument Sans 14.5px/400": 2,
+   "h42 · r0px · Archivo 26px/600": 1,
+   "h43 · r11px · Instrument Sans 14.5px/400": 1,
+   "h45 · r11px · IBM Plex Mono 15px/400 CX": 1,
+   "h36 · r8px · Instrument Sans 12.5px/400": 1,
+   "h40 · r11px · Archivo 18px/600": 1,
+   "h36 · r11px · Instrument Sans 13.5px/400": 1,
+   "h32 · r11px · Instrument Sans 13.5px/400": 1,
+   "h32 · r8px · Instrument Sans 12.5px/400": 1,
+   "h44 · r11px · IBM Plex Mono 14.5px/400": 1
+  },
+  "areaDeTexto": {
+   "r11px · Instrument Sans 15px/400": 7,
+   "r11px · Instrument Sans 13.5px/400": 2,
+   "r11px · Instrument Sans 14.5px/400": 1
+  },
+  "select": {
+   "h43 · r11px · Instrument Sans 14.5px/400": 23,
+   "h41 · r11px · Instrument Sans 13px/400": 2,
+   "h40 · r11px · Instrument Sans 12.5px/400": 2
+  },
+  "marcador": {
+   "h16 · r0px": 20,
+   "h16 · r50%": 4
+  },
+  "secoes": {
+   "h33 · r9px · Instrument Sans 13px/400": 126,
+   "h33 · r9px · Instrument Sans 13px/600": 33,
+   "h28 · r9px · Instrument Sans 13px/400": 6,
+   "h28 · r9px · Instrument Sans 13px/600": 1
+  },
+  "abas": {
+   "h44 · r0px · Archivo 13.5px/600": 14
+  },
+  "segmentado": {
+   "h26 · r0px · Instrument Sans 11.5px/600": 67
+  },
+  "chip": {
+   "h26 · r6px · Instrument Sans 12.5px/500": 14,
+   "h20 · r5px · Instrument Sans 11px/500": 12,
+   "h26 · r6px · Instrument Sans 12.5px/600": 3
+  },
+  "pill": {
+   "h24 · r5px · Archivo 10px/600 CX": 54,
+   "h19 · r5px · Archivo 10px/600 CX": 1
+  },
+  "codigo": {
+   "IBM Plex Mono 12.15px/400": 9,
+   "IBM Plex Mono 10.5px/400": 8,
+   "IBM Plex Mono 10px/400": 7,
+   "IBM Plex Mono 12px/400": 7,
+   "Archivo 11px/600": 4,
+   "Instrument Sans 12.5px/400": 3,
+   "IBM Plex Mono 11.5px/400": 1,
+   "IBM Plex Mono 12.15px/650": 1
+  },
+  "contador": {
+   "h18 · r6px": 12
+  },
+  "avatar": {
+   "h24 · r0px": 55
+  },
+  "cartao": {
+   "r18px · rgba(255, 255, 255, 0.03)": 61,
+   "r14px · rgba(255, 255, 255, 0.03)": 14,
+   "r12px · rgba(0, 0, 0, 0)": 7
+  },
+  "aviso": {
+   "r12px · rgba(255, 45, 32, 0.09)": 1,
+   "r12px · rgba(255, 170, 0, 0.07)": 1,
+   "r12px · rgba(0, 200, 255, 0.07)": 1
+  },
+  "vazio": {
+   "r18px · rgba(255, 255, 255, 0.016)": 7,
+   "r14px · rgba(0, 0, 0, 0)": 3
+  },
+  "titulo": {
+   "Archivo 10.5px/600 CX": 165,
+   "Archivo 17px/600": 59,
+   "Archivo 16.5px/600": 36,
+   "Archivo 15px/600": 14,
+   "Archivo 10px/500 CX": 12,
+   "Archivo 10.5px/500 CX": 8,
+   "Archivo 18px/600": 6,
+   "Archivo 22px/600": 5,
+   "Archivo 15.5px/600": 3,
+   "Archivo 16px/600": 2,
+   "Archivo 19px/700": 2,
+   "Archivo 15.5px/700": 1,
+   "Archivo 17px/700": 1,
+   "Archivo 14px/700": 1,
+   "Archivo 40px/600": 1,
+   "Archivo 26px/600": 1
+  },
+  "eyebrow": {
+   "Archivo 11px/600 CX": 51
+  },
+  "rotulo": {
+   "Archivo 10.5px/600 CX": 57,
+   "Instrument Sans 13px/400": 23,
+   "Archivo 10px/600 CX": 18,
+   "Instrument Sans 12.5px/400": 6,
+   "Instrument Sans 13px/600": 3,
+   "Archivo 15.5px/400": 3,
+   "Instrument Sans 11px/400": 2,
+   "Archivo 12px/600": 1,
+   "Instrument Sans 12px/600": 1,
+   "Archivo 11.5px/600": 1,
+   "Instrument Sans 14.5px/400": 1
+  },
+  "cabecalhoDeTabela": {
+   "Archivo 10.5px/500 CX": 69,
+   "IBM Plex Mono 10.5px/500 CX": 1
+  },
+  "celulaDeTabela": {
+   "Instrument Sans 12.5px/400": 155,
+   "IBM Plex Mono 12.5px/400": 18,
+   "Instrument Sans 12px/400": 15,
+   "IBM Plex Mono 11px/400": 9,
+   "IBM Plex Mono 11.5px/400": 7,
+   "Instrument Sans 12.5px/600": 5
+  },
+  "progresso": {
+   "h20 · r0px": 6,
+   "h40 · r0px": 2
+  },
+  "itemDeMenu": {
+   "h38 · r10px · Archivo 13.5px/500": 770,
+   "h32 · r8px · Instrument Sans 13px/400": 586,
+   "h46 · r10px · Archivo 13.5px/500": 55
+  }
+ },
+ "a11y": {
+  "escuro": {
+   "color-contrast": {
+    "impacto": "serious",
+    "telas": 110,
+    "elementos": 2494,
+    "cores": {
+     "#616c68": 2460,
+     "#5a5d5b": 8,
+     "#494d4b": 4,
+     "#19424d": 4,
+     "#4d504f": 4,
+     "#505352": 4,
+     "#5b625f": 4,
+     "#616966": 4,
+     "#656866": 2
+    }
+   },
+   "meta-viewport": {
+    "impacto": "moderate",
+    "telas": 110,
+    "elementos": 110
+   },
+   "target-size": {
+    "impacto": "serious",
+    "telas": 2,
+    "elementos": 22
+   },
+   "select-name": {
+    "impacto": "critical",
+    "telas": 10,
+    "elementos": 12
+   },
+   "scrollable-region-focusable": {
+    "impacto": "serious",
+    "telas": 1,
+    "elementos": 1
+   },
+   "dlitem": {
+    "impacto": "serious",
+    "telas": 2,
+    "elementos": 60
+   },
+   "label": {
+    "impacto": "critical",
+    "telas": 2,
+    "elementos": 4
+   }
+  },
+  "claro": {
+   "color-contrast": {
+    "impacto": "serious",
+    "telas": 18,
+    "elementos": 88,
+    "cores": {
+     "#616c68": 63,
+     "#abafae": 4,
+     "#19424d": 4,
+     "#acadad": 4,
+     "#898e8d": 2,
+     "#808082": 2,
+     "#a1a2a2": 2,
+     "#b2b3b4": 2,
+     "#b6b6b7": 2,
+     "#757b79": 2,
+     "#5bbfb0": 1
+    }
+   },
+   "meta-viewport": {
+    "impacto": "moderate",
+    "telas": 55,
+    "elementos": 55
+   },
+   "target-size": {
+    "impacto": "serious",
+    "telas": 1,
+    "elementos": 11
+   },
+   "select-name": {
+    "impacto": "critical",
+    "telas": 5,
+    "elementos": 6
+   },
+   "scrollable-region-focusable": {
+    "impacto": "serious",
+    "telas": 1,
+    "elementos": 1
+   },
+   "dlitem": {
+    "impacto": "serious",
+    "telas": 1,
+    "elementos": 30
+   },
+   "link-in-text-block": {
+    "impacto": "serious",
+    "telas": 1,
+    "elementos": 2
+   },
+   "label": {
+    "impacto": "critical",
+    "telas": 1,
+    "elementos": 2
+   }
+  }
+ },
+ "telas": [
+  {
+   "rota": "/",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": null,
+   "tamanhosDeFonte": 17,
+   "raios": 13,
+   "estilosEmbutidos": 31,
+   "alvosPequenos": 10,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 34,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": null,
+   "tamanhosDeFonte": 17,
+   "raios": 12,
+   "estilosEmbutidos": 31,
+   "alvosPequenos": 16,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 4,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": null,
+   "tamanhosDeFonte": 17,
+   "raios": 12,
+   "estilosEmbutidos": 31,
+   "alvosPequenos": 16,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 34,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/admin",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Painéis",
+   "tamanhosDeFonte": 13,
+   "raios": 9,
+   "estilosEmbutidos": 8,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 18,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/admin",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Painéis",
+   "tamanhosDeFonte": 13,
+   "raios": 9,
+   "estilosEmbutidos": 8,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/admin",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Painéis",
+   "tamanhosDeFonte": 13,
+   "raios": 9,
+   "estilosEmbutidos": 8,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 18,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/admin/auditoria",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Auditoria",
+   "tamanhosDeFonte": 13,
+   "raios": 9,
+   "estilosEmbutidos": 11,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 22,
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/admin/auditoria",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Auditoria",
+   "tamanhosDeFonte": 14,
+   "raios": 9,
+   "estilosEmbutidos": 11,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/admin/auditoria",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Auditoria",
+   "tamanhosDeFonte": 14,
+   "raios": 9,
+   "estilosEmbutidos": 11,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 22,
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/admin/contas",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Contas e perfis",
+   "tamanhosDeFonte": 12,
+   "raios": 10,
+   "estilosEmbutidos": 14,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 19,
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/admin/contas",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Contas e perfis",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 13,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/admin/contas",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Contas e perfis",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 13,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 19,
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/admin/relatorios",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Relatórios",
+   "tamanhosDeFonte": 14,
+   "raios": 9,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/admin/relatorios",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Relatórios",
+   "tamanhosDeFonte": 15,
+   "raios": 9,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/admin/relatorios",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Relatórios",
+   "tamanhosDeFonte": 15,
+   "raios": 9,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/admin/site",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Site institucional",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 15,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 31,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/admin/site",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Site institucional",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 15,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/admin/site",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Site institucional",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 15,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 31,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/agenda",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Agenda",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 31,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 31,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/agenda",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Agenda",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 47,
+   "alvosPequenos": 6,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 10,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/agenda",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Agenda",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 47,
+   "alvosPequenos": 6,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 41,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/agenda/config",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Configurações",
+   "tamanhosDeFonte": 12,
+   "raios": 11,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/agenda/config",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Configurações",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/agenda/config",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Configurações",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/agenda/mes",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Agenda",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 21,
+   "alvosPequenos": 20,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 25,
+    "meta-viewport": 1,
+    "target-size": 11
+   }
+  },
+  {
+   "rota": "/agenda/mes",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Agenda",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 29,
+   "alvosPequenos": 19,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 8,
+    "meta-viewport": 1,
+    "target-size": 11
+   }
+  },
+  {
+   "rota": "/agenda/mes",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Agenda",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 29,
+   "alvosPequenos": 19,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 28,
+    "meta-viewport": 1,
+    "target-size": 11
+   }
+  },
+  {
+   "rota": "/agenda/novo",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": null,
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 31,
+   "alvosPequenos": 13,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 30,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/agenda/novo",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": null,
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 31,
+   "alvosPequenos": 12,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/agenda/novo",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": null,
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 31,
+   "alvosPequenos": 12,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 30,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Todos os arquivos",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 21,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Todos os arquivos",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 1,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Todos os arquivos",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 21,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos/config",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Configurações",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 34,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 20,
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/arquivos/config",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Configurações",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 34,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/arquivos/config",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Configurações",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 34,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 25,
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/arquivos/revisoes",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Para revisar",
+   "tamanhosDeFonte": 13,
+   "raios": 12,
+   "estilosEmbutidos": 17,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 26,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos/revisoes",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Para revisar",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 17,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos/revisoes",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Para revisar",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 17,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 30,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos/templates",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Templates",
+   "tamanhosDeFonte": 13,
+   "raios": 12,
+   "estilosEmbutidos": 10,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 19,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos/templates",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Templates",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 10,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos/templates",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Templates",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 10,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 29,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos/visao",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Visão geral",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 17,
+   "alvosPequenos": 2,
+   "excessoLateral": 165,
+   "a11y": {
+    "color-contrast": 42,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos/visao",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Visão geral",
+   "tamanhosDeFonte": 15,
+   "raios": 11,
+   "estilosEmbutidos": 17,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/arquivos/visao",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Visão geral",
+   "tamanhosDeFonte": 15,
+   "raios": 11,
+   "estilosEmbutidos": 17,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 42,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/atividades",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Depto de Pessoal",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 8,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 28,
+    "meta-viewport": 1,
+    "select-name": 2
+   }
+  },
+  {
+   "rota": "/atividades",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Depto de Pessoal",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1,
+    "select-name": 2
+   }
+  },
+  {
+   "rota": "/atividades",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Depto de Pessoal",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 28,
+    "meta-viewport": 1,
+    "select-name": 2
+   }
+  },
+  {
+   "rota": "/equipe",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Organograma",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 14,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 17,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Organograma",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 14,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 1,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Organograma",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 14,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 17,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/4",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Ana Figueiredo",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 11,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 30,
+    "dlitem": 30,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/4",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Ana Figueiredo",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 11,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "dlitem": 30,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/4",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Ana Figueiredo",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 11,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 30,
+    "dlitem": 30,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/feed",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Feed da equipe",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/feed",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Feed da equipe",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 2,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/feed",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Feed da equipe",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/presenca",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Presença",
+   "tamanhosDeFonte": 16,
+   "raios": 14,
+   "estilosEmbutidos": 22,
+   "alvosPequenos": 7,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 20,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/presenca",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Presença",
+   "tamanhosDeFonte": 16,
+   "raios": 13,
+   "estilosEmbutidos": 22,
+   "alvosPequenos": 6,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/presenca",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Presença",
+   "tamanhosDeFonte": 16,
+   "raios": 13,
+   "estilosEmbutidos": 22,
+   "alvosPequenos": 6,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 20,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/quadro",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Quadro de pessoal",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 17,
+   "alvosPequenos": 5,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 31,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/quadro",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Quadro de pessoal",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 17,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 2,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/quadro",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Quadro de pessoal",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 17,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 31,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/reporte",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Reporte semanal",
+   "tamanhosDeFonte": 11,
+   "raios": 10,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/reporte",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Reporte semanal",
+   "tamanhosDeFonte": 12,
+   "raios": 9,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/equipe/reporte",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Reporte semanal",
+   "tamanhosDeFonte": 12,
+   "raios": 9,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/marca",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Modelos",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 17,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/marca",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Modelos",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 2,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/marca",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Modelos",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 17,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/marca/assinatura",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Assinatura de e-mail",
+   "tamanhosDeFonte": 11,
+   "raios": 12,
+   "estilosEmbutidos": 14,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 15,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/marca/assinatura",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Assinatura de e-mail",
+   "tamanhosDeFonte": 12,
+   "raios": 12,
+   "estilosEmbutidos": 14,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/marca/assinatura",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Assinatura de e-mail",
+   "tamanhosDeFonte": 12,
+   "raios": 12,
+   "estilosEmbutidos": 14,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 15,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/okrs",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Planejamento estratégico",
+   "tamanhosDeFonte": 13,
+   "raios": 12,
+   "estilosEmbutidos": 8,
+   "alvosPequenos": 7,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 15,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/okrs",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Planejamento estratégico",
+   "tamanhosDeFonte": 13,
+   "raios": 12,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/okrs",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Planejamento estratégico",
+   "tamanhosDeFonte": 13,
+   "raios": 12,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 15,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/patrimonio",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Inventário",
+   "tamanhosDeFonte": 11,
+   "raios": 11,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 24,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/patrimonio",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Inventário",
+   "tamanhosDeFonte": 12,
+   "raios": 11,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 9,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/patrimonio",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Inventário",
+   "tamanhosDeFonte": 12,
+   "raios": 11,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 24,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/patrimonio/etiquetas",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Patrimônio",
+   "tamanhosDeFonte": 11,
+   "raios": 11,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/patrimonio/etiquetas",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Patrimônio",
+   "tamanhosDeFonte": 12,
+   "raios": 10,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/patrimonio/etiquetas",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Patrimônio",
+   "tamanhosDeFonte": 12,
+   "raios": 10,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/patrimonio/novo",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Adicionar bem",
+   "tamanhosDeFonte": 13,
+   "raios": 9,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 18,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/patrimonio/novo",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Adicionar bem",
+   "tamanhosDeFonte": 14,
+   "raios": 9,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/patrimonio/novo",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Adicionar bem",
+   "tamanhosDeFonte": 14,
+   "raios": 9,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 21,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Carteira de projetos",
+   "tamanhosDeFonte": 13,
+   "raios": 11,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 18,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Carteira de projetos",
+   "tamanhosDeFonte": 14,
+   "raios": 11,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 4,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Carteira de projetos",
+   "tamanhosDeFonte": 14,
+   "raios": 11,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 18,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos/alocacao",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Pessoas e trabalhos",
+   "tamanhosDeFonte": 11,
+   "raios": 11,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 18,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos/alocacao",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Pessoas e trabalhos",
+   "tamanhosDeFonte": 12,
+   "raios": 11,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 4,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos/alocacao",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Pessoas e trabalhos",
+   "tamanhosDeFonte": 12,
+   "raios": 11,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 18,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos/novo",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Carteira de projetos",
+   "tamanhosDeFonte": 16,
+   "raios": 13,
+   "estilosEmbutidos": 14,
+   "alvosPequenos": 5,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 22,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos/novo",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Carteira de projetos",
+   "tamanhosDeFonte": 17,
+   "raios": 13,
+   "estilosEmbutidos": 14,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 4,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos/novo",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Carteira de projetos",
+   "tamanhosDeFonte": 17,
+   "raios": 13,
+   "estilosEmbutidos": 14,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 24,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos/trabalhos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Trabalhos",
+   "tamanhosDeFonte": 11,
+   "raios": 11,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos/trabalhos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Trabalhos",
+   "tamanhosDeFonte": 12,
+   "raios": 11,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 2,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/projetos/trabalhos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Trabalhos",
+   "tamanhosDeFonte": 12,
+   "raios": 11,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/selecao",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 15,
+   "raios": 11,
+   "estilosEmbutidos": 16,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 20,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/selecao",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 15,
+   "raios": 10,
+   "estilosEmbutidos": 16,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/selecao",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 15,
+   "raios": 10,
+   "estilosEmbutidos": 16,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 20,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/selecao/agenda",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 8,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 15,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/selecao/agenda",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 8,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/selecao/agenda",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 8,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 15,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/selecao/avaliacao",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/selecao/avaliacao",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 14,
+   "raios": 11,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/selecao/avaliacao",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 14,
+   "raios": 11,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/selecao/candidatos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 7,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 30,
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/selecao/candidatos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 6,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/selecao/candidatos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Processo seletivo",
+   "tamanhosDeFonte": 14,
+   "raios": 10,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 6,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 30,
+    "meta-viewport": 1,
+    "select-name": 1
+   }
+  },
+  {
+   "rota": "/servicos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Pedidos e documentos",
+   "tamanhosDeFonte": 15,
+   "raios": 9,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 34,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Pedidos e documentos",
+   "tamanhosDeFonte": 15,
+   "raios": 8,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Pedidos e documentos",
+   "tamanhosDeFonte": 15,
+   "raios": 8,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 34,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/afastamento",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": null,
+   "tamanhosDeFonte": 11,
+   "raios": 9,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 3,
+   "excessoLateral": 9,
+   "a11y": {
+    "color-contrast": 14,
+    "label": 2,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/afastamento",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": null,
+   "tamanhosDeFonte": 12,
+   "raios": 9,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "label": 2,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/afastamento",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": null,
+   "tamanhosDeFonte": 12,
+   "raios": 9,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "label": 2,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/aproveitamento",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Aproveitamento de AACC",
+   "tamanhosDeFonte": 16,
+   "raios": 11,
+   "estilosEmbutidos": 8,
+   "alvosPequenos": 16,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 27,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/aproveitamento",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Aproveitamento de AACC",
+   "tamanhosDeFonte": 16,
+   "raios": 11,
+   "estilosEmbutidos": 8,
+   "alvosPequenos": 15,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 2,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/aproveitamento",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Aproveitamento de AACC",
+   "tamanhosDeFonte": 16,
+   "raios": 11,
+   "estilosEmbutidos": 8,
+   "alvosPequenos": 15,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 27,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/cofre",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Cofre de senhas",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 7,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 31,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/cofre",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Cofre de senhas",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 8,
+   "excessoLateral": 0,
+   "a11y": {
+    "link-in-text-block": 2,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/cofre",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Cofre de senhas",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 8,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 31,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/declaracao",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Declaração de vínculo",
+   "tamanhosDeFonte": 16,
+   "raios": 12,
+   "estilosEmbutidos": 11,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 30,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/declaracao",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Declaração de vínculo",
+   "tamanhosDeFonte": 16,
+   "raios": 12,
+   "estilosEmbutidos": 11,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/declaracao",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Declaração de vínculo",
+   "tamanhosDeFonte": 16,
+   "raios": 12,
+   "estilosEmbutidos": 11,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 36,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/eventos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Eventos e participações",
+   "tamanhosDeFonte": 15,
+   "raios": 13,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 20,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/eventos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Eventos e participações",
+   "tamanhosDeFonte": 15,
+   "raios": 13,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/eventos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Eventos e participações",
+   "tamanhosDeFonte": 15,
+   "raios": 13,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 20,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/ouvidoria",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": null,
+   "tamanhosDeFonte": 11,
+   "raios": 10,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 15,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/ouvidoria",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": null,
+   "tamanhosDeFonte": 12,
+   "raios": 10,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/ouvidoria",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": null,
+   "tamanhosDeFonte": 12,
+   "raios": 10,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 15,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/pedidos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Meus pedidos",
+   "tamanhosDeFonte": 12,
+   "raios": 8,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/pedidos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Meus pedidos",
+   "tamanhosDeFonte": 13,
+   "raios": 7,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/pedidos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Meus pedidos",
+   "tamanhosDeFonte": 13,
+   "raios": 7,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/recadastro",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Recadastro",
+   "tamanhosDeFonte": 11,
+   "raios": 9,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/recadastro",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Recadastro",
+   "tamanhosDeFonte": 12,
+   "raios": 9,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/servicos/recadastro",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Recadastro",
+   "tamanhosDeFonte": 12,
+   "raios": 9,
+   "estilosEmbutidos": 4,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Quadro de publicações",
+   "tamanhosDeFonte": 13,
+   "raios": 12,
+   "estilosEmbutidos": 29,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 24,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Quadro de publicações",
+   "tamanhosDeFonte": 13,
+   "raios": 12,
+   "estilosEmbutidos": 30,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 10,
+    "meta-viewport": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  {
+   "rota": "/studio",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Quadro de publicações",
+   "tamanhosDeFonte": 13,
+   "raios": 12,
+   "estilosEmbutidos": 30,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 24,
+    "meta-viewport": 1,
+    "scrollable-region-focusable": 1
+   }
+  },
+  {
+   "rota": "/studio/calendario",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Calendário",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 22,
+   "alvosPequenos": 9,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 26,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio/calendario",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Calendário",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 22,
+   "alvosPequenos": 7,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 6,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio/calendario",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Calendário",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 22,
+   "alvosPequenos": 7,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 26,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio/criar",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": null,
+   "tamanhosDeFonte": 13,
+   "raios": 12,
+   "estilosEmbutidos": 56,
+   "alvosPequenos": 10,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 44,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio/criar",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": null,
+   "tamanhosDeFonte": 13,
+   "raios": 12,
+   "estilosEmbutidos": 54,
+   "alvosPequenos": 9,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio/criar",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": null,
+   "tamanhosDeFonte": 13,
+   "raios": 12,
+   "estilosEmbutidos": 56,
+   "alvosPequenos": 9,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 42,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio/ideias",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Ideias",
+   "tamanhosDeFonte": 14,
+   "raios": 13,
+   "estilosEmbutidos": 26,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio/ideias",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Ideias",
+   "tamanhosDeFonte": 14,
+   "raios": 13,
+   "estilosEmbutidos": 26,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio/ideias",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Ideias",
+   "tamanhosDeFonte": 14,
+   "raios": 13,
+   "estilosEmbutidos": 26,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio/modelos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Modelos",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 57,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 38,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio/modelos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Modelos",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 57,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/studio/modelos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Modelos",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 57,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 38,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Para você",
+   "tamanhosDeFonte": 16,
+   "raios": 13,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 19,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Para você",
+   "tamanhosDeFonte": 16,
+   "raios": 12,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Para você",
+   "tamanhosDeFonte": 16,
+   "raios": 12,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 19,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos/certificados",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Meus certificados",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos/certificados",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Meus certificados",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos/certificados",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Meus certificados",
+   "tamanhosDeFonte": 14,
+   "raios": 12,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos/config",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Configurações",
+   "tamanhosDeFonte": 12,
+   "raios": 10,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 26,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos/config",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Configurações",
+   "tamanhosDeFonte": 12,
+   "raios": 9,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 3,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos/config",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Configurações",
+   "tamanhosDeFonte": 12,
+   "raios": 9,
+   "estilosEmbutidos": 7,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 27,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos/todos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Todos os treinamentos",
+   "tamanhosDeFonte": 13,
+   "raios": 13,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 19,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos/todos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Todos os treinamentos",
+   "tamanhosDeFonte": 13,
+   "raios": 13,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/treinamentos/todos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Todos os treinamentos",
+   "tamanhosDeFonte": 13,
+   "raios": 13,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 19,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/versoes",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Notas de versão",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 6,
+   "alvosPequenos": 13,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 19,
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/versoes",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Notas de versão",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 6,
+   "alvosPequenos": 13,
+   "excessoLateral": 0,
+   "a11y": {
+    "meta-viewport": 1
+   }
+  },
+  {
+   "rota": "/versoes",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Notas de versão",
+   "tamanhosDeFonte": 15,
+   "raios": 12,
+   "estilosEmbutidos": 6,
+   "alvosPequenos": 13,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 19,
+    "meta-viewport": 1
+   }
+  }
+ ]
+}

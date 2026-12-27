@@ -1,0 +1,10 @@
+{
+  "name": "nro-inventario",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0"
+  }
+}

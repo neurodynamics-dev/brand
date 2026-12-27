@@ -1,0 +1,4 @@
+/* Só o que é deste sistema, sempre na camada telas. Cor, letra, canto e bloco vêm da biblioteca. */
+@layer telas{
+.topo-fim{margin-left:auto}
+}

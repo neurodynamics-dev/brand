@@ -1,0 +1,8 @@
+/* TOPO · a barra de cima do celular some ao descer (blocos/topo.js) */
+:root{--topo:var(--alto)}
+@media (max-width:900px){
+  .n-topo{transition:transform var(--medio) var(--curva)}
+  :root.topo-oculto{--topo:0px}
+  :root.topo-oculto .n-topo{transform:translateY(calc(-100% - 12px))}
+}
+@media (prefers-reduced-motion:reduce){.n-topo{transition:none}}

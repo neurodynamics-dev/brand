@@ -1,0 +1,32 @@
+/* ---------- ONDA (UI.onda), ANEL (UI.anel, UI.relogio), PONTOS (UI.pontos) e DIAS (UI.proximosDias) ---------- */
+@layer blocos{
+:has(>.n-onda:not(.faixa)){position:relative;isolation:isolate;overflow:hidden}
+.n-onda{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none}
+/* a faixa: a conta em cima, o véu embaixo */
+.n-onda-f0{margin-top:var(--e3)}.n-onda-f0 p{display:flex;justify-content:space-between;gap:12px;margin:0 0 6px;font-size:var(--t-menor);color:var(--tinta-2);line-height:1.35}
+.n-onda-f0 b{font-weight:500;color:var(--tinta);font-variant-numeric:tabular-nums;white-space:nowrap}
+.n-onda.faixa{position:relative;z-index:0;height:42px;border-radius:var(--raio)}
+/* o anel */
+.n-anel{position:relative;flex:none;width:var(--anel,116px);aspect-ratio:1;display:grid;place-items:center;text-align:center}
+.n-anel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.n-anel>div{position:relative;font-family:var(--f-titulo);font-size:calc(var(--anel,116px)*.18);letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.n-anel>div small{display:block;margin-top:2px;font-family:var(--f-texto);font-size:var(--t-nota);letter-spacing:0;color:var(--tinta-2)}
+.n-anel .rs path{stroke:var(--risca);stroke-width:.7;opacity:.55}.n-anel .rs .f{stroke:var(--tinta-3);opacity:.9;stroke-width:.9}
+.n-anel .t{fill:none;stroke:var(--toque-2);stroke-width:3}
+.n-anel .a{fill:none;stroke:var(--tc,var(--acento));stroke-width:4.6;opacity:var(--k,1)}.n-anel .a.ini{stroke-linecap:round}
+.n-anel .a.ido{opacity:calc(var(--k,1)*.34)}.n-anel .a.vivo{stroke:var(--destaque-linha,var(--acento))}
+.n-anel .h{fill:var(--superficie-ponta,var(--tinta));stroke:var(--superficie);stroke-width:1.1}.n-anel .h2{fill:var(--tc,var(--acento));opacity:.30}.n-anel .h3{fill:var(--tc,var(--acento));opacity:.12}
+.luz .n-anel{--destaque-linha:var(--synapse)}.luz .n-anel .a{stroke:#93E8DB}.luz .n-anel .a.vivo{stroke:var(--synapse)}.luz .n-anel .h{stroke:none;fill:#fff}.luz .n-anel :is(.h2,.h3){fill:#93E8DB}
+/* cada ponto é uma coisa */
+.n-pontos{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end}
+.n-pontos span{display:grid;grid-template-rows:repeat(3,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:5px}
+.n-pontos i{border-radius:4px;background:var(--tc,var(--acento))}
+.n-pontos .vazado i{background:none;box-shadow:inset 0 0 0 1.5px var(--tc,var(--neutro))}
+.n-pontos-vale{display:block;margin-top:4px;color:var(--tinta-3)}
+/* os próximos dias */
+.n-dias{display:flex;align-items:flex-end;gap:4px;height:34px}
+.n-dias i{flex:1;max-width:22px;height:42%;border-radius:3px;background:var(--toque-2)}
+.n-dias .hoje{height:62%;box-shadow:0 0 0 1.5px var(--superficie),0 0 0 3px var(--linha-campo)}
+.n-dias .on{height:78%;background:var(--tc,var(--acento))}.n-dias .on.mais{height:100%}
+.n-dias .tarde{height:100%;background:var(--erro);margin-right:3px}
+}

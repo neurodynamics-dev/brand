@@ -1,0 +1,173 @@
+/* Quadro: etapas lado a lado, em faixas ou em lista. O uso está em quadro.js.
+   O quadro é uma superfície; a coluna é um recorte dela; o cartão é a folha
+   que se pega. A coluna tem a altura do que há nela: vazia, encolhe até o
+   nome; recolhida, mostra só a contagem. */
+@layer blocos{
+.n-kan{--n-kan-fundo:var(--miolo);--n-kan-folha:var(--folha);--n-kan-larga:208px;--n-kan-fina:156px;background:var(--superficie);border-radius:var(--raio-g);padding:var(--dentro);min-width:0;margin:0 0 var(--vao)}
+.n-kan.solto{background:none;padding:0;border-radius:0;margin:0}
+:root[data-tema="escuro"] .n-kan:not(.solto){box-shadow:inset 0 0 0 1px var(--linha)}
+/* no escuro, a coluna afunda e o cartão sobe */
+:root[data-tema="escuro"] .n-kan{--n-kan-fundo:color-mix(in srgb,var(--fundo) 62%,var(--superficie));--n-kan-folha:var(--miolo)}
+
+/* ---------- a barra ---------- */
+.n-kan-barra{display:flex;align-items:flex-start;gap:8px;margin-bottom:var(--e4)}
+.n-kan-barra>*{min-height:42px}
+.n-kan-barra .n-busca{flex:0 1 200px}
+.n-kan-filtros{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.n-kan-filtra{display:none}
+.n-kan-modos{display:flex;align-items:center;gap:8px;margin-left:auto}
+.n-kan-modos .n-recorte button{padding-inline:11px}.n-kan-modos .n-recorte svg{width:18px;height:18px}
+.n-kan-atalho{min-height:var(--alvo);border-radius:var(--raio)}
+.n-kan-atalho span{font-variant-numeric:tabular-nums;font-weight:600}
+.n-kan-atalho.erro:not([aria-pressed="true"]) span{color:var(--erro)}.n-kan-atalho.atencao:not([aria-pressed="true"]) span{color:var(--atencao)}
+
+/* ---------- as colunas ---------- */
+.n-kan-etapas,.n-kan-cria{display:none}
+.n-kan-grade{display:grid;grid-template-columns:var(--n-kan-cols);gap:8px;align-items:start;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.n-kan-col{position:relative;min-width:0;padding:6px;border-radius:var(--raio-m);background:var(--n-kan-fundo);transition:background var(--rapido),box-shadow var(--rapido)}
+.n-kan-cab{display:flex;align-items:center;gap:2px;min-height:34px;padding-left:8px}
+.n-kan-cab h3{flex:1;display:flex;align-items:center;gap:7px;min-width:0;margin:0;font-family:var(--f-texto);font-size:var(--t-menor);font-weight:550;letter-spacing:0;line-height:1.3;color:var(--tinta)}
+.n-kan-cab h3>span:first-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n-kan-marca{width:15px;height:15px;flex:none;color:var(--tinta-3)}
+.n-kan-marca.info{color:var(--info)}.n-kan-marca.atencao{color:var(--atencao)}.n-kan-marca.ok{color:var(--ok)}.n-kan-marca.erro{color:var(--erro)}
+.n-kan-n{font-size:var(--t-menor);font-weight:450;color:var(--tinta-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.n-kan-n.passou{color:var(--atencao);font-weight:600}
+.n-kan-limite{padding:0 8px 6px;font-size:var(--t-nota);color:var(--atencao)}
+.n-kan-col.vazia .n-kan-cab h3>span:first-of-type{color:var(--tinta-3);font-weight:450}
+.n-kan-col.vazia{background:color-mix(in srgb,var(--n-kan-fundo) 55%,transparent)}
+.n-kan-cartoes{position:relative;display:flex;flex-direction:column;gap:6px;min-height:0;max-height:max(360px,calc(100dvh - 330px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border-radius:var(--raio)}
+.n-kan-cab+.n-kan-cartoes:not(:empty),.n-kan-limite+.n-kan-cartoes{margin-top:2px}
+.n-kan-col.fechada .n-kan-cartoes>li{display:none}
+.n-kan-col.fechada.alvo .n-kan-cartoes>li:is(.vaga,.na-mao){display:flex}
+.n-kan-col>[data-n-mais],.n-kan-grupo>[data-n-mais]{width:100%;margin-top:6px}
+
+/* ---------- o cartão ---------- */
+.n-kan-cartao{position:relative;display:flex;flex-direction:column;gap:7px;padding:11px 12px 11px 13px;border-radius:var(--raio);background:var(--n-kan-folha);box-shadow:inset 0 0 0 1px var(--linha);font-size:var(--t-base);line-height:1.35;flex:none;transition:box-shadow var(--rapido),background var(--rapido)}
+.n-kan-cartao:hover{box-shadow:inset 0 0 0 1px var(--linha-2)}
+.n-kan-cartao.move{cursor:grab;-webkit-touch-callout:none}
+.n-kan-cartao.move .n-cobre{cursor:grab;user-select:none;-webkit-user-select:none}
+.n-kan-tit{display:block;color:var(--tinta);font:inherit;font-weight:500;text-align:left;overflow-wrap:anywhere}
+.n-kan-tit::after{content:'';position:absolute;inset:0;border-radius:var(--raio)}
+.n-kan-tit:focus-visible{outline:none}.n-kan-tit:focus-visible::after{outline:2px solid var(--acento);outline-offset:-2px}
+.n-kan-cartao.apagado .n-kan-tit{font-weight:400;color:var(--tinta-2)}
+.n-kan-topo{display:flex;align-items:center;gap:4px 8px;min-height:18px;padding-right:26px;font-size:var(--t-nota);color:var(--tinta-3)}
+.n-kan-topo .n-cod{font-size:var(--t-nota);white-space:nowrap}
+.n-kan-de{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n-kan-nivel{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-nota);font-weight:550;white-space:nowrap;color:var(--tinta-2)}
+.n-kan-nivel svg{width:13px;height:13px}
+.n-kan-nivel.erro{color:var(--erro)}.n-kan-nivel.atencao{color:var(--atencao)}
+/* o que trava aparece na margem, como o compromisso na agenda */
+.n-kan-cartao.trava{box-shadow:inset 3px 0 0 var(--atencao),inset 0 0 0 1px var(--linha)}
+.n-kan-alerta{display:flex;align-items:flex-start;gap:6px;font-size:var(--t-menor);line-height:1.35;color:var(--atencao)}
+.n-kan-alerta svg{width:15px;height:15px;margin-top:1px;flex:none}
+.n-kan-ets{display:flex;flex-wrap:wrap;gap:4px}
+.n-kan-et{position:relative;max-width:100%;padding:1px 7px;border-radius:var(--raio-p);background:var(--tf,var(--toque-2));color:var(--tt,var(--tinta-2));font-size:var(--t-nota);font-weight:500;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n-kan-et[data-dica]{z-index:1}
+.n-kan-pe{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;min-height:24px}
+.n-kan-pe .n-retrato{--tam:24px}
+.n-kan-meta{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-left:auto;font-size:var(--t-nota);color:var(--tinta-3);font-variant-numeric:tabular-nums}
+.n-kan-sinal{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px}
+.n-kan-sinal svg{width:14px;height:14px}
+.n-kan-prazo{font-size:var(--t-nota);white-space:nowrap}
+.n-kan-prazo.erro{color:var(--erro);font-weight:550}.n-kan-prazo.atencao{color:var(--atencao);font-weight:550}
+.n-kan-menu{position:absolute;top:5px;right:5px;z-index:2;opacity:0;background:var(--n-kan-folha)}
+.n-kan-cartao:hover .n-kan-menu,.n-kan-menu:focus-visible,.n-kan-menu[aria-expanded="true"]{opacity:1}
+@media (hover:none){.n-kan-menu{opacity:1}}
+@media (pointer:coarse){.n-kan-menu{width:44px!important;height:44px!important;top:0;right:0;background:none}}
+
+/* compacta: o código, o título numa linha e o pé; o resto fica na lista */
+.n-kan.compacta .n-kan-cartao{gap:3px;padding:7px 10px 8px 11px}
+.n-kan.compacta .n-kan-cartao .n-kan-tit{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:20px}
+.n-kan.compacta .n-kan-cartao :is(.n-kan-ets,.n-kan-sinal){display:none}
+.n-kan.compacta .n-kan-pe .n-retrato{--tam:20px}
+.n-kan.compacta .n-kan-alerta{font-size:var(--t-nota)}
+
+/* ---------- na mão ---------- */
+.n-kan-voa{position:fixed;z-index:500;margin:0;pointer-events:none;box-shadow:var(--sombra);background:var(--camada);cursor:grabbing;list-style:none}
+.n-kan-voa .n-kan-menu{display:none}
+.n-kan.arrastando,.n-kan.arrastando *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.n-kan.arrastando .n-kan-grade{scroll-snap-type:none}
+.n-kan-cartao.vaga{box-shadow:none;background:repeating-linear-gradient(115deg,var(--risca) 0 1.5px,transparent 1.5px 6px)} /* auditar: ok, a hachura: o lugar reservado, ainda não aconteceu */
+.n-kan-cartao.vaga>*{visibility:hidden}
+.n-kan-col.alvo{background:var(--acento-fundo);box-shadow:inset 0 0 0 1.5px var(--acento)}
+.n-kan-col.nega{opacity:.5}
+.n-kan-cartao.na-mao{box-shadow:0 0 0 2px var(--acento),var(--sombra);z-index:3}
+.n-kan.pegou .n-kan-cartoes{overflow:visible;max-height:none}
+@media (prefers-reduced-motion:no-preference){.n-kan-cartao.novo,.n-kan-linha.novo{animation:n-kan-chega 1.4s var(--curva)}}
+@keyframes n-kan-chega{from{background:var(--acento-fundo)}40%{background:var(--acento-fundo)}}
+
+/* ---------- criar em uma linha ---------- */
+.n-kan-compor{display:flex;flex-direction:column;gap:8px;margin:2px 0 6px;padding:10px;border-radius:var(--raio);background:var(--n-kan-folha);box-shadow:inset 0 0 0 2px var(--acento)}
+.n-kan-compor textarea{min-height:0;padding:0 2px;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;resize:none;overflow:hidden;font-weight:500;line-height:1.4}
+.n-kan-previa{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:var(--t-nota);color:var(--tinta-3)}
+.n-kan-previa:empty{display:none}
+.n-kan-compor .n-bic{margin-left:auto}
+.n-kan-compor-solto{max-width:560px;margin-bottom:var(--e3)}
+
+/* ---------- em faixas: um grupo por linha ---------- */
+.n-kan-faixas{overflow-x:auto;scrollbar-width:thin}
+.n-kan-faixas .n-kan-grade{overflow:visible;grid-template-columns:var(--n-kan-cols)}
+.n-kan-faixas .n-kan-cartoes{max-height:none;overflow:visible}
+.n-kan-cabs{margin-bottom:4px}.n-kan-cabs .n-kan-col{padding-block:0}
+.n-kan-faixa{padding:var(--e3) 0}
+.n-kan-faixa+.n-kan-faixa{border-top:1px solid var(--linha)}
+.n-kan-faixa>header,.n-kan-grupo>header{display:flex;align-items:center;gap:8px;min-height:32px;margin-bottom:6px;font-size:var(--t-base)}
+:is(.n-kan-faixa,.n-kan-grupo)>header b{display:inline-flex;align-items:center;gap:8px;font-weight:550}
+.n-kan-faixa .n-kan-col{padding:0;background:none;min-height:36px}
+.n-kan-faixa .n-kan-col.vazia{background:none}
+.n-kan-faixa .n-kan-cartao{background:var(--miolo);box-shadow:none}
+.n-kan-faixa .n-kan-cartao.trava{box-shadow:inset 3px 0 0 var(--atencao)}
+:is(.n-kan.arrastando,.n-kan.pegou) .n-kan-faixa .n-kan-col:not(.alvo){background:color-mix(in srgb,var(--miolo) 55%,transparent)}
+.n-kan-faixa .n-kan-col.alvo{background:var(--acento-fundo)}
+.n-kan-guardados{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:var(--raio);background:var(--miolo);font-size:var(--t-menor);color:var(--tinta-3)}
+.n-kan-guardados:hover{color:var(--tinta);background:var(--toque-2)}
+
+/* ---------- em lista ---------- */
+.n-kan-grupo+.n-kan-grupo{margin-top:var(--e4)}
+.n-kan-grupo>header{margin:0;padding:0 12px;border-radius:var(--raio);background:var(--miolo)}
+.n-kan-linha{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto minmax(56px,auto);align-items:center;gap:2px 10px;min-height:54px;padding:7px 12px 7px 7px;border-radius:var(--raio)}
+.n-kan-linha+.n-kan-linha::before{content:'';position:absolute;top:0;left:47px;right:12px;border-top:1px solid var(--linha)}
+.n-kan-linha:hover{background:var(--toque)}
+.n-kan-linha>:is(.n-bic,.n-kan-est){position:relative;z-index:1}
+.n-kan-est{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px}
+.n-kan :is(.n-kan-cab,.n-kan-linha) .n-bic{width:32px;height:32px}
+.n-kan-linha .n-kan-marca{width:17px;height:17px}
+.n-kan-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.n-kan-sub{display:flex;flex-wrap:wrap;gap:0 10px;font-size:var(--t-menor);color:var(--tinta-3)}
+.n-kan-sub .atencao{color:var(--atencao)}
+.n-kan-fim{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 14px;font-size:var(--t-nota);color:var(--tinta-3)}
+.n-kan-fim .n-kan-prazo{min-width:88px;text-align:right;font-size:var(--t-menor)}
+.n-kan-quem{display:flex;justify-content:flex-end}
+.n-kan.compacta .n-kan-linha{min-height:42px;padding-block:3px}
+.n-kan.compacta .n-kan-tx{flex-direction:row;align-items:baseline;gap:10px}
+.n-kan.compacta .n-kan-tx .n-kan-tit{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n-kan.compacta .n-kan-sub{flex:none;flex-wrap:nowrap}
+.n-kan.compacta .n-kan-sub>:not(.n-cod){display:none}
+
+.n-kan-esq{display:block;height:84px;border-radius:var(--raio);margin-top:6px}
+.n-kan-esq-t{display:block;width:46%;height:14px;margin:8px 8px 12px}
+
+/* ---------- celular: uma coluna por vez ---------- */
+@media (max-width:760px){
+  .n-kan{padding:12px 0}.n-kan-barra,.n-kan-lista,.n-kan [data-n-corpo]>:is(.n-vazio,.n-nota,.n-kan-compor-solto){margin-inline:12px}
+  .n-kan-barra{flex-wrap:wrap;align-items:center;margin-bottom:8px}.n-kan-barra .n-busca{flex:1 1 0}
+  .n-kan-filtra{display:inline-flex}:is(.n-kan-filtra,.n-kan-modos>.btn)>span:not(.n-kan-n){display:none}.n-kan-modos .n-recorte{display:none}
+  .n-kan-filtros{display:none;order:5;flex:1 1 100%}.n-kan-filtros.aberta{display:flex}
+  .n-kan-filtros .n-filtro{flex:1 1 40%}.n-kan-filtros .n-filtro select{max-width:none;flex:1}
+  .n-kan-modos{margin:0}
+  .n-kan-etapas{display:flex;gap:2px;margin:0 0 8px;padding:0 12px;overflow-x:auto;scrollbar-width:none;position:relative}
+  .n-kan-etapas button{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;padding:0 13px;border-radius:var(--raio);font-size:var(--t-base);color:var(--tinta-3);transition:background var(--rapido),color var(--rapido)}
+  .n-kan-etapas button[aria-pressed="true"]{background:var(--acento-fundo);color:var(--acento);font-weight:550}
+  .n-kan-etapas button[aria-pressed="true"] .n-kan-n{color:inherit}
+  .n-kan-grade:not(.n-kan-cabs){display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 12px 2px;scroll-padding:0 12px;align-items:stretch;min-height:42dvh}
+  .n-kan-grade>.n-kan-col{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+  .n-kan-col.vazia{background:none;box-shadow:inset 0 0 0 1px var(--linha)}
+  .n-kan-cartoes{max-height:none;overflow:visible}
+  .n-kan-col[data-col]>.n-kan-cab{display:none}.n-kan-col>.n-kan-limite{padding:6px 8px 8px}
+  .n-kan-cria{display:flex;width:100%;margin-top:6px;background:none;box-shadow:none;color:var(--acento)}.n-kan-grade:not(.n-kan-cabs)>.n-kan-col{padding:8px}
+  .n-kan-linha{grid-template-columns:44px minmax(0,1fr) auto;padding:8px 10px 8px 0}
+  .n-kan-linha+.n-kan-linha::before{left:54px}
+  .n-kan-fim{grid-column:2;grid-row:2;justify-content:flex-start}.n-kan-fim:empty{display:none}.n-kan-fim .n-kan-prazo{min-width:0}.n-kan-fim .n-kan-ets{display:none}
+  .n-kan-quem{grid-column:3;grid-row:1/3}
+}
+}

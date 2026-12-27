@@ -1,0 +1,15 @@
+/* ---------- o caminho de pé ----------
+   As mesmas etapas, uma embaixo da outra: para a lateral, a folha e o
+   painel estreito. UI.caminho(etapas, rotulo, { dePe:true }).
+   Etapa sem situação é a etapa em si, num fluxo que ninguém percorre
+   agora: nem cumprida, nem à espera. */
+@layer padroes{
+.n-caminho.de-pe{grid-auto-flow:row;grid-auto-columns:auto;gap:6px}
+.n-caminho.de-pe>li{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);align-items:center;gap:12px}
+.n-caminho.de-pe .n-etapa-d{padding:0}
+.n-caminho.de-pe .n-etapa b{white-space:normal;line-height:1.25}
+/* o modelo: só o contorno, sem o cheio de quem já passou nem a hachura de quem falta */
+.n-caminho>li:is(:not([class]),[class=""]) .n-etapa{background:none;box-shadow:inset 0 0 0 1px var(--linha-2)}
+/* na luz, o nome da etapa que falta precisa de chão sob a hachura */
+.luz .n-caminho>li.falta .n-etapa b{background:var(--fundo)}
+}

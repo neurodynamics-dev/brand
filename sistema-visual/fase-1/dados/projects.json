@@ -1,0 +1,909 @@
+{
+ "app": "projects",
+ "capturas": 48,
+ "total": {
+  "fonte": {
+   "12.5px": 1212,
+   "13.5px": 891,
+   "10.5px": 779,
+   "11px": 723,
+   "10px": 651,
+   "11.5px": 434,
+   "13px": 405,
+   "9.5px": 340,
+   "9px": 252,
+   "12px": 250,
+   "15px": 123,
+   "10.75px": 51,
+   "30px": 51,
+   "12.15px": 36,
+   "42px": 32,
+   "26px": 28,
+   "11.18px": 27,
+   "22px": 24,
+   "24px": 21,
+   "25px": 12,
+   "16px": 12,
+   "14px": 9,
+   "11.61px": 3
+  },
+  "familiaTipo": {
+   "Instrument Sans": 2488,
+   "Archivo": 2061,
+   "IBM Plex Mono": 1814,
+   "monospace": 3
+  },
+  "peso": {
+   "400": 3376,
+   "500": 761,
+   "600": 2010,
+   "700": 219
+  },
+  "raio": {
+   "4px": 616,
+   "6px": 444,
+   "10px": 429,
+   "50%": 405,
+   "5px": 396,
+   "9px": 330,
+   "14px": 213,
+   "8px": 185,
+   "7px": 144,
+   "12px": 129,
+   "11px": 128,
+   "3px": 75,
+   "13px": 27,
+   "2px": 6,
+   "1px": 3
+  },
+  "sombra": {
+   "rgb(11, 18, 16) 0px 0px 0px 2px": 40,
+   "rgba(255, 255, 255, 0.05) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.45) 0px 1px 1px 0px, rgba(0, 0, 0, 0.6) 0px 5px 12px -6px": 28,
+   "rgb(255, 255, 255) 0px 0px 0px 2px": 20,
+   "rgba(232, 237, 235, 0.16) 0px 0px 0px 1px": 16,
+   "rgba(29, 29, 31, 0.05) 0px 1px 0px 0px inset, rgba(24, 40, 34, 0.118) 0px 1px 1px 0px, rgba(24, 40, 34, 0.157) 0px 5px 12px -6px": 14,
+   "rgb(255, 45, 32) 0px 0px 0px 2px inset": 8,
+   "rgba(29, 29, 31, 0.16) 0px 0px 0px 1px": 8,
+   "rgb(92, 10, 5) 0px 0px 0px 2px inset": 4
+  }
+ },
+ "formas": {
+  "botao": {
+   "h32 · r9px · Archivo 12px/600": 35
+  },
+  "botaoDeIcone": {
+   "h26 · r5px": 58,
+   "h32 · r6px": 12
+  },
+  "botaoSemClasse": {
+   "h26 · r7px · Instrument Sans 13.3333px/400": 48,
+   "h36 · r6px · IBM Plex Mono 12.5px/600": 25,
+   "h28 · r6px · Instrument Sans 13.3333px/400": 20,
+   "h32 · r8px · Instrument Sans 13.3333px/400": 16,
+   "h38 · r10px · Archivo 13.5px/500": 16,
+   "h24 · r6px · Archivo 11px/600 CX": 10,
+   "h33 · r11px · Instrument Sans 12px/400": 5,
+   "h84 · r14px · Instrument Sans 13.3333px/400": 4,
+   "h18 · r4px · Instrument Sans 13.3333px/400": 3
+  },
+  "campo": {
+   "h30 · r8px · IBM Plex Mono 12.5px/400": 14,
+   "h45 · r11px · Instrument Sans 15px/400": 8,
+   "h47 · r11px · Instrument Sans 15px/400": 6,
+   "h36 · r11px · Instrument Sans 13.5px/400": 4
+  },
+  "areaDeTexto": {
+   "r0px · Instrument Sans 13.5px/400": 2
+  },
+  "select": {
+   "h35 · r9px · Instrument Sans 12.5px/400": 4,
+   "h45 · r11px · Instrument Sans 15px/400": 4,
+   "h43 · r11px · Instrument Sans 15px/400": 1,
+   "h30 · r11px · Instrument Sans 12px/400": 1
+  },
+  "marcador": {
+   "h15 · r0px": 14,
+   "h16 · r0px": 12
+  },
+  "secoes": {
+   "h33 · r9px · Instrument Sans 13px/400": 62,
+   "h33 · r9px · Instrument Sans 13px/600": 9
+  },
+  "abas": {
+   "h44 · r0px · Archivo 13.5px/600": 3
+  },
+  "segmentado": {
+   "h26 · r0px · Instrument Sans 11.5px/600": 35,
+   "h22 · r0px · Instrument Sans 11.5px/600": 4
+  },
+  "chip": {
+   "h26 · r6px · Instrument Sans 12.5px/500": 11,
+   "h26 · r6px · Instrument Sans 12.5px/600": 11
+  },
+  "pill": {
+   "h25 · r5px · Archivo 10px/600 CX": 51
+  },
+  "codigo": {
+   "IBM Plex Mono 10px/400": 14,
+   "IBM Plex Mono 12.15px/400": 12,
+   "IBM Plex Mono 10.75px/600": 10,
+   "IBM Plex Mono 11.18px/400": 9,
+   "IBM Plex Mono 10.75px/400": 6,
+   "IBM Plex Mono 10.75px/500": 1,
+   "IBM Plex Mono 11.61px/400": 1
+  },
+  "contador": {
+   "h18 · r6px": 16
+  },
+  "avatar": {},
+  "cartao": {
+   "r14px · rgb(11, 18, 16)": 35,
+   "r14px · rgba(255, 255, 255, 0.03)": 21,
+   "r12px · rgba(0, 0, 0, 0)": 14
+  },
+  "aviso": {
+   "r14px · color(srgb 0 0.784314 1 / 0.07)": 1
+  },
+  "vazio": {},
+  "titulo": {
+   "Archivo 15px/600": 32,
+   "Archivo 13.5px/600": 5,
+   "Archivo 10.5px/600 CX": 4,
+   "Archivo 14px/600": 2,
+   "Archivo 16px/600": 2
+  },
+  "eyebrow": {
+   "Archivo 11px/600 CX": 11
+  },
+  "rotulo": {
+   "Archivo 10px/600 CX": 35,
+   "Archivo 10.5px/600 CX": 27,
+   "Archivo 12px/600": 1
+  },
+  "cabecalhoDeTabela": {
+   "Archivo 10.5px/500 CX": 73,
+   "Archivo 9.5px/600 CX": 29,
+   "Instrument Sans 12.5px/500": 22,
+   "IBM Plex Mono 10px/400": 11,
+   "Instrument Sans 13px/400": 2,
+   "Archivo 10.5px/600 CX": 1
+  },
+  "celulaDeTabela": {
+   "Instrument Sans 12.5px/400": 195,
+   "IBM Plex Mono 11px/400": 170,
+   "IBM Plex Mono 12.5px/400": 47,
+   "Instrument Sans 12.5px/600": 35,
+   "IBM Plex Mono 10.5px/400": 26,
+   "Instrument Sans 15px/400": 25,
+   "Instrument Sans 13.5px/400": 24,
+   "IBM Plex Mono 13.5px/400": 16,
+   "IBM Plex Mono 13.5px/600": 10,
+   "IBM Plex Mono 11px/600": 1
+  },
+  "progresso": {
+   "h4 · r3px": 4
+  },
+  "itemDeMenu": {
+   "h38 · r10px · Archivo 13.5px/500": 112,
+   "h32 · r8px · Instrument Sans 13px/400": 32,
+   "h46 · r10px · Archivo 13.5px/500": 16
+  }
+ },
+ "a11y": {
+  "escuro": {
+   "color-contrast": {
+    "impacto": "serious",
+    "telas": 32,
+    "elementos": 917,
+    "cores": {
+     "#616c68": 913,
+     "#3c4441": 4
+    }
+   },
+   "aria-progressbar-name": {
+    "impacto": "serious",
+    "telas": 4,
+    "elementos": 8
+   },
+   "aria-required-parent": {
+    "impacto": "critical",
+    "telas": 2,
+    "elementos": 2
+   }
+  },
+  "claro": {
+   "color-contrast": {
+    "impacto": "serious",
+    "telas": 10,
+    "elementos": 32,
+    "cores": {
+     "#616c68": 28,
+     "#97a09c": 4
+    }
+   },
+   "aria-progressbar-name": {
+    "impacto": "serious",
+    "telas": 2,
+    "elementos": 4
+   },
+   "aria-required-parent": {
+    "impacto": "critical",
+    "telas": 1,
+    "elementos": 1
+   }
+  }
+ },
+ "telas": [
+  {
+   "rota": "/",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Carteira",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 3,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 25
+   }
+  },
+  {
+   "rota": "/",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Carteira",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 3,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 2
+   }
+  },
+  {
+   "rota": "/",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Carteira",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 3,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 36
+   }
+  },
+  {
+   "rota": "/carga",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Carga da equipe",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 13,
+   "alvosPequenos": 14,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 22
+   }
+  },
+  {
+   "rota": "/carga",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Carga da equipe",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 13,
+   "alvosPequenos": 13,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 4
+   }
+  },
+  {
+   "rota": "/carga",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Carga da equipe",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 13,
+   "alvosPequenos": 13,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 27
+   }
+  },
+  {
+   "rota": "/config",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Configuração",
+   "tamanhosDeFonte": 12,
+   "raios": 7,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 1
+   }
+  },
+  {
+   "rota": "/config",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Configuração",
+   "tamanhosDeFonte": 12,
+   "raios": 7,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {}
+  },
+  {
+   "rota": "/config",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Configuração",
+   "tamanhosDeFonte": 12,
+   "raios": 7,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 6
+   }
+  },
+  {
+   "rota": "/horas",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Minhas horas",
+   "tamanhosDeFonte": 12,
+   "raios": 8,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 3,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 9
+   }
+  },
+  {
+   "rota": "/horas",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Minhas horas",
+   "tamanhosDeFonte": 12,
+   "raios": 7,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 4
+   }
+  },
+  {
+   "rota": "/horas",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Minhas horas",
+   "tamanhosDeFonte": 12,
+   "raios": 7,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 23
+   }
+  },
+  {
+   "rota": "/minhas",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Minhas tarefas",
+   "tamanhosDeFonte": 14,
+   "raios": 8,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 8,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16
+   }
+  },
+  {
+   "rota": "/minhas",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Minhas tarefas",
+   "tamanhosDeFonte": 14,
+   "raios": 8,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 15,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 1
+   }
+  },
+  {
+   "rota": "/minhas",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Minhas tarefas",
+   "tamanhosDeFonte": 14,
+   "raios": 8,
+   "estilosEmbutidos": 9,
+   "alvosPequenos": 15,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 27
+   }
+  },
+  {
+   "rota": "/p/EQUIO",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 17,
+   "raios": 13,
+   "estilosEmbutidos": 3,
+   "alvosPequenos": 7,
+   "excessoLateral": 0,
+   "a11y": {
+    "aria-progressbar-name": 2,
+    "color-contrast": 43
+   }
+  },
+  {
+   "rota": "/p/EQUIO",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 17,
+   "raios": 12,
+   "estilosEmbutidos": 3,
+   "alvosPequenos": 6,
+   "excessoLateral": 0,
+   "a11y": {
+    "aria-progressbar-name": 2
+   }
+  },
+  {
+   "rota": "/p/EQUIO",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 17,
+   "raios": 12,
+   "estilosEmbutidos": 3,
+   "alvosPequenos": 6,
+   "excessoLateral": 0,
+   "a11y": {
+    "aria-progressbar-name": 2,
+    "color-contrast": 48
+   }
+  },
+  {
+   "rota": "/p/EQUIO/ajustes",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 12,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 5,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 28
+   }
+  },
+  {
+   "rota": "/p/EQUIO/ajustes",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 12,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {}
+  },
+  {
+   "rota": "/p/EQUIO/ajustes",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 12,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 33
+   }
+  },
+  {
+   "rota": "/p/EQUIO/gantt",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 11,
+   "raios": 14,
+   "estilosEmbutidos": 49,
+   "alvosPequenos": 5,
+   "excessoLateral": 0,
+   "a11y": {
+    "aria-required-parent": 1,
+    "color-contrast": 37
+   }
+  },
+  {
+   "rota": "/p/EQUIO/gantt",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 11,
+   "raios": 13,
+   "estilosEmbutidos": 49,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "aria-required-parent": 1,
+    "color-contrast": 4
+   }
+  },
+  {
+   "rota": "/p/EQUIO/gantt",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 11,
+   "raios": 13,
+   "estilosEmbutidos": 49,
+   "alvosPequenos": 4,
+   "excessoLateral": 0,
+   "a11y": {
+    "aria-required-parent": 1,
+    "color-contrast": 46
+   }
+  },
+  {
+   "rota": "/p/EQUIO/horas",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 10,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 24,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 16
+   }
+  },
+  {
+   "rota": "/p/EQUIO/horas",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 9,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 23,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 2
+   }
+  },
+  {
+   "rota": "/p/EQUIO/horas",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 9,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 23,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 21
+   }
+  },
+  {
+   "rota": "/p/EQUIO/quadro",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 10,
+   "raios": 12,
+   "estilosEmbutidos": 49,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 4
+   }
+  },
+  {
+   "rota": "/p/EQUIO/quadro",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 10,
+   "raios": 12,
+   "estilosEmbutidos": 49,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 6
+   }
+  },
+  {
+   "rota": "/p/EQUIO/quadro",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 10,
+   "raios": 12,
+   "estilosEmbutidos": 49,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 14
+   }
+  },
+  {
+   "rota": "/p/EQUIO/recursos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 12,
+   "estilosEmbutidos": 12,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 38
+   }
+  },
+  {
+   "rota": "/p/EQUIO/recursos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 11,
+   "estilosEmbutidos": 12,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 2
+   }
+  },
+  {
+   "rota": "/p/EQUIO/recursos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 11,
+   "estilosEmbutidos": 12,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 43
+   }
+  },
+  {
+   "rota": "/p/EQUIO/riscos",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 11,
+   "raios": 11,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 2,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 35
+   }
+  },
+  {
+   "rota": "/p/EQUIO/riscos",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 10,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 4
+   }
+  },
+  {
+   "rota": "/p/EQUIO/riscos",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 10,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 1,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 44
+   }
+  },
+  {
+   "rota": "/p/EQUIO/status",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 11,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 19,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 31
+   }
+  },
+  {
+   "rota": "/p/EQUIO/status",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 10,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 18,
+   "excessoLateral": 0,
+   "a11y": {}
+  },
+  {
+   "rota": "/p/EQUIO/status",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Équio",
+   "tamanhosDeFonte": 12,
+   "raios": 10,
+   "estilosEmbutidos": 1,
+   "alvosPequenos": 18,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 36
+   }
+  },
+  {
+   "rota": "/p/TRB-5",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Projeto Calima (firmware)",
+   "tamanhosDeFonte": 17,
+   "raios": 12,
+   "estilosEmbutidos": 3,
+   "alvosPequenos": 8,
+   "excessoLateral": 0,
+   "a11y": {
+    "aria-progressbar-name": 2,
+    "color-contrast": 32
+   }
+  },
+  {
+   "rota": "/p/TRB-5",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Projeto Calima (firmware)",
+   "tamanhosDeFonte": 17,
+   "raios": 11,
+   "estilosEmbutidos": 3,
+   "alvosPequenos": 7,
+   "excessoLateral": 0,
+   "a11y": {
+    "aria-progressbar-name": 2
+   }
+  },
+  {
+   "rota": "/p/TRB-5",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Projeto Calima (firmware)",
+   "tamanhosDeFonte": 17,
+   "raios": 11,
+   "estilosEmbutidos": 3,
+   "alvosPequenos": 7,
+   "excessoLateral": 0,
+   "a11y": {
+    "aria-progressbar-name": 2,
+    "color-contrast": 37
+   }
+  },
+  {
+   "rota": "/pessoas/42",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "HRHugo Reis",
+   "tamanhosDeFonte": 16,
+   "raios": 10,
+   "estilosEmbutidos": 2,
+   "alvosPequenos": 5,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 31
+   }
+  },
+  {
+   "rota": "/pessoas/42",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "HRHugo Reis",
+   "tamanhosDeFonte": 16,
+   "raios": 9,
+   "estilosEmbutidos": 2,
+   "alvosPequenos": 5,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 3
+   }
+  },
+  {
+   "rota": "/pessoas/42",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "HRHugo Reis",
+   "tamanhosDeFonte": 16,
+   "raios": 9,
+   "estilosEmbutidos": 2,
+   "alvosPequenos": 5,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 37
+   }
+  },
+  {
+   "rota": "/t/EQU-7",
+   "vista": "celular",
+   "tema": "escuro",
+   "h1": "Eletrônica e sensores",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 19,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 33
+   }
+  },
+  {
+   "rota": "/t/EQU-7",
+   "vista": "desktop",
+   "tema": "claro",
+   "h1": "Eletrônica e sensores",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 18,
+   "excessoLateral": 0,
+   "a11y": {}
+  },
+  {
+   "rota": "/t/EQU-7",
+   "vista": "desktop",
+   "tema": "escuro",
+   "h1": "Eletrônica e sensores",
+   "tamanhosDeFonte": 13,
+   "raios": 10,
+   "estilosEmbutidos": 5,
+   "alvosPequenos": 18,
+   "excessoLateral": 0,
+   "a11y": {
+    "color-contrast": 38
+   }
+  }
+ ]
+}
