@@ -1,0 +1,2076 @@
+diff --git a/web/index.html b/web/index.html
+index f2aa756..0c7915a 100644
+--- a/web/index.html
++++ b/web/index.html
+@@ -4,16 +4,14 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="robots" content="noindex,nofollow">
+-<meta name="theme-color" content="#050807">
++<meta name="theme-color" content="#E8EDEB">
+ <title>Docs | NeuroDynamics</title>
+ <link rel="icon" type="image/svg+xml" href="/marca/icone-quadrado-branco.svg">
+-<link rel="preconnect" href="https://fonts.googleapis.com">
+-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+-<!-- design system de produção: cópia gerada pelo brand (npm run ds); não edite public/ds -->
+-<link rel="stylesheet" href="/ds/tokens.css">
+-<link rel="stylesheet" href="/ds/neuro.css">
+-<link rel="stylesheet" href="/ds/select.css">
++<script src="/tema.js"></script>
++<link rel="stylesheet" href="/antigo.css">
++<!-- a biblioteca NRO UI, pronta em public/ui: sai de brand/_biblioteca -->
++<link rel="stylesheet" href="/ui/nro-ui.css">
++<script src="/ui/nro-ui.js" defer></script>
+ </head>
+ <body>
+ <div id="app"></div>
+diff --git a/web/public/antigo.css b/web/public/antigo.css
+new file mode 100644
+index 0000000..741146f
+--- /dev/null
++++ b/web/public/antigo.css
+@@ -0,0 +1,6 @@
++/* As folhas de antes, abaixo da biblioteca. Some uma linha a cada tela
++   que deixa de usá-las; no fim, este arquivo e public/ds saem juntos. */
++@layer base,antigo,tokens,blocos,padroes,casca,telas,utilidades;
++@import url('/ds/tokens.css') layer(antigo);
++@import url('/ds/neuro.css') layer(antigo);
++@import url('/ds/select.css') layer(antigo);
+diff --git a/web/public/tema.js b/web/public/tema.js
+new file mode 100644
+index 0000000..ee3c228
+--- /dev/null
++++ b/web/public/tema.js
+@@ -0,0 +1,11 @@
++/* A aparência escolhida vale antes de a página pintar, sem piscar. As
++   chaves são as da biblioteca (nd.tema, nd.texto, nd.base), as mesmas do
++   SOMA; depois disso quem cuida é o NRO.tema. */
++(function (r) {
++  try {
++    var t = localStorage.getItem('nd.tema') || 'claro', x = localStorage.getItem('nd.texto'), b = localStorage.getItem('nd.base');
++    r.dataset.tema = t === 'sistema' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro') : t;
++    if (x) r.dataset.texto = x;
++    if (b) r.dataset.base = b;
++  } catch (e) { r.dataset.tema = 'claro'; }
++})(document.documentElement);
+diff --git a/web/src/api/DocsApi.ts b/web/src/api/DocsApi.ts
+index 936c0f3..581e49a 100644
+--- a/web/src/api/DocsApi.ts
++++ b/web/src/api/DocsApi.ts
+@@ -75,6 +75,9 @@ export interface NovoPedido {
+   respostas: RespostaImpacto[];
+ }
+ 
++/** A decisão da triagem sobre um Change Request. */
++export type Triagem = { decisao: 'aceitar' } | { decisao: 'juntar'; ordem: string } | { decisao: 'recusar'; motivo: string };
++
+ export interface PedidoEmissao {
+   item: string;
+   revisao: string;
+@@ -160,6 +163,8 @@ export interface DocsApi {
+ 
+   pedidos(): Promise<PedidoMudanca[]>;
+   criarPedido(p: NovoPedido): Promise<PedidoMudanca>;
++  /** Triagem, pela Qualidade ou pelo Owner do item: abre uma CO, junta a uma CO em Draft ou recusa com motivo. */
++  triarPedido(codigo: string, t: Triagem): Promise<PedidoMudanca>;
+   ordens(): Promise<OrdemMudanca[]>;
+   ordem(codigo: string): Promise<OrdemMudanca>;
+   aprovarOrdem(codigo: string, a: { comentario: string; senha: string }): Promise<OrdemMudanca>;
+diff --git a/web/src/api/cascadia/CascadiaApi.ts b/web/src/api/cascadia/CascadiaApi.ts
+index fa00630..9c8551d 100644
+--- a/web/src/api/cascadia/CascadiaApi.ts
++++ b/web/src/api/cascadia/CascadiaApi.ts
+@@ -1,4 +1,4 @@
+-import type { DocsApi, FiltroAcervo, Mesa, NovoPedido, PainelQualidade, PedidoEmissao, ResultadoAcervo, Sessao, Validacao } from '../DocsApi';
++import type { DocsApi, FiltroAcervo, Mesa, NovoPedido, Triagem, PainelQualidade, PedidoEmissao, ResultadoAcervo, Sessao, Validacao } from '../DocsApi';
+ import { ErroDocs } from '../DocsApi';
+ import type { AutorizacaoImagem, Aviso, Emissao, Espaco, EstadoControlado, Item, ItemDetalhe, Natureza, OrdemMudanca, PastaMidia, PedidoMudanca, Pessoa, Projeto } from '../../dominio/tipos';
+ import { ORDEM_NATUREZAS } from '../../dominio/estados';
+@@ -327,6 +327,9 @@ export class CascadiaApi implements DocsApi {
+   async criarPedido(_: NovoPedido): Promise<PedidoMudanca> {
+     return this.naoAinda('Abertura de Change Request');
+   }
++  async triarPedido(_: string, __: Triagem): Promise<PedidoMudanca> {
++    return this.naoAinda('Triagem de Change Request');
++  }
+   async emitir(_: PedidoEmissao): Promise<{ emissao: Emissao; pdf: Uint8Array }> {
+     return this.naoAinda('Emissão de cópia autenticada');
+   }
+diff --git a/web/src/api/consultas.ts b/web/src/api/consultas.ts
+index e590532..6820667 100644
+--- a/web/src/api/consultas.ts
++++ b/web/src/api/consultas.ts
+@@ -1,7 +1,7 @@
+ import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
+ import { useMemo } from 'react';
+ import { useApi } from './contexto';
+-import type { ArquivoEnviado, FiltroAcervo, NovaPasta, NovoPedido, PedidoEmissao } from './DocsApi';
++import type { ArquivoEnviado, FiltroAcervo, NovaPasta, NovoPedido, PedidoEmissao, Triagem } from './DocsApi';
+ import type { Pessoa } from '../dominio/tipos';
+ 
+ /* As consultas que as telas usam. Uma chave por recurso; as mutações
+@@ -182,6 +182,12 @@ export function useCriarPedido() {
+   return useMutation({ mutationFn: (p: NovoPedido) => api.criarPedido(p), onSuccess: recarregar });
+ }
+ 
++export function useTriar() {
++  const api = useApi();
++  const recarregar = useRecarregarTudo();
++  return useMutation({ mutationFn: (t: { codigo: string; triagem: Triagem }) => api.triarPedido(t.codigo, t.triagem), onSuccess: recarregar });
++}
++
+ export function useEmitir() {
+   const api = useApi();
+   const recarregar = useRecarregarTudo();
+diff --git a/web/src/api/simulada/SimuladaApi.ts b/web/src/api/simulada/SimuladaApi.ts
+index 86091cb..24be092 100644
+--- a/web/src/api/simulada/SimuladaApi.ts
++++ b/web/src/api/simulada/SimuladaApi.ts
+@@ -7,6 +7,7 @@ import type {
+   NovoPedido,
+   PainelQualidade,
+   PedidoEmissao,
++  Triagem,
+   ResultadoAcervo,
+   Sessao,
+   Validacao,
+@@ -33,7 +34,7 @@ import type {
+ import { calcularControle, gerarVerificador, normalizarVerificador, proximaLetra, proximoNumero } from '../../dominio/codigos';
+ import { data, dataHora, diasEntre } from '../../dominio/datas';
+ import { conteudoDoControle, montarCarimbo, substitutaDe, type Carimbo } from '../../dominio/carimbo';
+-import { SIGNIFICADOS, sugerirRito } from '../../dominio/rito';
++import { CRITERIOS_IMPACTO, RESPOSTAS, RITOS, SIGNIFICADOS, sugerirRito } from '../../dominio/rito';
+ import { FUNCAO, prontaParaLiberar, resumoDaOrdem } from '../../dominio/ordem';
+ import { ESTADOS, ESTADOS_ORDEM, ORDEM_NATUREZAS } from '../../dominio/estados';
+ import { propostaNaOrdem, semCheckin, semCheckout, semSubmissao } from '../../dominio/edicao';
+@@ -488,6 +489,74 @@ export class SimuladaApi implements DocsApi {
+     return novo;
+   }
+ 
++  async triarPedido(codigo: string, t: Triagem): Promise<PedidoMudanca> {
++    await this.pausa();
++    const p = this.mundo.pedidos.find(x => x.codigo === codigo);
++    if (!p) throw new ErroDocs(`${codigo}: Change Request inexistente.`, 'nao-encontrado');
++    const eu = this.eu();
++    const itens = [p.item, ...p.itensJunto].map(c => this.achar(c));
++    if (!eu.funcoes.includes('qualidade') && itens[0]!.dono !== eu.id) throw new ErroDocs('Triagem somente pela Qualidade ou pelo Owner do item.', 'proibido');
++    if (p.estado !== 'em-triagem') throw new ErroDocs(`${codigo} já decidido.`, 'proibido');
++    const em = this.agora();
++    if (t.decisao === 'recusar') {
++      const motivo = t.motivo.trim();
++      if (motivo.length < 10) throw new ErroDocs('Motivo da recusa: mínimo de 10 caracteres.');
++      p.estado = 'recusado';
++      p.decisao = { em, pessoa: eu.id, motivo };
++      this.registrar(p.item, { em, pessoa: eu.id, texto: `recusou o ${codigo}: ${motivo}`, ref: codigo });
++      this.salvar();
++      return p;
++    }
++
++    let o: OrdemMudanca;
++    if (t.decisao === 'juntar') {
++      o = this.ordemDe(t.ordem);
++      if (o.estado !== 'em-preparacao' || o.lock) throw new ErroDocs(`${o.codigo}: Change Request novo somente em Draft e sem lock.`, 'proibido');
++      o.origem.push(codigo);
++      o.eventos.unshift({ em, pessoa: eu.id, texto: `juntou o ${codigo} a esta CO` });
++      p.estado = 'juntado';
++    } else {
++      const papeis: Record<OrdemMudanca['aprovacoes'][number]['funcao'], string> = {
++        dona: itens[0]!.dono,
++        revisor: D.PESSOAS.find(x => x.funcoes.includes('revisao') && x.id !== itens[0]!.dono)?.id ?? 'gabriela',
++        qualidade: 'ana',
++        comite: 'elisa',
++      };
++      o = {
++        codigo: proximoNumero('CO', this.mundo.ordens.map(x => x.codigo)),
++        titulo: p.titulo,
++        rito: p.rito,
++        estado: 'em-preparacao',
++        dona: itens[0]!.dono,
++        abertaEm: em,
++        origem: [codigo],
++        itens: [],
++        impacto: CRITERIOS_IMPACTO.map((c, i) => ({ pergunta: c.rotulo, resposta: `${RESPOSTAS.find(r => r.valor === p.respostas[i])?.rotulo ?? 'Sem resposta'}, pelo solicitante.` })),
++        aprovacoes: RITOS[p.rito].funcoes.map(funcao => ({ funcao, pessoa: papeis[funcao], tipo: funcao === 'revisor' ? ('parecer' as const) : ('aprovacao' as const), estado: 'pendente' as const })),
++        depois: [],
++        eventos: [{ em, pessoa: eu.id, texto: `abriu a CO a partir do ${codigo}` }],
++      };
++      this.mundo.ordens.unshift(o);
++      p.estado = 'aceito';
++    }
++    p.ordem = o.codigo;
++    p.decisao = { em, pessoa: eu.id };
++
++    // cada item ganha a cópia de trabalho dele no branch da CO
++    for (const item of itens) {
++      if (o.itens.some(x => x.codigo === item.codigo)) continue;
++      const outra = this.mundo.ordens.find(x => x !== o && aberta(x) && x.itens.some(i => i.codigo === item.codigo));
++      const para = proximaLetra(item.revisao);
++      o.itens.push({ codigo: item.codigo, de: item.revisao ?? '', para, resumo: p.titulo });
++      (this.mundo.revisoes[item.codigo] ??= []).unshift({ letra: para, estado: 'rascunho', ordem: o.codigo, proposta: true, resumo: p.titulo, iteracoes: [{ n: 1, pessoa: eu.id, em, nota: `Cópia de trabalho criada a partir da Rev. ${item.revisao}.` }] });
++      if (outra) o.conflito ??= { ordem: outra.codigo, item: item.codigo, texto: `A ${outra.codigo} também altera a ${item.codigo}. A que fizer o release depois passa a partir da revisão nova.` };
++      else Object.assign(item, { emOrdem: o.codigo, revisaoProposta: para });
++      this.registrar(item.codigo, { em, pessoa: eu.id, texto: `${t.decisao === 'juntar' ? 'juntou o' : 'aceitou o'} ${codigo} na ${o.codigo}`, ref: o.codigo });
++    }
++    this.salvar();
++    return p;
++  }
++
+   async ordens() {
+     await this.pausa();
+     return [...this.mundo.ordens].sort((a, b) => b.codigo.localeCompare(a.codigo));
+diff --git a/web/src/casca/BuscaRapida.tsx b/web/src/casca/BuscaRapida.tsx
+deleted file mode 100644
+index e29c4e3..0000000
+--- a/web/src/casca/BuscaRapida.tsx
++++ /dev/null
+@@ -1,61 +0,0 @@
+-import { useEffect, useState } from 'react';
+-import { useQuery } from '@tanstack/react-query';
+-import { useApi } from '../api/contexto';
+-import { Dialogo } from '../ui/sobreposicoes';
+-import { Botao, PillEstado } from '../ui/base';
+-import { rotuloRevisao } from '../dominio/codigos';
+-
+-/* A busca do menu: pelo código ou pelo título, em qualquer natureza. */
+-export function BuscaRapida({ aberta, aoFechar, aoEscolher }: { aberta: boolean; aoFechar: () => void; aoEscolher: (codigo: string) => void }) {
+-  const api = useApi();
+-  const [texto, setTexto] = useState('');
+-  const [ativo, setAtivo] = useState(0);
+-  const termo = texto.trim();
+-  const { data, isFetching } = useQuery({ queryKey: ['busca', termo], queryFn: () => api.buscar(termo), enabled: aberta && termo.length > 1 });
+-  const res = termo.length > 1 ? data ?? [] : [];
+-
+-  useEffect(() => {
+-    if (!aberta) setTexto('');
+-  }, [aberta]);
+-  useEffect(() => setAtivo(0), [termo]);
+-
+-  return (
+-    <Dialogo aberto={aberta} aoFechar={aoFechar} titulo="Buscar no acervo" largo acoes={<Botao onClick={aoFechar}>Fechar</Botao>}>
+-      <div className="fld">
+-        <label htmlFor="busca-rapida">Código ou título</label>
+-        <input
+-          id="busca-rapida"
+-          autoComplete="off"
+-          placeholder="NRO-PRO-004-2, USRS, bancada"
+-          value={texto}
+-          onChange={e => setTexto(e.target.value)}
+-          onKeyDown={e => {
+-            if (e.key === 'ArrowDown') {
+-              e.preventDefault();
+-              setAtivo(a => Math.min(a + 1, res.length - 1));
+-            } else if (e.key === 'ArrowUp') {
+-              e.preventDefault();
+-              setAtivo(a => Math.max(a - 1, 0));
+-            } else if (e.key === 'Enter' && res[ativo]) aoEscolher(res[ativo].codigo);
+-          }}
+-          role="combobox"
+-          aria-expanded={res.length > 0}
+-          aria-controls="busca-res"
+-          aria-activedescendant={res[ativo] ? `busca-${res[ativo].codigo}` : undefined}
+-        />
+-      </div>
+-      <ul className="busca-res" id="busca-res" role="listbox" aria-label="Resultados">
+-        {res.map((i, n) => (
+-          <li key={i.codigo} id={`busca-${i.codigo}`} role="option" aria-selected={n === ativo} className={n === ativo ? 'hi' : ''} onMouseEnter={() => setAtivo(n)} onClick={() => aoEscolher(i.codigo)}>
+-            <span className="mono cod">{i.codigo}</span>
+-            <span className="tit">{i.titulo}</span>
+-            <span className="rev mono">{rotuloRevisao(i)}</span>
+-            <PillEstado estado={i.estado} />
+-          </li>
+-        ))}
+-        {termo.length > 1 && !isFetching && res.length === 0 && <li className="busca-nada">Nenhum item para "{termo}".</li>}
+-        {termo.length <= 1 && <li className="busca-nada">Mínimo de dois caracteres.</li>}
+-      </ul>
+-    </Dialogo>
+-  );
+-}
+diff --git a/web/src/casca/Casca.tsx b/web/src/casca/Casca.tsx
+index 7ae3d75..7da1255 100644
+--- a/web/src/casca/Casca.tsx
++++ b/web/src/casca/Casca.tsx
+@@ -1,117 +1,52 @@
+-import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
+-import { useCallback, useEffect, useState } from 'react';
+-import { Menu, X } from 'lucide-react';
+-import { MenuLateral } from './MenuLateral';
+-import { BuscaRapida } from './BuscaRapida';
+-import { TrocarPessoa } from './TrocarPessoa';
+-import { useSessao } from '../api/consultas';
++import { Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
++import { useQuery } from '@tanstack/react-query';
++import { useEffect, useState } from 'react';
++import { Casca as CascaNro, melhores, Paleta } from '../nro';
++import { useAvisos, useSessao } from '../api/consultas';
+ import { useApi } from '../api/contexto';
+-import { esconderDica } from '../ui/dica';
+-
+-/* A casca do app: menu lateral, barra de topo do celular, a página e
+-   os diálogos globais (busca e troca de pessoa na demonstração). */
+-
+-const CHAVE_MENU = 'nro-docs.menu';
+-const CHAVE_TEMA = 'nd.tema';
++import { lugares } from './lugares';
++import { TrocarPessoa } from './TrocarPessoa';
+ 
+-function menuInicial(): boolean {
+-  const salvo = localStorage.getItem(CHAVE_MENU);
+-  if (salvo) return salvo === 'recolhido';
+-  return window.innerWidth < 1280;
+-}
++/* A casca é a da biblioteca; aqui fica o que é do Docs: os lugares, o que
++   a busca acha e a troca de pessoa da demonstração. */
+ 
+ export function Casca() {
+-  const [recolhido, setRecolhido] = useState(menuInicial);
+-  const [gaveta, setGaveta] = useState(false);
+-  const [busca, setBusca] = useState(false);
+   const [troca, setTroca] = useState(false);
+-  const [tema, setTema] = useState<'escuro' | 'claro'>(() => (document.documentElement.dataset.tema === 'claro' ? 'claro' : 'escuro'));
+   const api = useApi();
+-  const { data: sessao } = useSessao();
+   const navegar = useNavigate();
+-  const caminho = useRouterState({ select: s => s.location.pathname });
+-
+-  // o balão de uma dica não sobrevive à troca de tela
+-  useEffect(() => esconderDica(), [caminho]);
+-
+-  useEffect(() => {
+-    document.body.classList.toggle('lt-recolhida', recolhido);
+-  }, [recolhido]);
+-
+-  useEffect(() => {
+-    document.body.classList.toggle('menu-open', gaveta);
+-  }, [gaveta]);
+-
+-  useEffect(() => {
+-    if (tema === 'claro') document.documentElement.dataset.tema = 'claro';
+-    else delete document.documentElement.dataset.tema;
+-  }, [tema]);
+-
+-  // "/" abre a busca, como no SOMA
+-  useEffect(() => {
+-    const tecla = (e: KeyboardEvent) => {
+-      const alvo = e.target as HTMLElement;
+-      if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(alvo.tagName) && !alvo.isContentEditable) {
+-        e.preventDefault();
+-        setBusca(true);
+-      }
+-    };
+-    document.addEventListener('keydown', tecla);
+-    return () => document.removeEventListener('keydown', tecla);
+-  }, []);
+-
+-  const recolher = () => {
+-    document.body.classList.add('lt-animando');
+-    setTimeout(() => document.body.classList.remove('lt-animando'), 260);
+-    setRecolhido(r => {
+-      localStorage.setItem(CHAVE_MENU, r ? 'aberto' : 'recolhido');
+-      return !r;
+-    });
+-  };
+-
+-  const fecharGaveta = useCallback(() => setGaveta(false), []);
++  const { data: sessao } = useSessao();
++  const { data: avisos } = useAvisos();
++  const { caminho, busca } = useRouterState({ select: s => ({ caminho: s.location.pathname, busca: s.location.searchStr }) });
++  const ciencia = (avisos ?? []).filter(a => a.ciencia.some(c => c.pessoa === sessao?.pessoa.id && !c.em)).length;
++  const blocos = lugares(caminho, busca, ciencia);
+ 
+-  const trocarTema = () =>
+-    setTema(t => {
+-      const novo = t === 'claro' ? 'escuro' : 'claro';
+-      localStorage.setItem(CHAVE_TEMA, novo === 'claro' ? 'claro' : 'escuro');
+-      return novo;
+-    });
++  const aberto = blocos.flatMap(b => b.itens).find(e => e.aberto);
++  const aba = [aberto?.filhos?.find(f => f.atual)?.rot, aberto?.rot].filter(Boolean).join(', ');
++  useEffect(() => { document.title = aba ? `${aba} | Docs` : 'Docs | NeuroDynamics'; }, [aba]);
+ 
+   return (
+-    <>
+-      <a className="pular" href="#conteudo">
+-        Pular para o conteúdo
+-      </a>
+-      <div className="lt-topo-m">
+-        <Link to="/" className="tm-simbolo" aria-label="Início do Docs">
+-          <img src="/marca/icone-quadrado-branco.svg" alt="" width={26} height={26} />
+-        </Link>
+-        <span className="tm-app">Docs</span>
+-        <button type="button" className="tm-bt" onClick={() => setGaveta(g => !g)} aria-expanded={gaveta} aria-controls="menu-lateral" aria-label={gaveta ? 'Fechar o menu' : 'Abrir o menu'}>
+-          {gaveta ? <X strokeWidth={1.8} aria-hidden /> : <Menu strokeWidth={1.8} aria-hidden />}
+-        </button>
+-      </div>
+-      <div className="lt-veu" onClick={fecharGaveta} aria-hidden="true" />
+-      <MenuLateral recolhido={recolhido} aoRecolher={recolher} aoAbrirBusca={() => setBusca(true)} aoTrocarPessoa={() => setTroca(true)} aoFecharGaveta={fecharGaveta} tema={tema} aoTrocarTema={trocarTema} />
+-      <main className="lt-conteudo" id="conteudo" tabIndex={-1}>
+-        <div className="pagina">
+-          {sessao && api.nome === 'Demonstração' && (
+-            <p className="faixa-demo">
+-              Demonstração, dados fictícios. Sessão: <b>{sessao.pessoa.nome}</b> ({sessao.pessoa.papel}).{' '}
+-              <button type="button" onClick={() => setTroca(true)}>
+-                Trocar pessoa
+-              </button>
+-            </p>
+-          )}
+-          <Outlet />
+-        </div>
+-      </main>
+-      <BuscaRapida aberta={busca} aoFechar={() => setBusca(false)} aoEscolher={codigo => {
+-        setBusca(false);
+-        void navegar({ to: '/acervo/$codigo', params: { codigo } });
+-      }} />
++    <CascaNro sistema="docs" nome="Docs" caminho={caminho} blocos={blocos} pe={['inicio', 'acervo', 'mudancas', 'qualidade', 'midia']}
++      pessoa={sessao ? { nome: sessao.pessoa.nome } : null} papel={sessao?.pessoa.papel}
++      itensConta={sessao?.podeTrocar ? [{ texto: 'Trocar pessoa', detalhe: 'Só na demonstração', icone: 'pessoas', fazer: () => setTroca(true) }] : []}
++      busca={{ rotulo: 'Buscar documento, registro ou mídia', janela: fechar => <Busca blocos={blocos} onFechar={fechar} /> }}
++      rodape={api.nome === 'Demonstração' && <span>Demonstração, dados fictícios</span>}>
++      <Outlet />
+       <TrocarPessoa aberto={troca} aoFechar={() => setTroca(false)} />
+-    </>
++    </CascaNro>
+   );
++
++  function Busca({ blocos: b, onFechar }: { blocos: typeof blocos; onFechar: () => void }) {
++    const [texto, setTexto] = useState('');
++    const termo = texto.trim();
++    const { data, isFetching } = useQuery({ queryKey: ['busca', termo], queryFn: () => api.buscar(termo), enabled: termo.length > 1 });
++    const telas = b.flatMap(x => x.itens).flatMap(e => [{ titulo: e.rot, n: e.n, para: e.href }, ...(e.filhos ?? []).map(f => ({ titulo: f.rot, sub: e.rot, n: e.n, para: f.href }))]);
++    return (
++      <Paleta exemplo="Código, título ou tela" vazio={{ titulo: 'Nada com esse nome', texto: 'Tente o código (NRO-PRO-004-2) ou uma palavra do título.' }}
++        aoEscrever={setTexto} buscando={isFetching} onFechar={onFechar} aoAbrir={para => void navegar({ href: para })}
++        procurar={q => [
++          { rotulo: 'Acervo', itens: q.trim().length > 1 ? (data ?? []).slice(0, 8).map(i => ({ titulo: i.titulo, sub: i.codigo, n: 'documento' as const, para: `/acervo/${i.codigo}` })) : [] },
++          { rotulo: 'Ir para', itens: q.trim() ? melhores(q, telas, t => [t.titulo], t => t) : telas.filter(t => !('sub' in t)) },
++        ]} />
++    );
++  }
+ }
+diff --git a/web/src/casca/MenuLateral.tsx b/web/src/casca/MenuLateral.tsx
+deleted file mode 100644
+index 5a7202a..0000000
+--- a/web/src/casca/MenuLateral.tsx
++++ /dev/null
+@@ -1,279 +0,0 @@
+-import { Link, useRouterState } from '@tanstack/react-router';
+-import { useEffect, useRef, useState, type ReactNode } from 'react';
+-import { Bell, ChevronRight, FolderOpen, GitPullRequestArrow, House, Images, LayoutGrid, Moon, PanelLeftClose, PanelLeftOpen, Repeat2, Search, Settings2, ShieldCheck, Sun, Users } from 'lucide-react';
+-import { useAvisos, useSessao } from '../api/consultas';
+-import { Avatar, cx } from '../ui/base';
+-
+-/* O menu lateral dos apps (neuro.css, .nd-lateral): cada espaço com
+-   ícone e os subitens numa linha-guia. Recolhido, vira trilho de
+-   ícones com voo ao lado. Abaixo de 900px, gaveta. */
+-
+-interface Filho {
+-  rotulo: string;
+-  to: string;
+-  search?: Record<string, string>;
+-  pf?: string;
+-  /** quando o caminho do filho não basta para dizer se ele está aberto */
+-  ativo?: (caminho: string) => boolean;
+-}
+-
+-interface Secao {
+-  chave: string;
+-  rotulo: string;
+-  icone: ReactNode;
+-  to: string;
+-  filhos?: Filho[];
+-  divisor?: string;
+-  /** caminhos que pertencem à seção */
+-  prefixo: string;
+-}
+-
+-const ic = { className: 'ic', strokeWidth: 1.7, 'aria-hidden': true } as const;
+-
+-const SECOES: Secao[] = [
+-  { chave: 'inicio', rotulo: 'Início', icone: <House {...ic} />, to: '/', prefixo: '/' },
+-  {
+-    chave: 'acervo',
+-    rotulo: 'Acervo',
+-    icone: <FolderOpen {...ic} />,
+-    to: '/acervo',
+-    prefixo: '/acervo',
+-    filhos: [
+-      { rotulo: 'Documentos controlados', to: '/acervo', search: { natureza: 'controlado' } },
+-      { rotulo: 'Registros', to: '/acervo', search: { natureza: 'registro' } },
+-      { rotulo: 'Não controlados', to: '/acervo', search: { natureza: 'nao-controlado' } },
+-      { rotulo: 'Mídia catalogada', to: '/acervo', search: { natureza: 'midia' } },
+-      { rotulo: 'Externos', to: '/acervo', search: { natureza: 'externo' } },
+-    ],
+-  },
+-  {
+-    chave: 'mudancas',
+-    rotulo: 'Mudanças',
+-    icone: <GitPullRequestArrow {...ic} />,
+-    to: '/mudancas/ordens',
+-    prefixo: '/mudancas',
+-    filhos: [
+-      { rotulo: 'Change Requests', to: '/mudancas/pedidos', pf: 'CR' },
+-      { rotulo: 'Change Orders', to: '/mudancas/ordens', pf: 'CO' },
+-      { rotulo: 'Deviations', to: '/mudancas/desvios', pf: 'DEV' },
+-    ],
+-  },
+-  {
+-    chave: 'qualidade',
+-    rotulo: 'Qualidade',
+-    icone: <ShieldCheck {...ic} />,
+-    to: '/qualidade',
+-    prefixo: '/qualidade',
+-    filhos: [
+-      { rotulo: 'Painel', to: '/qualidade', search: { aba: 'painel' } },
+-      { rotulo: 'Nonconformances', to: '/qualidade', search: { aba: 'rnc' }, pf: 'NCR' },
+-      { rotulo: 'Corrective actions', to: '/qualidade', search: { aba: 'capa' }, pf: 'CAPA' },
+-      { rotulo: 'Cópias controladas', to: '/qualidade', search: { aba: 'copias' } },
+-      { rotulo: 'Revisões periódicas', to: '/qualidade', search: { aba: 'revisoes' } },
+-    ],
+-  },
+-  {
+-    chave: 'midia',
+-    rotulo: 'Mídia',
+-    icone: <Images {...ic} />,
+-    to: '/midia',
+-    prefixo: '/midia',
+-    filhos: [
+-      { rotulo: 'Pastas de mídia', to: '/midia', pf: 'PAS', ativo: c => c === '/midia' || /^\/midia\/PAS-/.test(c) },
+-      { rotulo: 'Nova pasta', to: '/midia/nova' },
+-      { rotulo: 'Autorizações de imagem', to: '/midia/autorizacoes' },
+-    ],
+-  },
+-  {
+-    chave: 'projetos',
+-    rotulo: 'Projetos',
+-    icone: <LayoutGrid {...ic} />,
+-    to: '/projetos/nebula',
+-    prefixo: '/projetos',
+-    filhos: [
+-      { rotulo: 'Nebula', to: '/projetos/nebula' },
+-      { rotulo: 'Calima', to: '/projetos/calima' },
+-      { rotulo: 'Órion', to: '/projetos/orion' },
+-      { rotulo: 'Opalina', to: '/projetos/opalina' },
+-    ],
+-  },
+-  { chave: 'series', rotulo: 'Séries e espaços', icone: <Settings2 {...ic} />, to: '/gestao/series', prefixo: '/gestao/series', divisor: 'Gestão' },
+-  { chave: 'pessoas', rotulo: 'Pessoas e funções', icone: <Users {...ic} />, to: '/gestao/pessoas', prefixo: '/gestao/pessoas' },
+-];
+-
+-function secaoAtual(caminho: string): string {
+-  if (caminho === '/') return 'inicio';
+-  return SECOES.find(s => s.prefixo !== '/' && caminho.startsWith(s.prefixo))?.chave ?? '';
+-}
+-
+-function filhoAtual(f: Filho, caminho: string, busca: Record<string, unknown>): boolean {
+-  if (f.ativo) return f.ativo(caminho);
+-  if (f.search) {
+-    if (caminho !== f.to) return false;
+-    return Object.entries(f.search).every(([k, v]) => {
+-      const atual = busca[k];
+-      if (k === 'aba' && atual === undefined) return v === 'painel';
+-      return atual === v;
+-    });
+-  }
+-  return caminho === f.to || caminho.startsWith(f.to + '/');
+-}
+-
+-export function MenuLateral({ recolhido, aoRecolher, aoAbrirBusca, aoTrocarPessoa, aoFecharGaveta, tema, aoTrocarTema }: { recolhido: boolean; aoRecolher: () => void; aoAbrirBusca: () => void; aoTrocarPessoa: () => void; aoFecharGaveta: () => void; tema: 'escuro' | 'claro'; aoTrocarTema: () => void }) {
+-  const { location } = useRouterState({ select: s => ({ location: s.location }) });
+-  const caminho = location.pathname;
+-  const busca = location.search as Record<string, unknown>;
+-  const atual = secaoAtual(caminho);
+-  const [abertas, setAbertas] = useState<Set<string>>(new Set([atual]));
+-  const { data: sessao } = useSessao();
+-  const { data: avisos } = useAvisos();
+-  const pendentes = (avisos ?? []).filter(a => a.ciencia.some(c => c.pessoa === sessao?.pessoa.id && !c.em)).length;
+-
+-  useEffect(() => {
+-    setAbertas(a => (a.has(atual) ? a : new Set([...a, atual])));
+-  }, [atual]);
+-
+-  // fecha a gaveta do celular quando a rota muda
+-  useEffect(() => {
+-    aoFecharGaveta();
+-  }, [caminho, aoFecharGaveta]);
+-
+-  const navRef = useRef<HTMLElement>(null);
+-  // no trilho, o voo fica preso ao ícone e à janela
+-  const posicionarVoo = (e: React.MouseEvent<HTMLDivElement> | React.FocusEvent<HTMLDivElement>) => {
+-    if (!recolhido) return;
+-    const sec = e.currentTarget;
+-    const linha = sec.querySelector('.lt-linha');
+-    const sub = sec.querySelector<HTMLElement>('.lt-sub');
+-    if (!linha || !sub) return;
+-    const r = linha.getBoundingClientRect();
+-    const altura = sub.offsetHeight || 200;
+-    sub.style.top = `${Math.max(8, Math.min(r.top - 6, window.innerHeight - altura - 8))}px`;
+-  };
+-
+-  return (
+-    <aside className="nd-lateral" aria-label="Menu do Docs" id="menu-lateral">
+-      <div className="lt-topo">
+-        <Link to="/" className="lt-marca" aria-label="Início do Docs">
+-          <span className="lt-nome">
+-            <img className="lt-imagotipo" src="/ds/marca/imagotipo-branco.webp" alt="NeuroDynamics" width={128} height={15} />
+-            <span className="hd-tag">Docs</span>
+-          </span>
+-        </Link>
+-        <button type="button" className="lt-recolher" onClick={aoRecolher} aria-controls="menu-lateral" aria-expanded={!recolhido} aria-label={recolhido ? 'Abrir o menu' : 'Recolher o menu'} title={recolhido ? 'Abrir o menu' : 'Recolher o menu'}>
+-          <img className="lt-simbolo" src="/marca/icone-quadrado-branco.svg" alt="" />
+-          <PanelLeftClose className="ic recolhe" strokeWidth={1.7} aria-hidden />
+-          <PanelLeftOpen className="ic expande" strokeWidth={1.7} aria-hidden />
+-        </button>
+-      </div>
+-
+-      <button type="button" className="lt-busca" onClick={aoAbrirBusca} aria-label="Buscar no acervo" title="Buscar (/)">
+-        <Search strokeWidth={1.8} aria-hidden />
+-        <span>Buscar</span>
+-        <kbd>/</kbd>
+-      </button>
+-
+-      <nav className="lt-nav" aria-label="Menu principal" ref={navRef}>
+-        {SECOES.map(s => {
+-          const temFilhos = !!s.filhos?.length;
+-          const ativa = s.chave === atual;
+-          const aberta = abertas.has(s.chave);
+-          return (
+-            <div key={s.chave}>
+-              {s.divisor && <div className="lt-divisor">{s.divisor}</div>}
+-              <div className={cx('lt-sec', ativa && 'ativa', aberta && temFilhos && 'aberta')} onMouseEnter={posicionarVoo} onFocus={posicionarVoo}>
+-                <div className="lt-linha">
+-                  <Link to={s.to} className={cx('lt-item', temFilhos && 'tem-filhos')} aria-current={ativa && !temFilhos ? 'page' : undefined}>
+-                    {s.icone}
+-                    <span className="lt-rot">{s.rotulo}</span>
+-                  </Link>
+-                  {temFilhos && (
+-                    <button
+-                      type="button"
+-                      className="lt-seta"
+-                      aria-expanded={aberta}
+-                      aria-controls={`lt-sub-${s.chave}`}
+-                      aria-label={`Opções de ${s.rotulo}`}
+-                      onClick={() =>
+-                        setAbertas(a => {
+-                          const n = new Set(a);
+-                          if (n.has(s.chave)) n.delete(s.chave);
+-                          else n.add(s.chave);
+-                          return n;
+-                        })
+-                      }
+-                    >
+-                      <ChevronRight className="ic" strokeWidth={1.8} aria-hidden />
+-                    </button>
+-                  )}
+-                </div>
+-                <div className={cx('lt-sub', !temFilhos && 'lt-dica')} id={`lt-sub-${s.chave}`}>
+-                  <div className="lt-voo">
+-                    <Link to={s.to} className="lt-voo-tit" tabIndex={-1}>
+-                      {s.rotulo}
+-                    </Link>
+-                    {s.filhos?.map(f => (
+-                      <Link key={f.rotulo} to={f.to} search={f.search as never} className="lt-filho" aria-current={filhoAtual(f, caminho, busca) ? 'page' : undefined}>
+-                        <span className="nm">{f.rotulo}</span>
+-                        {f.pf && <span className="pf">{f.pf}</span>}
+-                      </Link>
+-                    ))}
+-                  </div>
+-                </div>
+-              </div>
+-            </div>
+-          );
+-        })}
+-      </nav>
+-
+-      <div className="lt-pe">
+-        <div className={cx('lt-sec', caminho.startsWith('/avisos') && 'ativa')} onMouseEnter={posicionarVoo}>
+-          <div className="lt-linha">
+-            <Link to="/avisos" className="lt-item" aria-label={pendentes ? `Avisos, ${pendentes} com ciência pendente` : 'Avisos'}>
+-              <Bell className="ic" strokeWidth={1.7} aria-hidden />
+-              <span className="lt-rot">Avisos</span>
+-              {pendentes > 0 && <span className="bolha">{pendentes}</span>}
+-            </Link>
+-          </div>
+-          <div className="lt-sub lt-dica">
+-            <div className="lt-voo">
+-              <span className="lt-voo-tit">Avisos</span>
+-            </div>
+-          </div>
+-        </div>
+-        <div className="lt-sec lt-conta" onMouseEnter={posicionarVoo}>
+-          <div className="lt-linha">
+-            <div className="lt-item lt-eu">
+-              <Avatar nome={sessao?.pessoa.nome ?? ''} tamanho={30} />
+-              <span className="lt-rot">
+-                <b>{sessao?.pessoa.nome ?? ' '}</b>
+-                <small>{sessao?.pessoa.papel}</small>
+-              </span>
+-            </div>
+-            <button type="button" className="lt-seta lt-tema" onClick={aoTrocarTema} aria-label={tema === 'claro' ? 'Usar o tema escuro' : 'Usar o tema claro'} title={tema === 'claro' ? 'Tema escuro' : 'Tema claro'}>
+-              {tema === 'claro' ? <Moon className="ic" strokeWidth={1.7} aria-hidden /> : <Sun className="ic" strokeWidth={1.7} aria-hidden />}
+-            </button>
+-            {sessao?.podeTrocar && (
+-              <button type="button" className="lt-seta lt-trocar" onClick={aoTrocarPessoa} aria-label="Trocar pessoa da sessão" title="Trocar pessoa">
+-                <Repeat2 className="ic" strokeWidth={1.7} aria-hidden />
+-              </button>
+-            )}
+-          </div>
+-          <div className="lt-sub">
+-            <div className="lt-voo">
+-              <span className="lt-voo-tit">{sessao?.pessoa.nome}</span>
+-              <button type="button" className="lt-filho" onClick={aoTrocarTema}>
+-                <span className="nm">{tema === 'claro' ? 'Tema escuro' : 'Tema claro'}</span>
+-              </button>
+-              {sessao?.podeTrocar && (
+-                <button type="button" className="lt-filho" onClick={aoTrocarPessoa}>
+-                  <span className="nm">Trocar pessoa</span>
+-                </button>
+-              )}
+-            </div>
+-          </div>
+-        </div>
+-      </div>
+-    </aside>
+-  );
+-}
+diff --git a/web/src/casca/lugares.ts b/web/src/casca/lugares.ts
+new file mode 100644
+index 0000000..7a1827e
+--- /dev/null
++++ b/web/src/casca/lugares.ts
+@@ -0,0 +1,45 @@
++import type { Bloco, Espaco, Filho } from '../nro';
++
++/* Os lugares do Docs: o que o menu, a barra de baixo do celular e a busca
++   mostram. O endereço diz onde a pessoa está. */
++
++type Def = [rotulo: string, href: string, casa?: RegExp];
++
++const filhos = (defs: Def[], url: string, caminho: string): Filho[] => defs.map(([rot, href, casa]) => ({
++  rot, href, atual: casa ? casa.test(url) : href.includes('?') ? url === href : caminho === href || caminho.startsWith(`${href}/`),
++}));
++
++export function lugares(caminho: string, busca: string, ciencia: number): Bloco[] {
++  const url = caminho + busca, em = (p: string) => caminho === p || caminho.startsWith(`${p}/`);
++  const lugar = (k: string, rot: string, n: Espaco['n'], href: string, prefixo: string, defs?: Def[], nomeDosFilhos?: string): Espaco =>
++    ({ k, rot, n, href, aberto: prefixo === '/' ? caminho === '/' : em(prefixo), filhos: defs && filhos(defs, url, caminho), nomeDosFilhos });
++  return [
++    { nome: 'Meu dia', itens: [
++      lugar('inicio', 'Início', 'inicio', '/', '/'),
++      { ...lugar('avisos', 'Avisos', 'megafone', '/avisos', '/avisos'), conta: ciencia },
++    ] },
++    { nome: 'Documentos', itens: [
++      lugar('acervo', 'Acervo', 'pasta', '/acervo', '/acervo', [
++        ['Documentos controlados', '/acervo?natureza=controlado'], ['Registros', '/acervo?natureza=registro'], ['Não controlados', '/acervo?natureza=nao-controlado'],
++        ['Mídia catalogada', '/acervo?natureza=midia'], ['Externos', '/acervo?natureza=externo'],
++      ], 'Naturezas'),
++      lugar('mudancas', 'Mudanças', 'ramo', '/mudancas/ordens', '/mudancas', [
++        ['Change Requests', '/mudancas/pedidos'], ['Change Orders', '/mudancas/ordens'], ['Deviations', '/mudancas/desvios'],
++      ], 'Mudanças'),
++      { ...lugar('qualidade', 'Qualidade', 'escudo', '/qualidade', '/qualidade', [
++        ['Painel', '/qualidade?aba=painel', /^\/qualidade(\?aba=painel)?$/], ['Nonconformances', '/qualidade?aba=rnc'], ['Corrective actions', '/qualidade?aba=capa'],
++        ['Cópias controladas', '/qualidade?aba=copias'], ['Revisões periódicas', '/qualidade?aba=revisoes'],
++      ], 'Qualidade') },
++      lugar('midia', 'Mídia', 'galeria', '/midia', '/midia', [
++        ['Pastas de mídia', '/midia', /^\/midia(\/PAS-.*)?(\?.*)?$/], ['Autorizações de imagem', '/midia/autorizacoes'],
++      ], 'Mídia'),
++      lugar('projetos', 'Projetos', 'projetos', '/projetos/nebula', '/projetos', [
++        ['Nebula', '/projetos/nebula'], ['Calima', '/projetos/calima'], ['Órion', '/projetos/orion'], ['Opalina', '/projetos/opalina'],
++      ], 'Projetos'),
++    ] },
++    { nome: 'Gestão', itens: [
++      lugar('series', 'Séries e espaços', 'ajustes', '/gestao/series', '/gestao/series'),
++      lugar('pessoas', 'Pessoas e funções', 'pessoas', '/gestao/pessoas', '/gestao/pessoas'),
++    ] },
++  ];
++}
+diff --git a/web/src/dominio/mapa.ts b/web/src/dominio/mapa.ts
+new file mode 100644
+index 0000000..6faed63
+--- /dev/null
++++ b/web/src/dominio/mapa.ts
+@@ -0,0 +1,120 @@
++import type { EsperaDoMapa, PontoDoMapa, Ramo } from '../nro/ramos';
++import type { Evento, Item, OrdemMudanca, PedidoMudanca, Pessoa } from './tipos';
++import { data, diasEntre, hora } from './datas';
++import { FUNCAO, prontaParaLiberar, vezDe } from './ordem';
++
++/* As mudanças como um mapa de ramos. O tronco é o que está Released. Um
++   ramo é uma mudança inteira: nasce no Change Request, continua na Change
++   Order que ele origina e volta ao tronco no release. Aqui só se decide o
++   que cada coisa é; quem desenha é MapaDeRamos, da biblioteca. */
++
++export interface Mapa {
++  ramos: Ramo[];
++  espera: EsperaDoMapa[];
++  historico: PontoDoMapa[];
++  /** quem está com cópia de trabalho em check-out agora */
++  editando: string[];
++}
++
++const aberta = (o: OrdemMudanca) => o.estado !== 'liberada' && o.estado !== 'cancelada';
++const maiuscula = (s: string) => s.replace(/^./, c => c.toUpperCase());
++
++/** A triagem é da Qualidade e do Owner do item. */
++export const podeTriar = (p: PedidoMudanca, eu: Pessoa | undefined, item: Item | undefined) =>
++  !!eu && p.estado === 'em-triagem' && (eu.funcoes.includes('qualidade') || item?.dono === eu.id);
++
++/** A CO em Draft que já altera um dos itens do pedido: o lugar natural dele. */
++export const ordemParaJuntar = (p: PedidoMudanca, ordens: OrdemMudanca[]) =>
++  ordens.find(o => o.estado === 'em-preparacao' && !o.lock && o.itens.some(x => x.codigo === p.item || p.itensJunto.includes(x.codigo)));
++
++/** Quem está com check-out numa CO: o último check-out sem check-in depois. */
++export function emCheckout(o: OrdemMudanca): string[] {
++  const com = new Map<string, string>();
++  for (const e of [...o.eventos].sort((a, b) => a.em.localeCompare(b.em))) {
++    const item = /\b[A-Z]{3}-[A-Z]{3}-\d{3}(?:-\d{1,3})?\b/.exec(e.texto)?.[0] ?? '';
++    if (/^fez check-out/.test(e.texto)) com.set(item, e.pessoa);
++    else if (/^(fez check-in|desfez o check-out)/.test(e.texto)) com.delete(item);
++  }
++  return aberta(o) ? [...new Set(com.values())] : [];
++}
++
++/** O que a linha diz: o conteúdo do ato. O verbo fica na direita. */
++function ler(o: OrdemMudanca, e: Evento): Pick<PontoDoMapa, 'titulo' | 'ato' | 'tipo'> {
++  const depois = (s: string) => maiuscula(s.slice(s.indexOf(':') + 1).trim());
++  const assinou = o.aprovacoes.find(a => a.pessoa === e.pessoa && a.em === e.em);
++  const t = e.texto;
++  if (/^abriu/.test(t)) return { tipo: 'ato', titulo: /CR-\d+/.test(t) ? `Change Order do ${/CR-\d+/.exec(t)![0]}` : o.titulo, ato: { n: 'mais', rotulo: 'Abriu CO' } };
++  if (/^criou/.test(t)) return { tipo: 'ato', titulo: maiuscula(t.replace(/^criou as? /, '')), ato: { n: 'copiar', rotulo: 'Preparou' } };
++  if (/^fez check-in/.test(t)) return { tipo: 'ato', titulo: maiuscula(t.replace(/^fez check-in da /, '').replace(/: iteração/, ', iteração')), ato: { n: 'subir', rotulo: 'Check-in' } };
++  if (/^fez check-out/.test(t)) return { tipo: 'ato', titulo: t.replace(/^fez check-out da /, ''), ato: { n: 'editar', rotulo: 'Check-out' } };
++  if (/^desfez o check-out/.test(t)) return { tipo: 'ato', titulo: maiuscula(t.replace(/^desfez o /, '')), ato: { n: 'desfazer', rotulo: 'Desfez' } };
++  if (/^submeteu/.test(t)) return { tipo: 'ato', titulo: `Proposta ${/In \w+/.exec(t)?.[0] ?? ''}, itens afetados em lock`, ato: { n: 'enviar', rotulo: 'Submeteu' } };
++  if (/^aprovou/.test(t)) return { tipo: 'ato', titulo: assinou?.comentario ?? `Aprovação: ${/\((.+)\)/.exec(t)?.[1] ?? 'CO'}`, ato: { n: 'visto', rotulo: 'Aprovou', tom: 'ok' } };
++  if (/^emitiu parecer/.test(t)) return { tipo: 'ato', titulo: assinou?.comentario ?? 'Parecer favorável do Reviewer', ato: { n: 'visto', rotulo: 'Parecer', tom: 'ok' } };
++  if (/^devolveu/.test(t)) return { tipo: 'ato', titulo: depois(t), ato: { n: 'voltar', rotulo: 'Devolveu', tom: 'atencao' } };
++  if (/^fez o release/.test(t)) return { tipo: 'entra', titulo: o.titulo, ato: { n: 'visto', rotulo: 'Released', tom: 'ok' } };
++  if (/^juntou/.test(t)) return { tipo: 'ato', titulo: `${/CR-\d+/.exec(t)?.[0] ?? 'Change Request'} nesta Change Order`, ato: { n: 'ramo', rotulo: 'Juntou' } };
++  if (/^removeu o lock/.test(t)) return { tipo: 'ato', titulo: 'Branch sem lock', ato: { n: 'cadeado-aberto', rotulo: 'Unlock' } };
++  if (/lock/.test(t)) return { tipo: 'ato', titulo: depois(t), ato: { n: 'cadeado', rotulo: 'Lock' } };
++  return { tipo: 'ato', titulo: maiuscula(t) };
++}
++
++/** "Falta: Qualidade e CCB." */
++function falta(o: OrdemMudanca): string {
++  if (prontaParaLiberar(o)) return 'Aprovações concluídas, falta o release.';
++  const quem = o.aprovacoes.filter(a => a.estado === 'pendente' && a.tipo === (o.estado === 'em-revisao' ? 'parecer' : 'aprovacao')).map(a => FUNCAO[a.funcao].rotulo);
++  return `${o.estado === 'em-revisao' ? 'Falta o parecer' : 'Falta a aprovação'}: ${quem.length > 1 ? `${quem.slice(0, -1).join(', ')} e ${quem.at(-1)}` : quem[0]}.`;
++}
++
++export function montarMapa({ pedidos, ordens, eu, agora, pessoa, item }: {
++  pedidos: PedidoMudanca[]; ordens: OrdemMudanca[]; eu: Pessoa | undefined; agora: string;
++  pessoa: (id: string) => Pessoa | undefined; item: (codigo: string) => Item | undefined;
++}): Mapa {
++  const dia = (em: string) => { const d = diasEntre(em, agora); return d === 0 ? 'hoje' : d === 1 ? 'ontem' : data(em).slice(0, 5); };
++  const porCodigo = new Map(ordens.map(o => [o.codigo, o]));
++  const ramoDo = (p: PedidoMudanca) => (p.ordem && porCodigo.has(p.ordem) ? p.ordem : p.codigo);
++
++  /* cada ato, no ramo dele */
++  const atos: Array<Evento & { ramo: string; ponto: Pick<PontoDoMapa, 'titulo' | 'ato' | 'tipo' | 'href'> }> = [];
++  for (const p of pedidos) {
++    atos.push({ em: p.abertoEm, pessoa: p.abertoPor, texto: '', ramo: ramoDo(p), ponto: { tipo: 'ato', titulo: p.titulo, ato: { n: 'pedido', rotulo: 'Abriu CR' } } });
++    if (p.estado === 'recusado' && p.decisao) atos.push({ em: p.decisao.em, pessoa: p.decisao.pessoa, texto: '', ramo: p.codigo, ponto: { tipo: 'fim', titulo: p.decisao.motivo ?? p.titulo, ato: { n: 'fechar', rotulo: 'Recusou', tom: 'erro' } } });
++  }
++  for (const o of ordens) {
++    const eventos = o.eventos.some(e => /^abriu/.test(e.texto)) ? o.eventos : [...o.eventos, { em: o.abertaEm, pessoa: o.dona, texto: 'abriu a CO' }];
++    for (const e of eventos) atos.push({ ...e, ramo: o.codigo, ponto: { ...ler(o, e), href: `/mudancas/ordens/${o.codigo}` } });
++  }
++  /* no mesmo minuto, abrir vem antes de preparar */
++  const peso = (t: string) => (t === '' ? 0 : /^abriu/.test(t) ? 1 : 2);
++  atos.sort((a, b) => b.em.localeCompare(a.em) || peso(b.texto) - peso(a.texto));
++
++  const nasceu = new Map<string, string>();
++  for (const a of atos) nasceu.set(a.ramo, a.em);   // do mais novo ao mais velho: fica o primeiro
++  const primeiro = new Map<string, number>();
++  atos.forEach((a, i) => primeiro.set(a.ramo, i));
++
++  const ramos = [...nasceu.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([id], i): Ramo => {
++    const o = porCodigo.get(id);
++    return { id, nome: id, cor: i, ...(o && emCheckout(o).length ? { vivo: true } : {}) };
++  });
++
++  const historico = atos.map((a, i): PontoDoMapa => ({
++    id: `${a.ramo}:${a.em}:${i}`, ramo: a.ramo, dia: dia(a.em), hora: hora(a.em), pessoa: pessoa(a.pessoa) ?? null,
++    ...a.ponto, ...(primeiro.get(a.ramo) === i ? { tipo: 'inicio' as const } : {}),
++  }));
++
++  const espera: EsperaDoMapa[] = [];
++  for (const r of ramos) {
++    const p = pedidos.find(x => x.codigo === r.id && x.estado === 'em-triagem');
++    if (p) {
++      const minha = podeTriar(p, eu, item(p.item));
++      espera.push({ id: p.codigo, ramo: r.id, dia: dia(p.abertoEm), pessoa: pessoa(p.abertoPor) ?? null, titulo: p.titulo, sub: `Triagem: Qualidade e ${pessoa(item(p.item)?.dono ?? '')?.nome ?? 'Owner do item'}.`, acao: minha ? 'Analisar' : 'Ver', principal: minha });
++    }
++    const o = porCodigo.get(r.id);
++    if (o && (o.estado === 'em-revisao' || o.estado === 'em-aprovacao')) {
++      const minha = !!vezDe(o, eu?.id) || (prontaParaLiberar(o) && !!eu?.funcoes.includes('qualidade'));
++      espera.push({ id: o.codigo, ramo: r.id, dia: dia(nasceu.get(r.id)!), pessoa: pessoa(o.dona) ?? null, titulo: o.titulo, sub: falta(o), acao: minha ? 'Analisar' : 'Ver', principal: minha });
++    }
++  }
++  return { ramos, espera, historico, editando: [...new Set(ordens.flatMap(emCheckout))] };
++}
+diff --git a/web/src/dominio/tipos.ts b/web/src/dominio/tipos.ts
+index 1400014..7628016 100644
+--- a/web/src/dominio/tipos.ts
++++ b/web/src/dominio/tipos.ts
+@@ -186,6 +186,8 @@ export interface PedidoMudanca {
+   abertoPor: string;
+   abertoEm: string;
+   ordem?: string;
++  /** a triagem: quem decidiu, quando e, na recusa, por quê */
++  decisao?: { em: string; pessoa: string; motivo?: string };
+ }
+ 
+ export type EtapaOrdem = 'preparar' | 'revisar' | 'aprovar' | 'liberar';
+diff --git a/web/src/estilos/docs.css b/web/src/estilos/docs.css
+new file mode 100644
+index 0000000..16ad238
+--- /dev/null
++++ b/web/src/estilos/docs.css
+@@ -0,0 +1,31 @@
++/* O que é só do Docs, com os tokens da biblioteca. */
++
++/* ---------- mapa das mudanças: o que vai dentro do cartão ---------- */
++.cr-vista{margin-bottom:var(--vao)}
++.cr-agora{display:flex;gap:14px;font-size:var(--t-menor)}
++.n-ramo-cartao>p{max-width:var(--medida);color:var(--tinta-2)}
++.n-ramo-cartao>*+*{margin-top:var(--e4)}
++.n-ramo-cartao .n-nota{margin-bottom:0}
++.cr-itens{list-style:none;margin-inline:0;padding:0;border-block:1px solid var(--linha)}
++.cr-itens li{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 14px;align-items:center;min-height:40px;padding:6px 0;font-size:var(--t-menor)}
++.cr-itens li+li{border-top:1px solid var(--linha)}
++.cr-itens li>span:nth-child(2){color:var(--tinta-2);overflow-wrap:anywhere}
++.cr-rev{display:inline-flex;align-items:center;gap:6px;color:var(--tinta-3)}
++.cr-rev b{padding:1px 7px;border-radius:var(--raio-p);background:var(--acento-fundo);color:var(--acento);font-weight:550}
++.cr-rev svg{width:14px;height:14px}
++.cr-fatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-inline:0;margin-bottom:0}
++.cr-fatos dt{font-size:var(--t-menor);color:var(--tinta-3)}
++.cr-fatos dd{margin:0}
++.cr-assinaturas{display:grid;gap:10px;font-size:var(--t-menor)}
++.cr-assinaturas ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;margin:0;padding:0;list-style:none}
++.cr-assinaturas li{display:flex;align-items:center;gap:10px;min-height:44px}
++.cr-assinaturas li>span:nth-child(2){flex:1;min-width:0;font-weight:500}
++.cr-assinaturas small{display:block;font-weight:400;color:var(--tinta-3)}
++.cr-recusa{display:flex;flex-wrap:wrap;gap:8px}
++.cr-recusa label{flex:0 0 100%;font-size:var(--t-menor);font-weight:550}
++.cr-recusa input{flex:1 1 240px;min-width:0}
++@media (max-width:760px){
++  .cr-itens li{grid-template-columns:minmax(0,1fr) auto}
++  .cr-itens li>span:nth-child(2){grid-column:1/-1;grid-row:2}
++  .cr-fatos,.cr-assinaturas ul{grid-template-columns:minmax(0,1fr)}
++}
+diff --git a/web/src/estilos/index.css b/web/src/estilos/index.css
+new file mode 100644
+index 0000000..9f8702a
+--- /dev/null
++++ b/web/src/estilos/index.css
+@@ -0,0 +1,3 @@
++/* app.css desce para a camada antiga; o que é só do Docs e continua vai para docs.css, em telas */
++@import './app.css' layer(antigo);
++@import './docs.css' layer(telas);
+diff --git a/web/src/main.tsx b/web/src/main.tsx
+index 55f95cf..7120aef 100644
+--- a/web/src/main.tsx
++++ b/web/src/main.tsx
+@@ -5,32 +5,21 @@ import { RouterProvider } from '@tanstack/react-router';
+ import { ApiProvider } from './api/contexto';
+ import { escolherApi } from './api';
+ import { criarRouter } from './rotas';
+-import { ToastProvider } from './ui/sobreposicoes';
+-import { instalarDicas } from './ui/dica';
+-import './estilos/app.css';
+-
+-// o tema escolhido vale antes de a página pintar, como no SOMA
+-try {
+-  if (localStorage.getItem('nd.tema') === 'claro') document.documentElement.dataset.tema = 'claro';
+-} catch {
+-  /* sem armazenamento: tema escuro */
+-}
+-
+-instalarDicas();
++import { ligarLinks } from './nro';
++import './estilos/index.css';
+ 
+ const api = escolherApi();
+ const queryClient = new QueryClient({
+   defaultOptions: { queries: { refetchOnWindowFocus: false, staleTime: 5_000 } },
+ });
+ const router = criarRouter(queryClient);
++ligarLinks(para => void router.navigate({ href: para }));
+ 
+ createRoot(document.getElementById('app')!).render(
+   <StrictMode>
+     <ApiProvider api={api}>
+       <QueryClientProvider client={queryClient}>
+-        <ToastProvider>
+           <RouterProvider router={router} />
+-        </ToastProvider>
+       </QueryClientProvider>
+     </ApiProvider>
+   </StrictMode>,
+diff --git a/web/src/rotas.tsx b/web/src/rotas.tsx
+index f9a9c13..368749d 100644
+--- a/web/src/rotas.tsx
++++ b/web/src/rotas.tsx
+@@ -96,9 +96,9 @@ export const rotaExportar = createRoute({
+ export const rotaPedidos = createRoute({
+   getParentRoute: () => raiz,
+   path: '/mudancas/pedidos',
+-  validateSearch: (s: Record<string, unknown>): { sel?: string } => {
++  validateSearch: (s: Record<string, unknown>): { sel?: string; vista?: 'lista' } => {
+     const sel = texto(s.sel);
+-    return sel ? { sel } : {};
++    return { ...(sel ? { sel } : {}), ...(s.vista === 'lista' ? { vista: 'lista' as const } : {}) };
+   },
+   component: Pedidos,
+ });
+diff --git a/web/src/telas/MapaPedidos.tsx b/web/src/telas/MapaPedidos.tsx
+new file mode 100644
+index 0000000..a5c4ce9
+--- /dev/null
++++ b/web/src/telas/MapaPedidos.tsx
+@@ -0,0 +1,146 @@
++import { useNavigate } from '@tanstack/react-router';
++import { useMemo, useState } from 'react';
++import { useItensPorCodigo, useNomes, useOrdens, useSessao, useTriar } from '../api/consultas';
++import type { ItemAfetado, OrdemMudanca, PedidoMudanca } from '../dominio/tipos';
++import { hora, quando } from '../dominio/datas';
++import { montarMapa, ordemParaJuntar, podeTriar } from '../dominio/mapa';
++import { FUNCAO } from '../dominio/ordem';
++import { CRITERIOS_IMPACTO, RITOS } from '../dominio/rito';
++import { avisar, Botao, Estado, falhou, Ic, MapaDeRamos, Nota, Progresso, Retrato } from '../nro';
++import { ComCodigos, LinkCodigo, useAgora } from './comum';
++
++/* O mapa das mudanças: o que está Released é o tronco, cada mudança é um
++   ramo. O que espera decisão fica acima da linha do agora e se decide ali
++   mesmo; a assinatura de uma CO continua na página dela. */
++
++const PASSO = 10;
++
++export function MapaPedidos({ pedidos, aberto, abrir }: { pedidos: PedidoMudanca[]; aberto?: string; abrir: (id: string | undefined) => void }) {
++  const { data: ordens = [] } = useOrdens();
++  const { data: sessao } = useSessao();
++  const { pessoa } = useNomes();
++  const item = useItensPorCodigo();
++  const agora = useAgora();
++  const [ver, setVer] = useState(PASSO);
++  const mapa = useMemo(() => montarMapa({ pedidos, ordens, eu: sessao?.pessoa, agora, pessoa, item }), [pedidos, ordens, sessao, agora, pessoa, item]);
++  const comigo = mapa.espera.filter(e => e.principal).length;
++
++  return (
++    <section className="n-superficie">
++      <MapaDeRamos
++        rotulo="Mapa das mudanças"
++        tronco="Released"
++        titulo="Aguardando decisão"
++        vazio="Nenhuma mudança aguarda decisão."
++        ramos={mapa.ramos}
++        espera={mapa.espera}
++        historico={mapa.historico.slice(0, ver)}
++        agora={hora(agora)}
++        aberto={mapa.espera.some(e => e.id === aberto) ? aberto : undefined}
++        onAbrir={abrir}
++        mais={{ n: mapa.historico.length - ver, mostrar: () => setVer(mapa.historico.length) }}
++        extra={
++          <span className="cr-agora">
++            {comigo > 0 && <Estado tom="atencao">{comigo} com você</Estado>}
++            {mapa.editando.length > 0 && <Estado tom="info">{mapa.editando.length} em check-out</Estado>}
++          </span>
++        }
++        cartao={id => {
++          const p = pedidos.find(x => x.codigo === id), o = ordens.find(x => x.codigo === id);
++          return p ? <CartaoPedido p={p} ordens={ordens} abrir={abrir} /> : o ? <CartaoOrdem o={o} pedido={pedidos.find(x => x.ordem === o.codigo)} /> : null;
++        }}
++      />
++    </section>
++  );
++}
++
++function Itens({ itens }: { itens: Array<Pick<ItemAfetado, 'codigo' | 'de' | 'para'>> }) {
++  const item = useItensPorCodigo();
++  return (
++    <ul className="cr-itens" aria-label="Itens afetados">
++      {itens.map(i => (
++        <li key={i.codigo}>
++          <LinkCodigo codigo={i.codigo} />
++          <span>{item(i.codigo)?.titulo}</span>
++          <span className="cr-rev" aria-label={i.para ? `Revisão ${i.de} para ${i.para}` : undefined}>Rev. {i.de}{i.para && <><Ic n="seta-direita" /><b>{i.para}</b></>}</span>
++        </li>
++      ))}
++    </ul>
++  );
++}
++
++function CartaoPedido({ p, ordens, abrir }: { p: PedidoMudanca; ordens: OrdemMudanca[]; abrir: (id: string | undefined) => void }) {
++  const { nome } = useNomes();
++  const { data: sessao } = useSessao();
++  const item = useItensPorCodigo();
++  const agora = useAgora();
++  const navegar = useNavigate();
++  const triar = useTriar();
++  const [motivo, setMotivo] = useState<string | null>(null);
++  const junto = ordemParaJuntar(p, ordens);
++  const comuns = junto ? [p.item, ...p.itensJunto].filter(c => junto.itens.some(i => i.codigo === c)) : [];
++  const afeta = CRITERIOS_IMPACTO.slice(0, 3).filter((_, i) => p.respostas[i] === 'sim'), duvida = CRITERIOS_IMPACTO.filter((_, i) => p.respostas[i] === 'nao-sei');
++  const decidir = (triagem: Parameters<typeof triar.mutate>[0]['triagem']) =>
++    triar.mutate({ codigo: p.codigo, triagem }, {
++      onSuccess: r => {
++        abrir(undefined);
++        requestAnimationFrame(() => document.querySelector<HTMLElement>('.n-ramos .espera button')?.focus());
++        avisar(r.estado === 'recusado' ? `${p.codigo} recusado.` : `${p.codigo} na ${r.ordem}.`, r.ordem ? { acao: { rotulo: `Abrir ${r.ordem}`, fazer: () => void navegar({ to: '/mudancas/ordens/$codigo', params: { codigo: r.ordem! } }) } } : {});
++      },
++      onError: falhou,
++    });
++
++  return (
++    <>
++      <p>{p.problema}</p>
++      <Itens itens={[p.item, ...p.itensJunto].map(c => ({ codigo: c, de: item(c)?.revisao ?? '', para: '' }))} />
++      <dl className="cr-fatos">
++        <div><dt>Solicitante</dt><dd>{nome(p.abertoPor)}, {quando(p.abertoEm, agora)}</dd></div>
++        <div><dt>Workflow</dt><dd>{RITOS[p.rito].nome}</dd></div>
++        <div><dt>Origem</dt><dd><ComCodigos texto={p.origem} /></dd></div>
++        <div><dt>Impacto</dt><dd>{afeta.length ? afeta.map(c => c.rotulo).join(', ') : duvida.length ? `${duvida.map(c => c.rotulo).join(', ')} a confirmar` : 'Sem impacto apontado'}</dd></div>
++      </dl>
++      {junto && <Nota tom="info" titulo={`${junto.codigo} já altera ${comuns.join(' e ')}`} />}
++      {!podeTriar(p, sessao?.pessoa, item(p.item)) ? null : motivo === null ? (
++        <div className="n-acoes">
++          {junto && <Botao type="button" tipo="confirma" ocupado={triar.isPending} onClick={() => decidir({ decisao: 'juntar', ordem: junto.codigo })}>Juntar à {junto.codigo}</Botao>}
++          <Botao type="button" tipo={junto ? 'ghost' : 'confirma'} ocupado={!junto && triar.isPending} onClick={() => decidir({ decisao: 'aceitar' })}>{junto ? 'Abrir outra CO' : 'Aceitar'}</Botao>
++          <Botao type="button" tipo="ghost" onClick={() => setMotivo('')}>Recusar</Botao>
++        </div>
++      ) : (
++        <form className="cr-recusa" onSubmit={e => { e.preventDefault(); decidir({ decisao: 'recusar', motivo }); }}>
++          <label htmlFor={`rec-${p.codigo}`}>Motivo da recusa</label>
++          <input id={`rec-${p.codigo}`} autoFocus value={motivo} onChange={e => setMotivo(e.target.value)} minLength={10} required />
++          <Botao type="submit" tipo="perigo" ocupado={triar.isPending}>Recusar</Botao>
++          <Botao type="button" tipo="ghost" onClick={() => setMotivo(null)}>Cancelar</Botao>
++        </form>
++      )}
++    </>
++  );
++}
++
++function CartaoOrdem({ o, pedido }: { o: OrdemMudanca; pedido?: PedidoMudanca }) {
++  const { pessoa } = useNomes();
++  const { data: sessao } = useSessao();
++  const feitas = o.aprovacoes.filter(a => a.estado !== 'pendente').length;
++  const minha = o.aprovacoes.some(a => a.estado === 'pendente' && a.pessoa === sessao?.pessoa.id);
++  return (
++    <>
++      {pedido && <p>{pedido.problema}</p>}
++      <Itens itens={o.itens} />
++      <div className="cr-assinaturas">
++        <span>{feitas} de {o.aprovacoes.length} assinaturas</span>
++        <Progresso valor={(feitas / o.aprovacoes.length) * 100} rotulo="Assinaturas" />
++        <ul>
++          {o.aprovacoes.map(a => (
++            <li key={a.funcao}><Retrato pessoa={pessoa(a.pessoa) ?? null} tam="p" decorativo /><span>{FUNCAO[a.funcao].rotulo}<small>{pessoa(a.pessoa)?.nome}</small></span>{a.estado === 'pendente' ? <Estado tom="neutro">Pendente</Estado> : <Estado tom="ok">Assinou</Estado>}</li>
++          ))}
++        </ul>
++      </div>
++      {o.conflito && <Nota tom="atencao" titulo={`${o.conflito.ordem} altera o mesmo item`}><ComCodigos texto={o.conflito.texto} /></Nota>}
++      <div className="n-acoes">
++        <LinkCodigo codigo={o.codigo} className={minha ? 'btn solid' : 'btn ghost'}>{minha ? `Assinar a ${o.codigo}` : `Abrir a ${o.codigo}`}</LinkCodigo>
++      </div>
++    </>
++  );
++}
+diff --git a/web/src/telas/Pedidos.tsx b/web/src/telas/Pedidos.tsx
+index 5b6c467..42f82e8 100644
+--- a/web/src/telas/Pedidos.tsx
++++ b/web/src/telas/Pedidos.tsx
+@@ -5,21 +5,24 @@ import type { PedidoMudanca } from '../dominio/tipos';
+ import { DEFINE_ESTADO_PEDIDO, ESTADOS_PEDIDO } from '../dominio/estados';
+ import { CRITERIOS_IMPACTO, DEFINE_CR, RESPOSTAS, RITOS, sugerirRito } from '../dominio/rito';
+ import { dataHora, numero, quando } from '../dominio/datas';
++import { Recorte } from '../nro';
+ import { Cabecalho, Cartao, cx, ErroTela, PillDef, SectionNav, Spec, Vazio } from '../ui/base';
+ import { Dica } from '../ui/dica';
+ import { FluxoPedido } from '../ui/grafos';
+ import { Carregando, ComCodigos, LinkCodigo, useAgora } from './comum';
++import { MapaPedidos } from './MapaPedidos';
+ 
+ /* Change Requests: a entrada das mudanças. Qualquer pessoa abre um CR;
+    a triagem (Qualidade e Owner do item) aceita, junta a uma CO aberta
+-   ou recusa, sempre com o motivo registrado. */
++   ou recusa, sempre com o motivo registrado. O mapa mostra as mudanças em
++   curso como ramos; a lista, todos os CR com o detalhe ao lado. */
+ 
+ const rota = getRouteApi('/mudancas/pedidos');
+ type Grupo = 'triagem' | 'decididos' | 'todos';
+ const ESTREITO = '(max-width: 1180px)';
+ 
+ export function Pedidos() {
+-  const { sel } = rota.useSearch();
++  const { sel, vista } = rota.useSearch();
+   const navegar = rota.useNavigate();
+   const q = usePedidos();
+   const agora = useAgora();
+@@ -35,14 +38,13 @@ export function Pedidos() {
+   const escolhido = todos.find(p => p.codigo === sel);
+ 
+   const escolher = (codigo: string) => {
+-    void navegar({ search: { sel: sel === codigo ? undefined : codigo }, replace: true });
++    void navegar({ search: { vista, sel: sel === codigo ? undefined : codigo }, replace: true });
+     if (window.matchMedia(ESTREITO).matches) setTimeout(() => document.getElementById('pedido-detalhe')?.scrollIntoView({ behavior: 'smooth' }), 60);
+   };
+ 
+   return (
+     <>
+       <Cabecalho
+-        eyebrow="Mudanças"
+         titulo="Change Requests"
+         dica={DEFINE_CR}
+         acoes={
+@@ -51,6 +53,10 @@ export function Pedidos() {
+           </Link>
+         }
+       />
++      <div className="cr-vista">
++        <Recorte rotulo="Visualização" atual={vista ?? 'mapa'} onMudar={v => void navegar({ search: { sel, ...(v === 'lista' ? { vista: 'lista' as const } : {}) }, replace: true })} itens={[{ k: 'mapa', rotulo: 'Mapa' }, { k: 'lista', rotulo: 'Lista' }]} />
++      </div>
++      {vista !== 'lista' ? <MapaPedidos pedidos={todos} aberto={sel} abrir={codigo => void navegar({ search: { sel: codigo }, replace: true, resetScroll: false })} /> : <>
+       <SectionNav<Grupo>
+         rotulo="Change Requests"
+         atual={grupo}
+@@ -107,6 +113,7 @@ export function Pedidos() {
+           {escolhido ? <Detalhe p={escolhido} /> : <Estados />}
+         </aside>
+       </div>
++      </>}
+     </>
+   );
+ }
+diff --git a/web/src/testes/mapa.test.ts b/web/src/testes/mapa.test.ts
+new file mode 100644
+index 0000000..10b275f
+--- /dev/null
++++ b/web/src/testes/mapa.test.ts
+@@ -0,0 +1,102 @@
++import { beforeEach, describe, expect, it } from 'vitest';
++import { SimuladaApi } from '../api/simulada/SimuladaApi';
++import type { Item, Pessoa } from '../dominio/tipos';
++import { montarMapa, ordemParaJuntar } from '../dominio/mapa';
++
++/* O mapa das mudanças e a triagem que ele oferece. */
++
++let api: SimuladaApi;
++let pessoas: Pessoa[];
++let itens: Item[];
++
++beforeEach(async () => {
++  api = new SimuladaApi(null, false);
++  pessoas = await api.pessoas();
++  itens = (await api.acervo({})).itens;
++});
++
++async function mapa() {
++  const [pedidos, ordens, { pessoa: eu }] = await Promise.all([api.pedidos(), api.ordens(), api.sessao()]);
++  return montarMapa({ pedidos, ordens, eu, agora: api.agora(), pessoa: id => pessoas.find(p => p.id === id), item: c => itens.find(i => i.codigo === c) });
++}
++
++describe('mapa das mudanças', () => {
++  it('o Change Request e a CO que ele origina são um ramo só, na ordem em que abriram', async () => {
++    const m = await mapa();
++    expect(m.ramos.map(r => r.id)).toEqual(['CO-0040', 'CO-0042', 'CO-0041', 'CO-0043', 'CO-0045', 'CR-0119', 'CO-0044', 'CR-0121']);
++    expect(m.historico.filter(p => p.ramo === 'CO-0042').at(-1)).toMatchObject({ tipo: 'inicio', titulo: 'Confirmação da intenção em duas janelas antes do disparo', ato: { rotulo: 'Abriu CR' } });
++  });
++
++  it('acima da linha: a triagem e as CO com assinatura pendente, da mais antiga à mais nova', async () => {
++    const m = await mapa();
++    expect(m.espera.map(e => e.id)).toEqual(['CO-0042', 'CO-0041', 'CO-0043', 'CR-0119', 'CR-0121']);
++    expect(m.espera[0]!.sub).toBe('Falta a aprovação: Qualidade e CCB.');
++    expect(m.espera[2]!.sub).toBe('Falta o parecer: Reviewer.');
++  });
++
++  it('a decisão é de quem está na sessão', async () => {
++    await api.trocarPessoa('ana');
++    expect((await mapa()).espera.filter(e => e.principal).map(e => e.id)).toEqual(['CO-0042', 'CR-0119', 'CR-0121']);
++    await api.trocarPessoa('elisa');
++    expect((await mapa()).espera.filter(e => e.principal).map(e => e.id)).toEqual(['CO-0042']);
++  });
++
++  it('o release volta ao tronco, e o check-out deixa o ramo vivo', async () => {
++    const m = await mapa();
++    expect(m.historico.find(p => p.tipo === 'entra')?.ramo).toBe('CO-0040');
++    expect(m.ramos.filter(r => r.vivo).map(r => r.id)).toEqual(['CO-0044']);
++    expect(m.editando).toEqual(['diego']);
++  });
++
++  it('cada ramo nasce uma vez, e nada vem depois do nascimento', async () => {
++    const m = await mapa();
++    for (const r of m.ramos) {
++      const pontos = m.historico.filter(p => p.ramo === r.id);
++      expect(pontos.filter(p => p.tipo === 'inicio')).toHaveLength(1);
++      expect(pontos.at(-1)!.tipo).toBe('inicio');
++    }
++  });
++});
++
++describe('triagem do Change Request', () => {
++  it('somente a Qualidade ou o Owner do item', async () => {
++    await api.trocarPessoa('elisa');
++    await expect(api.triarPedido('CR-0121', { decisao: 'aceitar' })).rejects.toThrow('Triagem somente pela Qualidade ou pelo Owner do item.');
++  });
++
++  it('aceitar abre a CO com a cópia de trabalho de cada item, e o ramo segue nela', async () => {
++    await api.trocarPessoa('ana');
++    const p = await api.triarPedido('CR-0119', { decisao: 'aceitar' });
++    expect(p).toMatchObject({ estado: 'aceito', ordem: 'CO-0046', decisao: { pessoa: 'ana' } });
++    const o = await api.ordem('CO-0046');
++    expect(o).toMatchObject({ estado: 'em-preparacao', dona: 'diego', itens: [{ codigo: 'NRO-PRO-015', de: 'F', para: 'G' }] });
++    expect(o.aprovacoes.map(a => a.funcao)).toEqual(['revisor', 'dona', 'qualidade']);
++    const { revisoes, item } = await api.item('NRO-PRO-015');
++    expect(revisoes[0]).toMatchObject({ letra: 'G', proposta: true, ordem: 'CO-0046' });
++    expect(item).toMatchObject({ revisao: 'F', emOrdem: 'CO-0046', revisaoProposta: 'G' });
++    const m = await mapa();
++    expect(m.espera.map(e => e.id)).not.toContain('CR-0119');
++    expect(m.historico.filter(x => x.ramo === 'CO-0046').map(x => x.tipo)).toEqual(['ato', 'inicio']);
++    await expect(api.triarPedido('CR-0119', { decisao: 'aceitar' })).rejects.toThrow('CR-0119 já decidido.');
++  });
++
++  it('juntar leva o pedido para a CO em Draft que já altera o item, sem repetir item', async () => {
++    const [pedidos, ordens] = await Promise.all([api.pedidos(), api.ordens()]);
++    expect(ordemParaJuntar(pedidos.find(p => p.codigo === 'CR-0121')!, ordens)?.codigo).toBe('CO-0044');
++    expect(ordemParaJuntar(pedidos.find(p => p.codigo === 'CR-0119')!, ordens)).toBeUndefined();
++    await api.trocarPessoa('ana');
++    expect(await api.triarPedido('CR-0121', { decisao: 'juntar', ordem: 'CO-0044' })).toMatchObject({ estado: 'juntado', ordem: 'CO-0044' });
++    const o = await api.ordem('CO-0044');
++    expect(o.itens).toHaveLength(2);
++    expect(o.origem).toContain('CR-0121');
++    await expect(api.triarPedido('CR-0119', { decisao: 'juntar', ordem: 'CO-0042' })).rejects.toThrow('CO-0042: Change Request novo somente em Draft e sem lock.');
++  });
++
++  it('recusar exige motivo, e o ramo termina sem entrar no tronco', async () => {
++    await api.trocarPessoa('ana');
++    await expect(api.triarPedido('CR-0119', { decisao: 'recusar', motivo: 'não' })).rejects.toThrow('mínimo de 10 caracteres');
++    const p = await api.triarPedido('CR-0119', { decisao: 'recusar', motivo: 'Já previsto na Rev. F.' });
++    expect(p).toMatchObject({ estado: 'recusado', decisao: { motivo: 'Já previsto na Rev. F.' } });
++    expect((await mapa()).historico.find(x => x.ramo === 'CR-0119' && x.tipo === 'fim')?.titulo).toBe('Já previsto na Rev. F.');
++  });
++});
+diff --git a/web/src/ui/base.tsx b/web/src/ui/base.tsx
+index 33348a0..57ee7f5 100644
+--- a/web/src/ui/base.tsx
++++ b/web/src/ui/base.tsx
+@@ -1,346 +1,165 @@
+-import { useId, type ButtonHTMLAttributes, type ReactNode } from 'react';
++import { Fragment, useId, type ButtonHTMLAttributes, type ReactNode } from 'react';
++import * as N from '../nro';
+ import type { Estado, Tom } from '../dominio/tipos';
+ import { DEFINE_ESTADO, ESTADOS } from '../dominio/estados';
+ import { Dica } from './dica';
+ 
+-/* Componentes finos sobre o neuro.css (design system de produção).
+-   Não estilizam nada por conta própria: escrevem a marcação que a
+-   folha já conhece (.pill, .alerta, .btn, .cab, .nav1, .seg...). */
++/* Os nomes que as telas do Docs já usam, com os blocos da biblioteca por
++   dentro. Tela nova usa src/nro direto; quando a última deixar um nome
++   destes, ele sai daqui. */
+ 
+-export function cx(...xs: Array<string | false | null | undefined>) {
+-  return xs.filter(Boolean).join(' ');
+-}
++export const cx = (...xs: Array<string | false | null | undefined>) => xs.filter(Boolean).join(' ');
++
++const TOM: Record<Tom, N.Tom> = { nominal: 'ok', caution: 'atencao', critical: 'erro', signal: 'info', idle: 'neutro' };
+ 
+ export function Pill({ tom, children, titulo }: { tom: Tom; children: ReactNode; titulo?: string }) {
+-  return (
+-    <span className={`pill st-${tom}`} title={titulo}>
+-      <span className="dt" aria-hidden="true" />
+-      {children}
+-    </span>
+-  );
++  return <N.Estado tom={TOM[tom]} title={titulo}>{children}</N.Estado>;
+ }
+ 
+-/** A pill e, quando pedida, a definição no ícone ao lado. */
+ export function PillDef({ tom, children, define }: { tom: Tom; children: ReactNode; define?: string }) {
+   if (!define) return <Pill tom={tom}>{children}</Pill>;
+-  return (
+-    <span className="pill-def">
+-      <Pill tom={tom}>{children}</Pill>
+-      <Dica texto={define} rotulo={`Definição: ${typeof children === 'string' ? children : 'estado'}`} />
+-    </span>
+-  );
++  return <span className="n-tit"><Pill tom={tom}>{children}</Pill><Dica texto={define} rotulo={typeof children === 'string' ? children : 'estado'} /></span>;
+ }
+ 
+ export function PillEstado({ estado, definir }: { estado: Estado; definir?: boolean }) {
+   const e = ESTADOS[estado];
+-  return (
+-    <PillDef tom={e.tom} define={definir ? DEFINE_ESTADO[estado] : undefined}>
+-      {e.rotulo}
+-    </PillDef>
+-  );
++  return <PillDef tom={e.tom} define={definir ? DEFINE_ESTADO[estado] : undefined}>{e.rotulo}</PillDef>;
+ }
+ 
+-const ICONE_ALERTA: Record<Tom, string> = { nominal: '✓', caution: '!', critical: '×', signal: 'i', idle: 'i' };
+-
+ export function Alerta({ tom = 'signal', titulo, children, acao }: { tom?: Tom; titulo: ReactNode; children?: ReactNode; acao?: ReactNode }) {
+-  return (
+-    <div className={`alerta st-${tom}`} role={tom === 'critical' ? 'alert' : 'status'}>
+-      <span className="ic" aria-hidden="true">
+-        {ICONE_ALERTA[tom]}
+-      </span>
+-      <div className="alerta-corpo">
+-        <b>{titulo}</b>
+-        {children && <p>{children}</p>}
+-        {acao && <div className="alerta-acao">{acao}</div>}
+-      </div>
+-    </div>
+-  );
++  return <N.Nota tom={TOM[tom]} titulo={titulo} acao={acao}>{children}</N.Nota>;
+ }
+ 
+ export type Variante = 'solid' | 'ghost' | 'claro' | 'danger';
++const TIPO = { solid: 'solid', ghost: 'ghost', claro: 'ghost', danger: 'perigo' } as const;
+ 
+-export function Botao({ variante = 'ghost', mini, className, children, ...resto }: ButtonHTMLAttributes<HTMLButtonElement> & { variante?: Variante; mini?: boolean }) {
+-  return (
+-    <button type="button" className={cx('btn', variante, mini && 'mini', className)} {...resto}>
+-      {children}
+-    </button>
+-  );
+-}
+-
+-export function Eyebrow({ children }: { children: ReactNode }) {
+-  return <span className="eyebrow">{children}</span>;
++export function Botao({ variante = 'ghost', ...resto }: ButtonHTMLAttributes<HTMLButtonElement> & { variante?: Variante; mini?: boolean }) {
++  return <N.Botao type="button" tipo={TIPO[variante]} {...resto} />;
+ }
+ 
+ export function Rotulo({ children, as: Tag = 'span' }: { children: ReactNode; as?: 'span' | 'h2' | 'h3' | 'dt' }) {
+-  return <Tag className="rotulo">{children}</Tag>;
++  return <Tag className="n-rot">{children}</Tag>;
+ }
+ 
+-/* O cabeçalho da tela: sem texto de apresentação. A definição do que
+-   a tela mostra, quando precisa existir, fica no ícone ao lado do título. */
+-export function Cabecalho({
+-  voltar,
+-  trilha,
+-  eyebrow,
+-  titulo,
+-  acoes,
+-  meta,
+-  dica,
+-}: {
+-  voltar?: ReactNode;
+-  trilha?: ReactNode[];
+-  eyebrow?: ReactNode;
+-  titulo: ReactNode;
+-  acoes?: ReactNode;
+-  meta?: ReactNode;
+-  dica?: string;
++/** eyebrow: o que ficava em caixa alta acima do título desce para a linha de dados. */
++export function Cabecalho({ voltar, trilha, eyebrow, titulo, acoes, meta, dica }: {
++  voltar?: ReactNode; trilha?: ReactNode[]; eyebrow?: ReactNode; titulo: ReactNode; acoes?: ReactNode; meta?: ReactNode; dica?: string;
+ }) {
+   return (
+-    <header className="cab">
++    <header className="n-cab">
+       {voltar}
+-      {trilha && (
+-        <nav className="trilha" aria-label="Você está em">
+-          {trilha.map((t, i) => (
+-            <span key={i}>{t}</span>
+-          ))}
+-        </nav>
+-      )}
+-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+-      <div className="cab-linha">
+-        <h1>
+-          {titulo}
+-          {dica && <Dica texto={dica} rotulo="Definição" />}
+-        </h1>
+-        {acoes && <div className="cab-acoes">{acoes}</div>}
++      {trilha && <nav className="n-trilha" aria-label="Trilha">{trilha.map((t, i) => <Fragment key={i}>{t}</Fragment>)}</nav>}
++      <div className="n-cab-linha">
++        {dica ? <div className="n-tit"><h1>{titulo}</h1><Dica texto={dica} rotulo={typeof titulo === 'string' ? titulo : 'esta tela'} /></div> : <h1>{titulo}</h1>}
++        {acoes && <div className="n-cab-acoes">{acoes}</div>}
+       </div>
+-      {meta && <div className="cab-meta">{meta}</div>}
++      {(eyebrow || meta) && <div className="n-cab-meta">{eyebrow && <span>{eyebrow}</span>}{meta}</div>}
+     </header>
+   );
+ }
+ 
+-export function Codigo({ children }: { children: ReactNode }) {
+-  return <span className="cab-cod">{children}</span>;
+-}
++export const Codigo = ({ children }: { children: ReactNode }) => <span className="n-cod">{children}</span>;
+ 
+-export interface OpcaoNav<K extends string> {
+-  chave: K;
+-  rotulo: ReactNode;
+-  n?: number;
+-  /** contador de pendência da pessoa: Synapse */
+-  sua?: boolean;
+-}
++export interface OpcaoNav<K extends string> { chave: K; rotulo: ReactNode; n?: number; /** contador de pendência da pessoa: Synapse */ sua?: boolean }
+ 
+-/** SectionNav: sempre o primeiro seletor da tela. */
++/** As seções da tela. */
+ export function SectionNav<K extends string>({ itens, atual, aoEscolher, rotulo }: { itens: OpcaoNav<K>[]; atual: K; aoEscolher: (k: K) => void; rotulo: string }) {
+   return (
+-    <nav className="nav1" aria-label={rotulo}>
++    <nav className="n-secoes" aria-label={rotulo}>
+       {itens.map(i => (
+-        <button key={i.chave} type="button" className={cx(i.chave === atual && 'on')} aria-current={i.chave === atual ? 'page' : undefined} onClick={() => aoEscolher(i.chave)}>
+-          {i.rotulo}
+-          {i.n !== undefined && <span className={cx('n', i.sua && 'sua')}>{i.n.toLocaleString('pt-BR')}</span>}
++        <button key={i.chave} type="button" aria-current={i.chave === atual ? 'page' : undefined} onClick={() => aoEscolher(i.chave)}>
++          {i.rotulo}{i.n !== undefined && <span className={cx('n', i.sua && 'sua')}>{i.n.toLocaleString('pt-BR')}</span>}
+         </button>
+       ))}
+     </nav>
+   );
+ }
+ 
+-/** Abas: o nível 2, dentro de uma seção. */
++/** O nível 2, dentro de uma seção. */
+ export function Abas<K extends string>({ itens, atual, aoEscolher, rotulo }: { itens: OpcaoNav<K>[]; atual: K; aoEscolher: (k: K) => void; rotulo: string }) {
+   return (
+-    <div className="abas" role="tablist" aria-label={rotulo}>
++    <div className="n-secoes" role="tablist" aria-label={rotulo}>
+       {itens.map(i => (
+-        <button key={i.chave} type="button" role="tab" aria-selected={i.chave === atual} className={cx('aba', i.chave === atual && 'on')} onClick={() => aoEscolher(i.chave)}>
+-          {i.rotulo}
+-          {i.n !== undefined && <span className={cx('n', i.sua && 'sua')}>{i.n}</span>}
++        <button key={i.chave} type="button" role="tab" aria-selected={i.chave === atual} onClick={() => aoEscolher(i.chave)}>
++          {i.rotulo}{i.n !== undefined && <span className={cx('n', i.sua && 'sua')}>{i.n}</span>}
+         </button>
+       ))}
+     </div>
+   );
+ }
+ 
+-/** Segmented: um filtro exclusivo. */
+ export function Segmented<K extends string>({ opcoes, valor, aoMudar, rotulo, desativadas }: { opcoes: Array<{ chave: K; rotulo: ReactNode }>; valor: K | undefined; aoMudar: (k: K) => void; rotulo: string; desativadas?: K[] }) {
+-  return (
+-    <div className="seg" role="radiogroup" aria-label={rotulo}>
+-      {opcoes.map(o => (
+-        <button key={o.chave} type="button" role="radio" aria-checked={o.chave === valor} className={cx(o.chave === valor && 'on')} disabled={desativadas?.includes(o.chave)} onClick={() => aoMudar(o.chave)}>
+-          {o.rotulo}
+-        </button>
+-      ))}
+-    </div>
+-  );
++  return <N.Recorte rotulo={rotulo} atual={valor as K} onMudar={aoMudar} itens={opcoes.map(o => ({ k: o.chave, rotulo: o.rotulo, desligado: desativadas?.includes(o.chave) }))} />;
+ }
+ 
+ export function Chip({ on, children, onClick }: { on?: boolean; children: ReactNode; onClick?: () => void }) {
+-  return (
+-    <button type="button" className={cx('chip', on && 'on')} aria-pressed={on} onClick={onClick}>
+-      {children}
+-    </button>
+-  );
++  return <N.Marcavel ligada={!!on} onMudar={() => onClick?.()}>{children}</N.Marcavel>;
+ }
+ 
+-/** Um campo de formulário. `dica`: a regra do campo, no ícone ao lado
+-    do rótulo. `nota`: um dado curto sob o campo (o número que a cópia
+-    vai receber, o nome que o arquivo vai ter). */
++/** dica: a regra do campo, no (i). nota: um dado curto embaixo (o número que a cópia vai receber). */
+ export function Campo({ rotulo, dica, nota, erro, children, id }: { rotulo: ReactNode; dica?: string; nota?: ReactNode; erro?: ReactNode; children: (id: string) => ReactNode; id?: string }) {
+-  const gerado = useId();
+-  const i = id ?? gerado;
++  const gerado = useId(), i = id ?? gerado, nome = <label htmlFor={i}>{rotulo}</label>;
+   return (
+     <div className={cx('fld', !!erro && 'erro')}>
+-      <div className="fld-rot">
+-        <label htmlFor={i}>{rotulo}</label>
+-        {dica && <Dica texto={dica} rotulo={`Regra: ${typeof rotulo === 'string' ? rotulo : 'campo'}`} />}
+-      </div>
++      {dica ? <div className="n-tit">{nome}<Dica texto={dica} rotulo={typeof rotulo === 'string' ? rotulo : 'campo'} /></div> : nome}
+       {children(i)}
+-      {erro ? (
+-        <div className="mini erro-msg" role="alert">
+-          {erro}
+-        </div>
+-      ) : (
+-        nota && <div className="mini">{nota}</div>
+-      )}
++      {erro ? <p className="n-erro" role="alert">{erro}</p> : nota && <p className="n-ajuda">{nota}</p>}
+     </div>
+   );
+ }
+ 
+ export function Spec({ pares, className }: { pares: Array<[ReactNode, ReactNode] | null | false>; className?: string }) {
+   return (
+-    <dl className={cx('spec', className)}>
+-      {pares.filter(Boolean).map((p, i) => {
+-        const [k, v] = p as [ReactNode, ReactNode];
+-        return (
+-          <div key={i}>
+-            <dt>{k}</dt>
+-            <dd>{v}</dd>
+-          </div>
+-        );
+-      })}
++    <dl className={cx('n-pares', className)}>
++      {pares.map((p, i) => p && <div key={i}><dt>{p[0]}</dt><dd>{p[1]}</dd></div>)}
+     </dl>
+   );
+ }
+ 
++/** Os passos de um formulário comprido. */
+ export function Etapas({ etapas, atual, aoEscolher, rotulo }: { etapas: string[]; atual: number; aoEscolher?: (i: number) => void; rotulo: string }) {
+   return (
+-    <ol className="etapas" aria-label={rotulo}>
+-      {etapas.map((e, i) => (
+-        <li key={e} className={cx(i < atual && 'feita', i === atual && 'atual')} aria-current={i === atual ? 'step' : undefined}>
+-          {aoEscolher && i <= atual ? (
+-            <a
+-              href="#"
+-              onClick={ev => {
+-                ev.preventDefault();
+-                aoEscolher(i);
+-              }}
+-            >
+-              <span className="n">{String(i + 1).padStart(2, '0')}</span>
+-              <span className="t">{e}</span>
+-            </a>
+-          ) : (
+-            <span className="r">
+-              <span className="n">{String(i + 1).padStart(2, '0')}</span>
+-              <span className="t">{e}</span>
+-            </span>
+-          )}
+-        </li>
+-      ))}
++    <ol className="n-caminho" aria-label={rotulo}>
++      {etapas.map((e, i) => {
++        const s = i < atual ? 'feito' : i === atual ? 'agora' : 'falta';
++        const nome = <><b title={e}>{e}</b>{s === 'feito' && <N.Ic n="visto" />}</>;
++        return (
++          <li key={e} className={s} aria-current={s === 'agora' ? 'step' : undefined}>
++            {aoEscolher && i < atual ? <button type="button" className="n-etapa" onClick={() => aoEscolher(i)}>{nome}</button> : <span className="n-etapa">{nome}</span>}
++          </li>
++        );
++      })}
+     </ol>
+   );
+ }
+ 
+-/** O estado vazio: uma linha, e a ação quando houver. */
+-export function Vazio({ glyph, titulo, texto, acao }: { glyph?: ReactNode; titulo: ReactNode; texto?: ReactNode; acao?: ReactNode }) {
+-  return (
+-    <div className="vazio">
+-      {glyph && (
+-        <div className="glyph" aria-hidden="true">
+-          {glyph}
+-        </div>
+-      )}
+-      <h3>{titulo}</h3>
+-      {texto && <p>{texto}</p>}
+-      {acao}
+-    </div>
+-  );
++export function Vazio({ titulo, texto, acao }: { glyph?: ReactNode; titulo: ReactNode; texto?: ReactNode; acao?: ReactNode }) {
++  return <div className="n-vazio"><b>{titulo}</b>{texto && <p>{texto}</p>}{acao && <div className="n-acoes">{acao}</div>}</div>;
+ }
+ 
+ export function Avatar({ nome, tamanho = 30 }: { nome: string; tamanho?: number }) {
+-  const ini = nome
+-    .split(' ')
+-    .filter(p => p.length > 2 || p === nome)
+-    .map(p => p[0])
+-    .slice(0, 2)
+-    .join('');
+-  return (
+-    <span className="avx" style={{ width: tamanho, height: tamanho, fontSize: Math.round(tamanho * 0.38) }} aria-hidden="true">
+-      {ini}
+-    </span>
+-  );
++  return <N.Retrato pessoa={{ nome }} tam={tamanho <= 30 ? 'p' : undefined} decorativo />;
+ }
+ 
+ export function Metrica({ rotulo, valor, variacao, tom }: { rotulo: string; valor: string; variacao: string; tom: 'bom' | 'ruim' | 'neutro' }) {
+-  return (
+-    <div className="metrica">
+-      <span className="rot">{rotulo}</span>
+-      <div className="val">{valor}</div>
+-      <span className={cx('var', tom === 'bom' ? 'sobe' : tom === 'ruim' ? 'desce' : 'neutro')}>{variacao}</span>
+-    </div>
+-  );
++  return <N.Metrica rotulo={rotulo} valor={valor} pe={<N.Estado fraco tom={tom === 'bom' ? 'ok' : tom === 'ruim' ? 'atencao' : 'neutro'}>{variacao}</N.Estado>} />;
+ }
+ 
+ export function Barras({ itens, rotulo }: { itens: Array<{ k: string; n: number }>; rotulo: string }) {
+   const max = Math.max(1, ...itens.map(i => i.n));
+   return (
+     <div className="barras" role="list" aria-label={rotulo}>
+-      {itens.map(i => (
+-        <div className="barra" key={i.k} role="listitem">
+-          <span className="k">{i.k}</span>
+-          <span className="trilho">
+-            <span className="fill" style={{ width: `${(100 * i.n) / max}%` }} />
+-          </span>
+-          <span className="n">{i.n}</span>
+-        </div>
+-      ))}
++      {itens.map(i => <div className="barra" key={i.k} role="listitem"><span className="k">{i.k}</span><N.Progresso valor={(100 * i.n) / max} rotulo={i.k} /><span className="n">{i.n}</span></div>)}
+     </div>
+   );
+ }
+ 
+-export function Esqueleto({ linhas = 3, altura = 44 }: { linhas?: number; altura?: number }) {
+-  return (
+-    <div className="skel-linhas aparece" aria-busy="true" aria-label="Carregando">
+-      {Array.from({ length: linhas }, (_, i) => (
+-        <div key={i} className="skel" style={{ height: altura }} />
+-      ))}
+-    </div>
+-  );
+-}
++export const Esqueleto = ({ linhas = 3 }: { linhas?: number; altura?: number }) => <N.Esqueleto linhas={linhas} />;
+ 
+ export function Cartao({ titulo, dica, acao, children, className, rotulo }: { titulo?: ReactNode; dica?: string; acao?: ReactNode; children: ReactNode; className?: string; rotulo?: string }) {
+-  return (
+-    <section className={cx('card', className)} aria-label={rotulo}>
+-      {(titulo || acao) && (
+-        <div className="card-topo">
+-          {titulo && (
+-            <h2 className="card-tit">
+-              {titulo}
+-              {dica && <Dica texto={dica} rotulo="Definição" />}
+-            </h2>
+-          )}
+-          {acao}
+-        </div>
+-      )}
+-      {children}
+-    </section>
+-  );
++  return <N.Secao titulo={titulo} info={dica} acoes={acao} className={className} aria-label={rotulo}>{children}</N.Secao>;
+ }
+ 
+-/** O estado de erro: o que falhou e a condição para seguir. */
+ export function ErroTela({ erro, acao }: { erro: unknown; acao?: ReactNode }) {
+-  const msg = erro instanceof Error ? erro.message : 'Falha de comunicação com o servidor. Recarregue a página.';
+-  return (
+-    <div className="estado-erro">
+-      <Alerta tom="critical" titulo="Falha ao carregar">
+-        {msg}
+-      </Alerta>
+-      {acao}
+-    </div>
+-  );
++  return <><N.Erro erro={erro} />{acao}</>;
+ }
+diff --git a/web/src/ui/dica.tsx b/web/src/ui/dica.tsx
+index 5297d9b..47f4138 100644
+--- a/web/src/ui/dica.tsx
++++ b/web/src/ui/dica.tsx
+@@ -1,120 +1,14 @@
+-import { Info } from 'lucide-react';
+ import type { ReactNode } from 'react';
++import { Info } from '../nro';
+ 
+-/* A instrução que precisa existir mora num ícone de informação, não no
+-   corpo da tela (PADROES §9 do SOMA). O texto abre num balão só
+-   (#dica-pop), posicionado para nunca sair da janela: abre no hover e
+-   no foco, fica fixo no clique, fecha no Escape, no clique fora e na
+-   rolagem. O conteúdo é uma definição; instrução só quando não há
+-   definição que resolva. */
++/* A explicação mora no (i) da biblioteca: abre com o mouse, o foco e o
++   toque. Aqui fica só o nome que as telas do Docs já usam. */
+ 
+ export function Dica({ texto, rotulo }: { texto: string; rotulo?: string }) {
+-  return (
+-    <button type="button" className="dica" aria-label={rotulo ?? 'Informação'} data-dica={texto}>
+-      <Info className="ic" strokeWidth={1.8} aria-hidden="true" />
+-    </button>
+-  );
++  return <Info sobre={(rotulo ?? 'esta tela').replace(/^(Definição|Regra): /, '').toLowerCase()}>{texto}</Info>;
+ }
+ 
+ /** Um termo com a definição no ícone ao lado. */
+ export function Termo({ children, define, rotulo }: { children: ReactNode; define: string; rotulo?: string }) {
+-  return (
+-    <span className="termo">
+-      {children}
+-      <Dica texto={define} rotulo={rotulo ?? `Definição: ${typeof children === 'string' ? children : 'termo'}`} />
+-    </span>
+-  );
+-}
+-
+-const estado: { alvo: HTMLElement | null; fixo: boolean } = { alvo: null, fixo: false };
+-
+-function balao(): HTMLElement {
+-  let pop = document.getElementById('dica-pop');
+-  if (!pop) {
+-    pop = document.createElement('div');
+-    pop.id = 'dica-pop';
+-    pop.setAttribute('role', 'tooltip');
+-    pop.hidden = true;
+-    document.body.appendChild(pop);
+-  }
+-  return pop;
+-}
+-
+-function mostrar(bt: HTMLElement, fixo = false) {
+-  const pop = balao();
+-  if (estado.alvo && estado.alvo !== bt) estado.alvo.removeAttribute('aria-describedby');
+-  pop.textContent = bt.dataset.dica ?? '';
+-  pop.hidden = false;
+-  estado.alvo = bt;
+-  estado.fixo = fixo;
+-  bt.setAttribute('aria-describedby', 'dica-pop');
+-  const r = bt.getBoundingClientRect();
+-  pop.style.maxWidth = `${Math.min(300, window.innerWidth - 32)}px`;
+-  const pw = pop.offsetWidth;
+-  const ph = pop.offsetHeight;
+-  const x = Math.max(16, Math.min(r.left + r.width / 2 - pw / 2, window.innerWidth - pw - 16));
+-  let y = r.bottom + 8;
+-  if (y + ph > window.innerHeight - 12) y = Math.max(12, r.top - ph - 8);
+-  pop.style.left = `${x}px`;
+-  pop.style.top = `${y}px`;
+-}
+-
+-export function esconderDica() {
+-  const pop = document.getElementById('dica-pop');
+-  if (pop) pop.hidden = true;
+-  estado.alvo?.removeAttribute('aria-describedby');
+-  estado.alvo = null;
+-  estado.fixo = false;
+-}
+-
+-const dicaDe = (t: EventTarget | null) => (t instanceof Element ? (t.closest('.dica') as HTMLElement | null) : null);
+-
+-let instalado = false;
+-/** Liga os ouvintes uma vez, na casca. */
+-export function instalarDicas() {
+-  if (instalado || typeof document === 'undefined') return;
+-  instalado = true;
+-  document.addEventListener('mouseover', e => {
+-    const b = dicaDe(e.target);
+-    if (b && !estado.fixo) mostrar(b);
+-  });
+-  document.addEventListener('mouseout', e => {
+-    const b = dicaDe(e.target);
+-    if (b && !estado.fixo && !(e.relatedTarget instanceof Node && b.contains(e.relatedTarget))) esconderDica();
+-  });
+-  document.addEventListener('focusin', e => {
+-    const b = dicaDe(e.target);
+-    if (b) mostrar(b);
+-  });
+-  document.addEventListener('focusout', e => {
+-    if (dicaDe(e.target)) esconderDica();
+-  });
+-  document.addEventListener(
+-    'click',
+-    e => {
+-      const b = dicaDe(e.target);
+-      if (b) {
+-        e.preventDefault();
+-        e.stopPropagation();
+-        if (estado.alvo === b && estado.fixo) esconderDica();
+-        else mostrar(b, true);
+-        return;
+-      }
+-      if (estado.fixo) esconderDica();
+-    },
+-    true,
+-  );
+-  document.addEventListener('keydown', e => {
+-    if (e.key === 'Escape' && estado.alvo) esconderDica();
+-  });
+-  window.addEventListener(
+-    'scroll',
+-    () => {
+-      if (estado.alvo) esconderDica();
+-    },
+-    true,
+-  );
+-  window.addEventListener('resize', () => {
+-    if (estado.alvo) esconderDica();
+-  });
++  return <span className="n-tit">{children}<Dica texto={define} rotulo={rotulo ?? (typeof children === 'string' ? children : 'termo')} /></span>;
+ }
+diff --git a/web/src/ui/sobreposicoes.tsx b/web/src/ui/sobreposicoes.tsx
+index 86102d4..c25f704 100644
+--- a/web/src/ui/sobreposicoes.tsx
++++ b/web/src/ui/sobreposicoes.tsx
+@@ -1,167 +1,27 @@
+-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+-import { createPortal } from 'react-dom';
+-import { cx } from './base';
++import { useCallback, useEffect, type ReactNode } from 'react';
++import { avisar, Escolha, Janela } from '../nro';
+ 
+-/* Diálogo (decisões), toast (confirmação passageira, 4,2 s) e o
+-   listbox próprio (nunca a lista nativa do navegador). */
++/* Os nomes de antes sobre a janela, o recado e a escolha da biblioteca. */
+ 
+ export function Dialogo({ aberto, aoFechar, titulo, children, acoes, largo }: { aberto: boolean; aoFechar: () => void; titulo: string; children: ReactNode; acoes: ReactNode; largo?: boolean }) {
+-  const ref = useRef<HTMLDivElement>(null);
+-  const antes = useRef<Element | null>(null);
+-
+-  useEffect(() => {
+-    if (!aberto) return;
+-    antes.current = document.activeElement;
+-    const foco = ref.current?.querySelector<HTMLElement>('textarea, input, select, button:not([disabled])');
+-    foco?.focus();
+-    const tecla = (e: KeyboardEvent) => {
+-      if (e.key === 'Escape') aoFechar();
+-      if (e.key === 'Tab' && ref.current) {
+-        const f = [...ref.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), textarea, input, [tabindex="0"]')];
+-        if (!f.length) return;
+-        const [primeiro, ultimo] = [f[0]!, f[f.length - 1]!];
+-        if (e.shiftKey && document.activeElement === primeiro) {
+-          e.preventDefault();
+-          ultimo.focus();
+-        } else if (!e.shiftKey && document.activeElement === ultimo) {
+-          e.preventDefault();
+-          primeiro.focus();
+-        }
+-      }
+-    };
+-    document.addEventListener('keydown', tecla);
+-    return () => {
+-      document.removeEventListener('keydown', tecla);
+-      (antes.current as HTMLElement | null)?.focus?.();
+-    };
+-  }, [aberto, aoFechar]);
+-
+-  return createPortal(
+-    <>
+-      <div className={cx('veu', aberto && 'open')} onClick={aoFechar} aria-hidden="true" />
+-      <div ref={ref} className={cx('dlg', aberto && 'open', largo && 'largo')} role="dialog" aria-modal="true" aria-label={titulo} aria-hidden={!aberto}>
+-        {aberto && (
+-          <>
+-            <h3>{titulo}</h3>
+-            <div className="dlg-corpo">{children}</div>
+-            <div className="acts">{acoes}</div>
+-          </>
+-        )}
+-      </div>
+-    </>,
+-    document.body,
+-  );
++  return <Janela aberto={aberto} onFechar={aoFechar} titulo={titulo} tamanho={largo ? 'larga' : undefined} rodape={acoes}>{children}</Janela>;
+ }
+ 
+ type TomToast = 'ok' | 'erro' | 'aviso' | 'info';
+-interface Toast {
+-  id: number;
+-  texto: string;
+-  tom: TomToast;
+-}
+-
+-const ToastCtx = createContext<(texto: string, tom?: TomToast) => void>(() => {});
++export const useToast = () => useCallback((texto: string, tom: TomToast = 'ok') => avisar(texto, { erro: tom === 'erro' }), []);
+ 
+-export function ToastProvider({ children }: { children: ReactNode }) {
+-  const [lista, setLista] = useState<Toast[]>([]);
+-  const mostrar = useCallback((texto: string, tom: TomToast = 'ok') => {
+-    const id = Date.now() + Math.random();
+-    setLista(l => [...l, { id, texto, tom }]);
+-    setTimeout(() => setLista(l => l.filter(t => t.id !== id)), 4200);
+-  }, []);
+-  return (
+-    <ToastCtx.Provider value={mostrar}>
+-      {children}
+-      <div className="nd-toast" role="status" aria-live="polite">
+-        {lista.map(t => (
+-          <div key={t.id} className={cx('toast', t.tom)}>
+-            <span className="dt" aria-hidden="true" />
+-            {t.texto}
+-          </div>
+-        ))}
+-      </div>
+-    </ToastCtx.Provider>
+-  );
+-}
+-
+-export function useToast() {
+-  return useContext(ToastCtx);
+-}
+-
+-/** Fecha um popover ao clicar fora ou apertar Esc. */
++/** Fecha o que está aberto ao clicar fora ou apertar Esc. */
+ export function useFora(ref: React.RefObject<HTMLElement | null>, aberto: boolean, fechar: () => void) {
+   useEffect(() => {
+     if (!aberto) return;
+-    const clique = (e: MouseEvent) => {
+-      if (ref.current && !ref.current.contains(e.target as Node)) fechar();
+-    };
++    const clique = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) fechar(); };
+     const tecla = (e: KeyboardEvent) => e.key === 'Escape' && fechar();
+     document.addEventListener('mousedown', clique);
+     document.addEventListener('keydown', tecla);
+-    return () => {
+-      document.removeEventListener('mousedown', clique);
+-      document.removeEventListener('keydown', tecla);
+-    };
++    return () => { document.removeEventListener('mousedown', clique); document.removeEventListener('keydown', tecla); };
+   }, [ref, aberto, fechar]);
+ }
+ 
+-/** Select próprio, com as classes do select.css do design system. */
+ export function Selecao<V extends string>({ id, valor, opcoes, aoMudar, rotulo }: { id: string; valor: V; opcoes: Array<{ valor: V; rotulo: string }>; aoMudar: (v: V) => void; rotulo?: string }) {
+-  const [aberto, setAberto] = useState(false);
+-  const [ativo, setAtivo] = useState(0);
+-  const caixa = useRef<HTMLDivElement>(null);
+-  const botao = useRef<HTMLButtonElement>(null);
+-  const [pos, setPos] = useState<{ top: number; left: number; width: number }>({ top: 0, left: 0, width: 0 });
+-  const fechar = useCallback(() => setAberto(false), []);
+-  useFora(caixa, aberto, fechar);
+-
+-  useLayoutEffect(() => {
+-    if (!aberto || !botao.current) return;
+-    const r = botao.current.getBoundingClientRect();
+-    setPos({ top: r.bottom + 6, left: r.left, width: r.width });
+-    setAtivo(Math.max(0, opcoes.findIndex(o => o.valor === valor)));
+-  }, [aberto, opcoes, valor]);
+-
+-  const escolher = (v: V) => {
+-    aoMudar(v);
+-    setAberto(false);
+-    botao.current?.focus();
+-  };
+-
+-  const atual = opcoes.find(o => o.valor === valor);
+-  return (
+-    <div className="nro-select" ref={caixa}>
+-      <button
+-        id={id}
+-        ref={botao}
+-        type="button"
+-        className="nro-select-button"
+-        aria-haspopup="listbox"
+-        aria-expanded={aberto}
+-        aria-label={rotulo}
+-        onClick={() => setAberto(a => !a)}
+-        onKeyDown={e => {
+-          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+-            e.preventDefault();
+-            if (!aberto) return setAberto(true);
+-            setAtivo(i => (i + (e.key === 'ArrowDown' ? 1 : -1) + opcoes.length) % opcoes.length);
+-          } else if (e.key === 'Enter' && aberto) {
+-            e.preventDefault();
+-            escolher(opcoes[ativo]!.valor);
+-          }
+-        }}
+-      >
+-        {atual?.rotulo ?? 'Seleção'}
+-      </button>
+-      {aberto && (
+-        <div className="nro-select-list" role="listbox" style={{ top: pos.top, left: pos.left, minWidth: pos.width, maxHeight: 280 }}>
+-          {opcoes.map((o, i) => (
+-            <button key={o.valor} type="button" role="option" aria-selected={o.valor === valor} className={cx(i === ativo && 'hi')} onClick={() => escolher(o.valor)} onMouseEnter={() => setAtivo(i)}>
+-              {o.rotulo}
+-            </button>
+-          ))}
+-        </div>
+-      )}
+-    </div>
+-  );
++  return <Escolha id={id} valor={valor} opcoes={opcoes} onMudar={aoMudar} rotulo={rotulo} />;
+ }
