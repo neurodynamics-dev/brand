@@ -1,0 +1,203 @@
+{
+ "em": "2026-12-28T04:17:06.710Z",
+ "apps": {
+  "studio": {
+   "marca": {
+    "auditor": "marca",
+    "app": "studio",
+    "nome": "Studio",
+    "em": "2026-12-28T04:15:56.191Z",
+    "commit": "d26f038",
+    "arquivos": 46,
+    "telas": 17,
+    "telasQueFalharam": [],
+    "total": 546,
+    "excecoes": {
+     "com": 46,
+     "sem": 0
+    },
+    "notas": {
+     "Cor": {"nota":8.5,"fora":178,"usos":1163},
+     "Letra": {"nota":9.1,"fora":36,"usos":388},
+     "Forma": {"nota":9.2,"fora":21,"usos":267},
+     "Biblioteca": {"nota":9,"fora":150,"usos":1511},
+     "Texto": {"nota":9.6,"fora":122,"usos":3206}
+    },
+    "porRegra": {
+     "M01": 173,
+     "M03": 11,
+     "M04": 17,
+     "M07": 4,
+     "M08": 20,
+     "M11": 9,
+     "M12": 69,
+     "M13": 72,
+     "M15": 15,
+     "M16": 31,
+     "M17": 40,
+     "M18": 5,
+     "M19": 17,
+     "M20": 2,
+     "M21": 20,
+     "M26": 1,
+     "M33": 36,
+     "M09": 4
+    },
+    "porArquivo": {
+     "src/estilos/soma-base.css": {"M01":2,"M03":6,"M04":12,"M07":3,"M08":20,"M12":67,"M19":11,"M20":2,"M21":20,"M26":1},
+     "src/estilos/studio.css": {"M01":2,"M04":1,"M07":1,"M12":1,"M18":2,"M19":2},
+     "src/exportar/svg.ts": {"M01":3},
+     "src/legado/mod-criador.js": {"M01":166,"M11":1,"M13":20,"M15":2,"M16":25,"M17":3,"M33":23},
+     "public/privacidade.html": {"M03":3,"M17":3,"M18":3,"M33":4},
+     "src/estilos/graficos.css": {"M03":1,"M12":1,"M19":3},
+     "src/nucleo/soma.js": {"M03":1,"M13":2,"M17":4},
+     "index.html": {"M11":6},
+     "src/telas/satisfacao.ts": {"M11":2},
+     "src/exportar/kit.ts": {"M13":1,"M15":2,"M16":5},
+     "src/legado/mod-fotos.js": {"M13":5,"M15":2},
+     "src/legado/mod-studio.js": {"M13":38,"M17":11,"M19":1,"M33":3},
+     "src/telas/banco.ts": {"M13":3,"M15":4,"M17":6},
+     "src/telas/publicados.ts": {"M13":1},
+     "src/telas/revisao.ts": {"M13":2,"M15":3,"M17":7},
+     "src/exportar/pacote.ts": {"M15":2,"M17":1},
+     "src/versoes.ts": {"M16":1,"M17":1,"M33":6},
+     "src/nucleo/casca.ts": {"M17":1},
+     "src/telas/integracoes.ts": {"M17":2},
+     "src/telas/publicacao-ig.ts": {"M17":1},
+     "tela /criar": {"M09":1,"M04":2},
+     "tela /modelos": {"M09":1},
+     "tela /publicados": {"M09":1},
+     "tela /interacoes": {"M04":2},
+     "tela /feed": {"M09":1}
+    },
+    "chaves": {"1996741935":1,"3222284188":1,"3813392828":1,"cb76145f19":1,"9282709cc6":1,"edb9ead7de":1,"f906b2e422":1,"fb31cd73ea":5,"cf0324604d":8,"6365f369db":8,"7f7eccf539":19,"1d6a861d9d":2,"f0f771cf27":4,"c8ff94ca4e":2,"4b5d11e72a":4,"3ccced69ff":2,"1649b98574":1,"2a6f60cddb":4,"4ca707ed7a":2,"9ca9e531d4":1,"4c4628475b":4,"945108abb0":2,"6b16dcdc8b":1,"89a397acb8":4,"caf8f641c5":2,"e74f003351":1,"e9d58fbaf9":4,"982dd956a3":2,"aca5d5c85d":1,"e64addf133":4,"230b5900fc":2,"9ae6999fc8":1,"575fed8852":4,"0b4c380e8c":2,"bb9eae6e4b":1,"05923a0f3a":4,"e96066d3da":2,"72c7776fc3":1,"34540a70f6":4,"c18ef5a909":2,"61c5f7465d":1,"9ae88a7d67":4,"e35dfbdfb3":2,"2cc481bf24":1,"4f62b38691":3,"1dc12b733e":20,"065acae9b9":1,"b3075b20d1":2,"9483e2f7ff":2,"1146c16a68":2,"6b128eeee7":1,"f98c807016":1,"d0e6b05e45":1,"194ab8607c":1,"773664aeb3":1,"3b2e54727a":1,"f3525a9bf4":1,"1e6251aff3":1,"df744a0a47":1,"8a5854ca31":1,"dd6ee76992":1,"485f51dd7b":1,"6002c8963e":1,"92707975ac":1,"8273e217ce":1,"96b5212cf1":2,"a658e888af":2,"6553db941b":1,"790fd078d2":1,"12305b803d":1,"f5434777de":1,"e4b604753e":1,"dfe511ffaa":1,"d27ea69ed3":1,"601ccb4bfc":1,"f9117214b3":1,"76e44864c2":1,"bf6786b110":1,"ead1f2c0ee":1,"1f2fcc9d1d":1,"35f0220063":1,"ecfdfb379b":1,"29c4b9490c":1,"1e2266a57f":1,"0c769fd987":1,"7e3f87b65a":1,"3afeefc317":1,"8fbfc9cea6":1,"aab05761ce":1,"4aa265a3fe":1,"7638f56b22":1,"52a601020b":1,"c1fb4a9a7b":1,"10d6c73b14":1,"9725167062":1,"97c51a85c5":1,"f1169385d2":1,"4cbca1c24a":1,"c07475c5ef":1,"4869ee17e5":1,"787e52db1c":1,"9e1881f0bc":1,"e41533857f":1,"aaaca031ff":1,"a7eaac5b13":1,"0249c8f90a":1,"cb063bdd5d":1,"ea22e2c92d":1,"64c9654134":1,"d96c1817ee":1,"8e74b4d4e3":1,"605138ae37":1,"e00172e594":1,"008cbf3f0c":1,"85c36b92be":1,"99c4ec2bba":1,"a12e95bd00":1,"9021370cf9":1,"f4ff656df4":1,"a3abd6225d":1,"d77df361a7":1,"d993e9138b":1,"5031428d0e":1,"a9a5e16452":1,"781b5dba14":1,"61536c39e6":1,"006502b70f":1,"b56c9e57d6":1,"7f8df1a46c":1,"289520eaa9":1,"ee6a919e54":1,"e31175087e":1,"2fdea54957":1,"7d3015c901":1,"297ffac788":1,"40ad698839":1,"80da5753f2":1,"1aad2502be":1,"a15cbc8126":1,"f18254f818":1,"c41fe7dcfd":1,"63fa73edc4":1,"92ed67469f":1,"d91a48250c":1,"1822d6adc7":1,"c76f62a4c6":1,"9ab5f2bbb7":1,"f84cde409f":1,"b55bae2a9e":1,"930801248b":1,"184ac871e0":1,"e70f53609b":1,"7c865dafa3":1,"cde8ef76b3":1,"7f12008ed6":1,"360efa2a2c":1,"df8700eda9":1,"ab56fdf857":1,"8b438433dc":1,"2b2351c592":1,"3c8185222c":1,"0129d64afb":1,"3684c63708":1,"0e03045a67":1,"d11766765d":1,"8cd4f1a8e0":1,"8ed6a82da6":1,"182056e238":1,"4fb9333b55":1,"309a2a01b3":1,"afb5daee37":1,"20540a0865":1,"b6df6c23fd":1,"2511af6e87":1,"b0cfda1008":1,"4b059f013f":1,"35f6bae56b":1,"9ae0ffbfe9":1,"3ddd8dc6df":1,"bcc0af1028":1,"93f16dd2af":1,"656c2e736e":1,"d98843957e":1,"d13270f2f2":1,"7cdce70090":1,"3781b3d553":1,"9240496179":1,"178e638c22":1,"ea5a772d66":1,"cab9b43462":1,"7b18b9780e":1,"df7c54517b":1,"b40a2263e2":1,"ef9719d4a5":1,"d1810b210b":19,"d444cc99c8":2,"b9373d5e4c":3,"11e60ed1aa":1,"fa3ea40927":1,"531885130e":1,"c655000daa":1,"3ea638b650":3,"4edb5c06e6":3,"2ace7450ed":1,"957a222bae":4,"e16c8aec55":1,"b1d314cb6c":2,"3640308a47":1,"be343a5978":2,"c661f53009":3,"f8a8fff5e4":1,"3b5408aca5":1,"035e9cdf52":1,"8cca41bfa0":1,"966037de30":3,"fee6117dc7":1,"af76d079b4":1,"a8d83875d0":1,"7b18d693b2":1,"91273889e4":1,"65f5f4cf01":1,"87d6b5417b":1,"9cd2ae6b96":6,"99f98336a6":1,"ade9df9280":1,"de28f58d43":1,"15d53c6471":1,"0435fa5635":5,"b1cdb08bd2":1,"00e1b6ad8f":1,"992451bfd7":1,"49384d01be":1,"30ed075b3f":1,"a7dc9c9a7a":1,"1f95e5f52e":1,"cb5e4a3870":1,"b60a67c677":1,"de3ec63340":1,"e511808d07":1,"1d71f291b8":1,"c82aa9e429":1,"52baa2e40c":1,"4a35c499b2":1,"907d06089c":1,"1aac8386cf":1,"528c61a9ac":1,"7f309b9a7e":1,"013ec7832a":1,"baa9757999":1,"6fe583e7de":1,"98916f71f4":1,"fa7f1bd8e7":1,"a14b42707d":1,"959309b8d2":1,"0ef49e0fb1":1,"396642e4e4":1,"b7e3bf86b5":1,"060f7c3390":1,"5c3811aa8e":1,"0c87991cb3":1,"c52dc6c723":1,"6c7dfc54e5":1,"17a93e2363":1,"d0611dceb3":1,"57835bac16":1,"8be8ee515a":1,"28dfc5e042":1,"11adf6a7b3":1,"cf23b15c33":1,"d270e0b547":1,"81db36d80b":1,"2f4d8acce7":1,"616a78aebc":1,"97a83e8f85":1,"823fbd2e76":1,"153db32493":1,"2e3ff1d715":7,"3010fb4312":1,"555667f634":1,"42f8937651":1,"7f510293ad":1,"9ca35bb9da":1,"2b635173e5":1,"2b78104e7a":1,"cf972c2a0c":1,"0b29e1ade6":1,"5887c06e3d":1,"be94a68073":1,"4e1b4ba25e":1,"061feff0b3":1,"26da97e797":1,"d74ccdb8e0":1,"e7f4de4609":1,"2a54d0b1ec":1,"7ed90aa6d1":1,"9753ac7883":1,"0533e0806c":1,"7352473ab5":1,"488a3850a1":1,"4fa0542eda":1,"30ac389dd6":1,"b323299309":1,"9c7f9937b4":1,"8e26e22fed":1,"50b1c8ec0a":1,"1638522c09":1,"f76af1fd3d":1,"2ee4cb1d71":1,"e30dbdef97":1,"0a125ac69f":1,"6042b802cf":1,"4a14e293d0":1,"efc663f8c7":1,"f85fc56449":1,"2115474a97":1,"ff677da4cd":1,"29f67ce44b":1,"92353a5019":1,"b956eeb895":1,"4292265e40":1,"20c0a7e155":1,"fcbaa32687":1,"63856ec40f":1,"590b2a4841":1,"c389d9328c":1,"55cf55e344":1,"381aa1b598":1,"3cff811a2e":1,"07fc5f5c41":1,"8aa9c13a6d":1,"cdd8100b5f":1,"30635587a1":1,"a3439b3b5b":1,"8a22a43030":1,"7009604b73":1,"633037eb17":1,"5c2051e3f2":1,"82660fd441":1,"629efd5cc7":1,"e0f90d0a76":1,"1b2f17c497":1,"8038293940":1,"f521def2fc":1,"41997ccb87":1,"78f85c6772":1,"3a0fdf0cd7":1,"7133e2ffe3":1,"3a94552fc1":1,"6495fa79e2":1,"505c65b192":1,"993c02d080":1,"98b70269c8":1,"5e904bbd9d":1,"31adec7b3e":1,"73065f6ad4":1,"d79103ece7":1,"8c36ff601e":1,"c3f795d9ac":1,"5832689b3a":1,"704b066cfb":1,"f38c55a9d9":1,"331f24ae4a":1,"8be481cc20":1,"0cc3624454":1,"6c958f44eb":1,"85f503311d":1,"1dec25eb5b":1,"74b1c21fb0":1,"b833257a09":1,"f3acc8076d":1,"274e03deab":1,"bab56c57b4":1,"d1e4325dd5":1,"383377ab57":1,"8d5ab2aac2":1,"1cde558626":1,"aa88b852d6":1,"7a29638779":1,"e53c179873":1,"9b0ba06daa":1,"432b54e6df":1,"2e07ccc13b":1,"1a5c22633f":1,"12ad846832":1,"586a5aad12":1,"7856370f0f":1,"1abdd58c6e":1,"f8d8d6125d":1,"a3c5be591e":1,"7c444e3b7a":1}
+   },
+   "acesso": {
+    "auditor": "acesso",
+    "app": "studio",
+    "nome": "Studio",
+    "em": "2026-12-28T04:16:41.284Z",
+    "commit": "d26f038",
+    "telas": 39,
+    "janelas": [
+     {"nome":"Relatório do dia","conferida":true},
+     {"nome":"Análise do alcance","conferida":true},
+     {"nome":"Análise do prazo","conferida":true},
+     {"nome":"Análise de um indicador","conferida":true}
+    ],
+    "notas": {
+     "Funciona": {"nota":10,"fora":0,"usos":39},
+     "Contraste": {"nota":10,"fora":0,"usos":39},
+     "Nome e papel": {"nota":10,"fora":0,"usos":39},
+     "Teclado": {"nota":10,"fora":0,"usos":39},
+     "Toque": {"nota":6.9,"fora":4,"usos":13},
+     "Ampliar": {"nota":9.6,"fora":1,"usos":26},
+     "Movimento": {"nota":10,"fora":0,"usos":26}
+    },
+    "porCodigo": {
+     "A09": 168,
+     "A11": 2,
+     "A08": 81,
+     "A04": 1
+    },
+    "chaves": {"A09|alvo-32|/|computador|papel":18,"A09|alvo-32|/ideias|computador|papel":1,"A09|alvo-32|/quadro|computador|papel":6,"A09|alvo-32|/calendario|computador|papel":52,"A11||/quadro|computador|papel":2,"A09|alvo-32|/banco|computador|papel":9,"A09|alvo-32|/criar|computador|papel":28,"A09|alvo-32|/publicados|computador|papel":11,"A09|alvo-32|/analytics|computador|papel":7,"A09|alvo-32|/interacoes|computador|papel":22,"A09|alvo-32|/feed|computador|papel":3,"A09|alvo-32|/config|computador|papel":1,"A09|alvo-32|/config/contas|computador|papel":1,"A08|alvo-44|/calendario|celular|papel":48,"A08|alvo-44|/ideias|celular|papel":1,"A08|alvo-44|/criar|celular|papel":23,"A08|alvo-44|/config|celular|papel":9,"A09|alvo-32|/interacoes|computador|papel, Relatório do dia":4,"A09|alvo-32|/|computador|papel, Análise do alcance":1,"A09|alvo-32|/calendario|computador|papel, Análise do prazo":3,"A09|alvo-32|/analytics|computador|papel, Análise de um indicador":1,"A04||/analytics|computador|papel, Análise de um indicador":1}
+   },
+   "carga": {
+    "auditor": "carga",
+    "app": "studio",
+    "nome": "Studio",
+    "em": "2026-12-28T04:17:06.687Z",
+    "commit": "d26f038",
+    "condicoes": {
+     "rede": {"nome":"4G lento","latencia_ms":150,"baixa_kbps":1638,"sobe_kbps":750},
+     "cpu": 4,
+     "http2": true
+    },
+    "orcamento": {
+     "total_kb": 450,
+     "js_kb": 220,
+     "css_kb": 50,
+     "fontes_kb": 130,
+     "imagens_kb": 60,
+     "pedidos": 45,
+     "script_ms": 900,
+     "bloqueio_ms": 300,
+     "lcp_ms": 2500,
+     "cls": 0.1,
+     "modulo_kb": 30,
+     "sem_dimensao": 0,
+     "sem_display": 0,
+     "terceiros": 0
+    },
+    "notas": {
+     "Peso": {"nota":7.4,"fora":17,"usos":65},
+     "Pedidos": {"nota":10,"fora":0,"usos":13},
+     "Velocidade": {"nota":9.4,"fora":1,"usos":16},
+     "Estabilidade": {"nota":10,"fora":0,"usos":14}
+    },
+    "telas": [
+     {"rota":"/","total_kb":310,"js_kb":139,"css_kb":85,"fontes_kb":78,"imagens_kb":6,"pedidos":22,"script_ms":214,"lcp_ms":2100,"bloqueio_ms":537,"cls":0.049,"terceiros":0,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"h1","pulo":"footer.n-rodape","maiores":["nro-ui.js 75 KB","index-jcV3i1O1.js 38 KB","nro-ui.css 35 KB","archivo.woff2 34 KB","instrument-sans.woff2 29 KB"],"terceiros":[],"imagens":[],"fontes":[]},"arquivos":[{"nome":"ui/nro-ui.js","tipo":"js","kb":75.3},{"nome":"assets/index-jcV3i1O1.js","tipo":"js","kb":38.4},{"nome":"ui/nro-ui.css","tipo":"css","kb":35.3},{"nome":"ui/fontes/archivo.woff2","tipo":"fontes","kb":34.2},{"nome":"ui/fontes/instrument-sans.woff2","tipo":"fontes","kb":29.4},{"nome":"assets/index-BG4euO9U.css","tipo":"css","kb":20.9},{"nome":"ds/neuro.css","tipo":"css","kb":19.3},{"nome":"ui/fontes/plex-mono.woff2","tipo":"fontes","kb":14.4},{"nome":"assets/satisfacao-1Bdb7q0l.js","tipo":"js","kb":10.3},{"nome":"assets/inicio-t-DS8AMJ.js","tipo":"js","kb":6},{"nome":"ui/marca/studio.svg","tipo":"imagens","kb":5.5},{"nome":"ds/tokens.css","tipo":"css","kb":4.5},{"nome":"assets/graficos-BurijlD0.js","tipo":"js","kb":4.4},{"nome":"ds/casca.css","tipo":"css","kb":3.7},{"nome":"index.html","tipo":"html","kb":2.4},{"nome":"ds/select.js","tipo":"js","kb":2.4},{"nome":"assets/api-B58twDnl.js","tipo":"js","kb":1.3},{"nome":"ds/select.css","tipo":"css","kb":0.8},{"nome":"assets/formatos-BvsTiWw-.js","tipo":"js","kb":0.6},{"nome":"tema.js","tipo":"js","kb":0.4},{"nome":"antigo.css","tipo":"css","kb":0.3},{"nome":"assets/vocabulario-BlNZHPKy.js","tipo":"js","kb":0.2}]},
+     {"rota":"/quadro","total_kb":312,"js_kb":141,"css_kb":85,"fontes_kb":78,"imagens_kb":6,"pedidos":20,"terceiros":1,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"h1","pulo":"","maiores":["nro-ui.js 75 KB","index-jcV3i1O1.js 38 KB","nro-ui.css 35 KB","archivo.woff2 34 KB","instrument-sans.woff2 29 KB"],"terceiros":["raw.githubusercontent.com"],"imagens":[],"fontes":[]},"arquivos":[{"nome":"assets/mod-studio-DJLRQmbu.js","tipo":"js","kb":24.4}]},
+     {"rota":"/calendario","total_kb":328,"js_kb":158,"css_kb":85,"fontes_kb":78,"imagens_kb":6,"pedidos":21,"terceiros":0,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"h1","pulo":"","maiores":["nro-ui.js 75 KB","index-jcV3i1O1.js 38 KB","nro-ui.css 35 KB","archivo.woff2 34 KB","instrument-sans.woff2 29 KB"],"terceiros":[],"imagens":[],"fontes":[]},"arquivos":[{"nome":"assets/mod-studio-DJLRQmbu.js","tipo":"js","kb":24.4}]},
+     {"rota":"/ideias","total_kb":312,"js_kb":141,"css_kb":85,"fontes_kb":78,"imagens_kb":6,"pedidos":17,"terceiros":0,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"","pulo":"","maiores":["nro-ui.js 75 KB","index-jcV3i1O1.js 38 KB","nro-ui.css 35 KB","archivo.woff2 34 KB","instrument-sans.woff2 29 KB"],"terceiros":[],"imagens":[],"fontes":[]},"arquivos":[{"nome":"assets/mod-studio-DJLRQmbu.js","tipo":"js","kb":24.4}]},
+     {"rota":"/criar","total_kb":668,"js_kb":212,"css_kb":85,"fontes_kb":78,"imagens_kb":291,"pedidos":24,"terceiros":1,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"span#cr-onde.cr-onde","pulo":"","maiores":["labbio.png 125 KB","nro-simbolo.png 97 KB","nro-ui.js 75 KB","mod-criador-Be9n1jPG.js 56 KB","nro-imagotipo.png 44 KB"],"terceiros":["images.unsplash.com"],"imagens":[],"fontes":[]},"arquivos":[{"nome":"marcas/labbio.png","tipo":"imagens","kb":124.6},{"nome":"marcas/nro-simbolo.png","tipo":"imagens","kb":97.3},{"nome":"assets/mod-criador-Be9n1jPG.js","tipo":"js","kb":56.4},{"nome":"marcas/nro-imagotipo.png","tipo":"imagens","kb":44.1},{"nome":"assets/mod-studio-DJLRQmbu.js","tipo":"js","kb":24.4},{"nome":"marcas/nro-imagotipo-branco.png","tipo":"imagens","kb":19.9},{"nome":"assets/mod-fotos-BuLmcGsG.js","tipo":"js","kb":14.5}]},
+     {"rota":"/modelos","total_kb":654,"js_kb":197,"css_kb":85,"fontes_kb":78,"imagens_kb":291,"pedidos":22,"terceiros":0,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"p.cab-lead","pulo":"","maiores":["labbio.png 125 KB","nro-simbolo.png 97 KB","nro-ui.js 75 KB","mod-criador-Be9n1jPG.js 56 KB","nro-imagotipo.png 44 KB"],"terceiros":[],"imagens":[],"fontes":[]},"arquivos":[{"nome":"marcas/labbio.png","tipo":"imagens","kb":124.6},{"nome":"marcas/nro-simbolo.png","tipo":"imagens","kb":97.3},{"nome":"assets/mod-criador-Be9n1jPG.js","tipo":"js","kb":56.4},{"nome":"marcas/nro-imagotipo.png","tipo":"imagens","kb":44.1},{"nome":"assets/mod-studio-DJLRQmbu.js","tipo":"js","kb":24.5},{"nome":"marcas/nro-imagotipo-branco.png","tipo":"imagens","kb":19.9}]},
+     {"rota":"/banco","total_kb":300,"js_kb":130,"css_kb":85,"fontes_kb":78,"imagens_kb":6,"pedidos":20,"terceiros":2,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"p.cab-lead","pulo":"","maiores":["nro-ui.js 75 KB","index-jcV3i1O1.js 38 KB","nro-ui.css 35 KB","archivo.woff2 34 KB","instrument-sans.woff2 29 KB"],"terceiros":["images.unsplash.com","unsplash.com"],"imagens":[],"fontes":[]},"arquivos":[{"nome":"assets/banco-DC8rb-ph.js","tipo":"js","kb":13.2}]},
+     {"rota":"/publicados","total_kb":298,"js_kb":127,"css_kb":85,"fontes_kb":78,"imagens_kb":6,"pedidos":21,"terceiros":0,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"img","pulo":"","maiores":["nro-ui.js 75 KB","index-jcV3i1O1.js 38 KB","nro-ui.css 35 KB","archivo.woff2 34 KB","instrument-sans.woff2 29 KB"],"terceiros":[],"imagens":[],"fontes":[]},"arquivos":[{"nome":"assets/publicados-C2Ddo21W.js","tipo":"js","kb":3.8}]},
+     {"rota":"/analytics","total_kb":294,"js_kb":137,"css_kb":85,"fontes_kb":64,"imagens_kb":6,"pedidos":21,"terceiros":0,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"h1","pulo":"","maiores":["nro-ui.js 75 KB","index-jcV3i1O1.js 38 KB","nro-ui.css 35 KB","archivo.woff2 34 KB","instrument-sans.woff2 29 KB"],"terceiros":[],"imagens":[],"fontes":[]},"arquivos":[{"nome":"assets/analytics-DYZ6Pc-A.js","tipo":"js","kb":4}]},
+     {"rota":"/interacoes","total_kb":299,"js_kb":143,"css_kb":85,"fontes_kb":64,"imagens_kb":6,"pedidos":20,"terceiros":0,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"h1","pulo":"","maiores":["nro-ui.js 75 KB","index-jcV3i1O1.js 38 KB","nro-ui.css 35 KB","archivo.woff2 34 KB","instrument-sans.woff2 29 KB"],"terceiros":[],"imagens":[],"fontes":[]},"arquivos":[{"nome":"assets/interacoes-Bn2NV3-n.js","tipo":"js","kb":9.8}]},
+     {"rota":"/feed","total_kb":281,"js_kb":125,"css_kb":85,"fontes_kb":64,"imagens_kb":6,"pedidos":19,"terceiros":0,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"img","pulo":"","maiores":["nro-ui.js 75 KB","index-jcV3i1O1.js 38 KB","nro-ui.css 35 KB","archivo.woff2 34 KB","instrument-sans.woff2 29 KB"],"terceiros":[],"imagens":[],"fontes":[]},"arquivos":[{"nome":"assets/feed-CjTYz_JR.js","tipo":"js","kb":2.2}]},
+     {"rota":"/config","total_kb":297,"js_kb":141,"css_kb":85,"fontes_kb":64,"imagens_kb":6,"pedidos":18,"terceiros":1,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"p.small.muted","pulo":"","maiores":["nro-ui.js 75 KB","index-jcV3i1O1.js 38 KB","nro-ui.css 35 KB","archivo.woff2 34 KB","instrument-sans.woff2 29 KB"],"terceiros":["raw.githubusercontent.com"],"imagens":[],"fontes":[]},"arquivos":[{"nome":"assets/mod-studio-DJLRQmbu.js","tipo":"js","kb":24.4}]},
+     {"rota":"/config/contas","total_kb":297,"js_kb":141,"css_kb":85,"fontes_kb":64,"imagens_kb":6,"pedidos":16,"terceiros":0,"sem_dimensao":0,"sem_display":0,"notas":{"lcp":"p.small.muted","pulo":"","maiores":["nro-ui.js 75 KB","index-jcV3i1O1.js 38 KB","nro-ui.css 35 KB","archivo.woff2 34 KB","instrument-sans.woff2 29 KB"],"terceiros":[],"imagens":[],"fontes":[]},"arquivos":[{"nome":"assets/mod-studio-DJLRQmbu.js","tipo":"js","kb":24.4}]}
+    ],
+    "modulos": {
+     "mod-criador.js": 56.3,
+     "mod-fotos.js": 14.4,
+     "banco.js": 13.2,
+     "publicacao-ig.js": 12.9,
+     "satisfacao.js": 10.2,
+     "interacoes.js": 9.8,
+     "pacote.js": 6.3,
+     "inicio.js": 5.9,
+     "kit.js": 4.9,
+     "versoes.js": 4.7,
+     "graficos.js": 4.3,
+     "revisao.js": 4.1,
+     "analytics.js": 3.9,
+     "publicados.js": 3.8,
+     "integracoes.js": 3.5,
+     "fora.js": 2.4,
+     "feed.js": 2.1,
+     "api.js": 1.3,
+     "formatos.js": 0.6,
+     "vocabulario.js": 0.2
+    },
+    "achados": [
+     {"codigo":"C03","gravidade":"corrigir","rota":"/","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C10","gravidade":"corrigir","rota":"/","medida":"bloqueio_ms","valor":537,"limite":300,"detalhe":null},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/quadro","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C14","gravidade":"sugestao","rota":"/quadro","medida":"terceiros","valor":1,"limite":0,"detalhe":"raw.githubusercontent.com"},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/calendario","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/ideias","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C01","gravidade":"corrigir","rota":"/criar","medida":"total_kb","valor":668,"limite":450,"detalhe":"labbio.png 125 KB, nro-simbolo.png 97 KB, nro-ui.js 75 KB"},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/criar","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C05","gravidade":"impede","rota":"/criar","medida":"imagens_kb","valor":291,"limite":60,"detalhe":null},
+     {"codigo":"C14","gravidade":"sugestao","rota":"/criar","medida":"terceiros","valor":1,"limite":0,"detalhe":"images.unsplash.com"},
+     {"codigo":"C01","gravidade":"corrigir","rota":"/modelos","medida":"total_kb","valor":654,"limite":450,"detalhe":"labbio.png 125 KB, nro-simbolo.png 97 KB, nro-ui.js 75 KB"},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/modelos","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C05","gravidade":"impede","rota":"/modelos","medida":"imagens_kb","valor":291,"limite":60,"detalhe":null},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/banco","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C14","gravidade":"sugestao","rota":"/banco","medida":"terceiros","valor":2,"limite":0,"detalhe":"images.unsplash.com, unsplash.com"},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/publicados","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/analytics","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/interacoes","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/feed","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/config","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C14","gravidade":"sugestao","rota":"/config","medida":"terceiros","valor":1,"limite":0,"detalhe":"raw.githubusercontent.com"},
+     {"codigo":"C03","gravidade":"corrigir","rota":"/config/contas","medida":"css_kb","valor":85,"limite":50,"detalhe":null},
+     {"codigo":"C11","gravidade":"corrigir","rota":"mod-criador.js","medida":"modulo_kb","valor":56.3,"limite":30,"detalhe":null}
+    ]
+   }
+  }
+ }
+}

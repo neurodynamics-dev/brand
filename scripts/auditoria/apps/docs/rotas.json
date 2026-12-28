@@ -1,0 +1,31 @@
+{
+ "//": "As telas que os auditores abrem. 'principal' entra sem --todas: até 12, para caber em um minuto. O que não está aqui não é aberto.",
+ "temas": {
+  "papel": "claro",
+  "noite": "escuro"
+ },
+ "larguras": {
+  "computador": [1440, 900],
+  "celular": [390, 844]
+ },
+ "rotas": [
+  { "rota": "/", "principal": true },
+  { "rota": "/acervo", "principal": true },
+  { "rota": "/mudancas/pedidos", "principal": true },
+  { "rota": "/mudancas/pedidos/novo", "principal": true },
+  { "rota": "/mudancas/ordens", "principal": true },
+  { "rota": "/mudancas/desvios", "principal": true },
+  { "rota": "/qualidade", "principal": true },
+  { "rota": "/avisos", "principal": true },
+  { "rota": "/validar", "principal": true },
+  { "rota": "/midia", "principal": true },
+  { "rota": "/midia/nova", "principal": true },
+  { "rota": "/midia/autorizacoes", "principal": true },
+  { "rota": "/acervo/NRO-PRO-015" },
+  { "rota": "/acervo/NRO-PRO-004-2" },
+  { "rota": "/mudancas/ordens/CO-0042" }
+ ],
+ "//janelas": "Busca, menu, janela e folha: de que tela e por qual botão. Ex.: { \"nome\": \"Novo documento\", \"rota\": \"/\", \"abrir\": \"button:has-text('Novo documento')\" }. Em sequência, 'abrir' aceita uma lista.",
+ "janelas": [],
+ "//comValor": "Ainda fora da lista, por pedirem um valor: /acervo/$codigo/copia /projetos/$id /validar/$verificador /midia/$id /gestao/$pagina"
+}

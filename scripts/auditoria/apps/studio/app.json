@@ -1,0 +1,23 @@
+{
+ "//": "A ficha de um sistema. preparar-sistema.mjs copia este arquivo e troca o que está entre chaves; ajuste depois à mão.",
+ "nome": "Studio",
+ "repositorio": "../studio",
+ "//servir": "A pasta que vai ao ar: '.' sem build, 'dist' com Vite (rode o build antes de medir).",
+ "servir": "dist-teste",
+ "//enderecos": "'hash' para #/caixa, 'caminho' para /caixa.",
+ "enderecos": "hash",
+ "abertura": "sistema",
+ "//preparar": "O banco falso já entra no build, com --mode teste: servir é dist-teste, e montar diz como refazer.",
+ "estatico": {
+  "//": "incluir: o que é interface. ignorar: cópias, builds e testes. pecas: o que gera documento ou e-mail, com regra própria. icones: o arquivo com os desenhos.",
+  "incluir": ["index.html", "src", "public"],
+  "ignorar": ["node_modules", ".git", ".github", ".claude", "dist", "public/ui", "vendor", "testes", "tests", "e2e", "scripts", "supabase", "db", "public/ds"],
+  "pecas": [],
+  "icones": []
+ },
+ "biblioteca": ["public/ui/nro-ui.css"],
+ "tokens": ["public/ui/nro-ui.css", "public/ds/tokens.css"],
+ "montar": "npx vite build --mode teste",
+ "//bibliotecaAntiga": "O sistema de design de antes. Tire daqui, de tokens e de ignorar quando a última tela deixar de usá-lo.",
+ "bibliotecaAntiga": ["public/ds/neuro.css", "public/ds/casca.css", "public/ds/select.css"]
+}
