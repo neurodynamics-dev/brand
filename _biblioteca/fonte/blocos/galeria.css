@@ -1,0 +1,14 @@
+/* ---------- GALERIA (UI.galeria) ---------- */
+@layer blocos{
+.n-quadro.g{width:64px;height:64px;border-radius:var(--raio-m)}.n-quadro.g svg{width:30px;height:30px}
+.n-galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:var(--vao);margin:0;padding:0;list-style:none}
+.n-galeria li{min-width:0}
+.n-galeria-casa{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--e4);align-items:center;height:100%;min-height:128px;padding:var(--e4) var(--dentro);border-radius:var(--raio-g);background:var(--superficie);color:var(--tinta);text-decoration:none}
+.n-galeria-casa:hover{background:var(--toque-2)}
+.n-galeria-casa .txt{display:grid;justify-items:start;gap:3px;min-width:0}
+.n-galeria-casa b{font-family:var(--f-titulo);font-size:var(--t-3);font-weight:450;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
+.n-galeria-casa small{font-size:var(--t-menor);line-height:1.4;color:var(--tinta-2)}
+.n-galeria-casa .n-estado{margin-top:8px}
+.n-galeria-casa.apagado b{color:var(--tinta-2)}
+@media (max-width:640px){.n-galeria-casa{min-height:108px;gap:var(--e3)}.n-quadro.g{width:56px;height:56px}}
+}
