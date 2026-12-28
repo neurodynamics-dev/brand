@@ -9,6 +9,6 @@
 .n-galeria-casa b{font-family:var(--f-titulo);font-size:var(--t-3);font-weight:450;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
 .n-galeria-casa small{font-size:var(--t-menor);line-height:1.4;color:var(--tinta-2)}
 .n-galeria-casa .n-estado{margin-top:8px}
-.n-galeria-casa.apagado b{color:var(--tinta-2)}
+.n-galeria-casa.inativo b{color:var(--tinta-2)}
 @media (max-width:640px){.n-galeria-casa{min-height:108px;gap:var(--e3)}.n-quadro.g{width:56px;height:56px}}
 }

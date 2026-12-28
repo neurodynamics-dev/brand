@@ -103,8 +103,8 @@
     return i.sentido === 'menos' ? v <= b ? 'bom' : v <= Math.max(b * (1 + f), b + f) ? 'perto' : 'ruim' : v >= b ? 'bom' : v >= b * (1 - f) ? 'perto' : 'ruim'; };
   const rumo = i => { if (i.valor == null || i.antes == null) return null; const p = (i.valor - i.antes) / Math.max(Math.abs(i.antes), 1e-9); return p > .03 ? 'sobe' : p < -.03 ? 'desce' : 'igual'; };
   const melhorou = i => { const r = rumo(i); return !r || r === 'igual' ? '' : (r === 'sobe') === (i.sentido !== 'menos') ? ' melhor' : ' pior'; };
-  const cara = s => `<svg class="cara" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.8 8.6v1.8M15.2 8.6v1.8"/><path d="${BOCA[s]}"/></svg>`;
-  const seta = i => { const r = rumo(i); return r ? `<svg class="seta${melhorou(i)}" viewBox="0 0 14 14" aria-hidden="true"><path d="${SETA[r]}"/></svg>` : ''; };
+  const cara = s => `<svg class="cara" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.8 8.6v1.8M15.2 8.6v1.8"/><path d="${BOCA[s]}"/></svg>`;   /* auditar: ok, a boca é o dado: muda com a situação */
+  const seta = i => { const r = rumo(i); return r ? `<svg class="seta${melhorou(i)}" viewBox="0 0 14 14" aria-hidden="true"><path d="${SETA[r]}"/></svg>` : ''; };   /* auditar: ok, a direção é o dado: sobe, desce ou igual */
   const dizer = i => `${i.nome}: ${num(i.valor, i)}${i.valor == null ? '' : `, ${NOME[situacao(i)]}${base(i) ? `, que é ${num(base(i).valor, i)}` : ''}${rumo(i) ? `, ${PARA[rumo(i)]}` : ''}`}`;
   const guarda = i => { abertos.set(i.id, i); return i; };
   const rosto = (i, solto) => { const s = situacao(i); if (solto) return `<span class="n-rosto ${s}" role="img" aria-label="${esc(NOME[s])}">${cara(s)}${seta(i)}</span>`; guarda(i); return `<button type="button" class="n-rosto ${s}" data-meta="${esc(i.id)}" aria-haspopup="dialog" aria-label="${esc(dizer(i))}. Ver análise" title="${esc(base(i) ? `Meta: ${num(base(i).valor, i)}` : 'Sem meta')}">${cara(s)}${seta(i)}</button>`; };
