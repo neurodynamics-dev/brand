@@ -1,0 +1,36 @@
+{
+  "titulo": "Resultados da fase II e o plano para 2027",
+  "apoio": "Lucas Andrade, dezembro de 2026",
+  "selo": "Conselho consultivo",
+  "familia": "cortex",
+  "confidencial": true,
+  "laminas": [
+    { "tipo": "dados", "titulo": "Resultados da fase II", "rotulo": "Sessões válidas", "detalhe": "por mês, com o previsto até junho",
+      "numero": "412", "unidade": "de 430",
+      "grafico": { "tipo": "colunas", "nome": "Sessões", "categorias": ["Set", "Out", "Nov", "Dez", "Jan", "Fev", "Mar", "Abr", "Mai", "Jun"], "valores": [34, 38, 45, 52, 49, 61, 68, 74, 79, 88], "previstos": 3 },
+      "cartoes": [
+        { "titulo": "Erro de fase", "numero": "3,2°", "texto": "Média da coorte, abaixo do limite de 4 graus." },
+        { "titulo": "Plano para 2027", "texto": "Protocolo aprovado em dezembro. A coorte 2 começa em março." }
+      ],
+      "notas": "Dados fictícios, para mostrar o modelo." },
+    { "tipo": "secao", "titulo": "O que muda em 2027", "apoio": "Três frentes, uma equipe" },
+    { "tipo": "cartoes", "titulo": "Três frentes", "cartoes": [
+      { "titulo": "Encoder", "texto": "Repetir o ensaio a 120 passos por minuto, com o cabo definitivo." },
+      { "titulo": "Coorte 2", "texto": "Trinta participantes, com avaliação a cada quatro semanas." },
+      { "titulo": "Regulatório", "texto": "Dossiê técnico completo até agosto.", "destaque": true }
+    ] },
+    { "tipo": "texto", "titulo": "Decisões para hoje", "itens": ["Aprovar o orçamento da coorte 2", "Definir quem responde pelo dossiê técnico", "Confirmar a data do próximo conselho"] },
+    { "tipo": "tabela", "titulo": "Ensaio de bancada do encoder", "colunas": ["Velocidade", "Condição", "Erro médio", "Limite"],
+      "linhas": [["60 passos por minuto", "Cabo de teste", "1,8°", "4,0°"], ["90 passos por minuto", "Cabo de teste", "2,4°", "4,0°"], ["120 passos por minuto", "Cabo de teste", "3,2°", "4,0°"]], "fonte": "Ensaio interno, dezembro de 2026" },
+    { "tipo": "etapas", "titulo": "Caminho até a coorte 2", "etapas": [
+      { "titulo": "Projeto", "texto": "Protocolo escrito e revisado.", "estado": "feito" },
+      { "titulo": "Comitê de ética", "texto": "Aprovado em dezembro.", "estado": "feito" },
+      { "titulo": "Recrutamento", "texto": "Aberto até fevereiro.", "estado": "agora" },
+      { "titulo": "Análise", "texto": "De julho a setembro.", "estado": "previsto" }
+    ] },
+    { "tipo": "grafico", "titulo": "Erro por mês", "leitura": "O erro caiu pela metade depois da calibração de outubro.",
+      "grafico": { "tipo": "linha", "nome": "Erro médio", "categorias": ["Ago", "Set", "Out", "Nov", "Dez", "Jan"], "valores": [6.4, 6.1, 4.2, 3.4, 3.2, 3.0], "previstos": 1 } },
+    { "tipo": "citacao", "texto": "O dado que chega na hora muda a consulta.", "autor": "Beatriz Lacerda, fisioterapeuta" },
+    { "tipo": "fim", "titulo": "Próximo conselho em 12 de março", "apoio": "neurodynamics.dev" }
+  ]
+}

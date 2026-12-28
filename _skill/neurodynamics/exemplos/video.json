@@ -1,0 +1,9 @@
+{
+  "formato": "story",
+  "familia": "retina",
+  "sting": "escuro",
+  "cenas": [
+    { "titulo": "O que o músculo diz antes do passo", "selo": "Pesquisa", "segundos": 3, "fala": "Antes de cada passo, o músculo já deu o sinal." },
+    { "titulo": "de erro médio na última coorte", "numero": "3,2°", "apoio": "Abaixo do limite de 4 graus", "segundos": 3, "fala": "O erro médio ficou em 3,2 graus." }
+  ]
+}

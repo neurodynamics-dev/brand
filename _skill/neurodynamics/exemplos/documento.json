@@ -1,0 +1,13 @@
+{
+  "titulo": "Ensaio de bancada do encoder",
+  "tipo": "Relatório técnico",
+  "codigo": "NRO-REL-000",
+  "familia": "cortex",
+  "dados": [["Autoria", "Lucas Andrade"], ["Data", "28 de dezembro de 2026"]],
+  "blocos": [
+    { "bloco": "secao", "titulo": "Resultado", "texto": ["O erro ficou abaixo do limite nas três velocidades. Falta repetir a **120 passos por minuto** com o cabo definitivo.", "Os dados são fictícios, para mostrar o modelo."] },
+    { "bloco": "tabela", "titulo": "Medidas", "colunas": ["Velocidade", "Erro médio", "Limite"], "linhas": [["60 passos por minuto", "1,8°", "4,0°"], ["90 passos por minuto", "2,4°", "4,0°"], ["120 passos por minuto", "3,2°", "4,0°"]], "fonte": "Ensaio interno, dezembro de 2026" },
+    { "bloco": "secao", "titulo": "Método", "itens": ["Encoder óptico de 1.024 pulsos, em bancada", "Três velocidades, dez repetições cada", "Referência por câmera a 240 quadros por segundo"] },
+    { "bloco": "destaque", "titulo": "Próximo passo", "texto": "Repetir com o cabo definitivo até 12 de janeiro, com Renata Brandão." }
+  ]
+}

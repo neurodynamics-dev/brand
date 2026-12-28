@@ -59,3 +59,15 @@ O site serve `assets/template-relatorio-aacc.zip` (o SOMA o baixa) e `assets/exe
 ## Decisões de marca pendentes
 
 As regras de redução mínima da marca, unidade de área de proteção e equivalências oficiais CMYK/Pantone dependem da validação dos responsáveis pela marca. Não foram inventadas medidas ou equivalências nesta implementação.
+
+## Skill de IA
+
+`_skill/neurodynamics/` é a skill que os membros instalam no Claude, no ChatGPT e em outras IAs para criar e revisar peças na marca. Ela exige o conector do SOMA (`membro`, `supabase/functions/mcp`, perfil `marca`), que confere o login, o status de membro e o acesso ao Studio. O começo da pasta com `_` a deixa fora do site.
+
+Depois de mudar a skill, leve-a para o portal, com o repositório `membro` ao lado:
+
+```bash
+python3 scripts/empacotar-skill.py
+```
+
+Isso grava em `membro/marca/skill/` o zip, o guia e as letras. `--conferir` diz se o portal está em dia.
