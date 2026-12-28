@@ -1,0 +1,106 @@
+<!doctype html><html lang="pt-BR" data-tema="claro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão dos templates</title><link rel="stylesheet" href="../dist/nro-ui.css"><style>
+body{background:var(--fundo)}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 64px}
+.modelo{background:var(--superficie);border-radius:var(--raio-g);padding:20px;margin-top:12px}
+.modelo h2{font-size:var(--t-4);font-weight:550;margin:0 0 4px}.modelo .oq{color:var(--tinta-2);line-height:1.5;margin:0 0 16px;max-width:75ch}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.par.novo{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+figure{margin:0;min-width:0}figcaption{padding-top:8px;font-size:var(--t-menor);color:var(--tinta-3)}
+.quadro{background:var(--miolo);border-radius:var(--raio-m);padding:20px;display:flex;justify-content:center;align-items:center;min-height:0}
+.quadro img.hoje{max-width:100%;max-height:520px;display:block}.par{align-items:stretch}.par figure{display:flex;flex-direction:column}.par .quadro{flex:1}
+.p{position:relative;overflow:hidden;container-type:inline-size;border-radius:8px;isolation:isolate;width:100%;color:#fff;font-family:var(--f-texto)}
+.p .c{position:absolute;inset:0;display:flex;flex-direction:column;padding:7cqw}
+.p h3{margin:0;color:inherit;font-family:var(--f-titulo);font-weight:450;letter-spacing:-.04em;line-height:1.02}
+.p p{margin:0}.p img.mk{display:block;height:auto}
+.campo{position:absolute;inset:0;z-index:-1;width:100%;height:100%;background:radial-gradient(95% 70% at 92% 0%,var(--l1),transparent 70%),radial-gradient(90% 70% at 0% 100%,var(--l2),transparent 72%),var(--l0)}
+.cortex{--l0:#00594F;--l1:#2C9384;--l2:#00352F}.void{--l0:#050807;--l1:#00594F;--l2:#00352F}.retina{--l0:#142A75;--l1:#3456E3;--l2:#0D1C52}.nexo{--l0:#251C66;--l1:#5A4ED4;--l2:#17104A}.ritmo{--l0:#6B2E08;--l1:#D9712F;--l2:#451B02}.neuron{--l0:#1F4A22;--l1:#5AA65E;--l2:#102E13}
+.dendrito{--l0:#3B2A7A;--l1:#7C67D9;--l2:#21164D}.lumen{--l0:#5C4300;--l1:#A8830A;--l2:#3A2A00}.glia{--l0:#38483F;--l1:#6E8577;--l2:#222D27}.plexo{--l0:#7A1C48;--l1:#CE4C86;--l2:#4C0E2B}.iris{--l0:#5C2168;--l1:#A855B9;--l2:#381041}.ion{--l0:#0E5750;--l1:#2B9C90;--l2:#073833}.impulso{--l0:#7F1722;--l1:#D23F4C;--l2:#520C14}
+
+.alto{display:flex;justify-content:space-between;align-items:center;gap:4cqw}
+.selo{display:inline-flex;align-items:center;gap:.55em;font-weight:500;white-space:nowrap}.selo i{width:.62em;height:.62em;border-radius:50%;background:#CEDC00}
+.mono{font-family:var(--f-codigo);letter-spacing:-.02em}
+.papel{background:#fff;color:#0B1210}.papel .m{color:#4A5753}
+.bl{background:#EFF3F1;border-radius:1.6cqw}.vd{background:rgba(255,255,255,.13);border-radius:2cqw}
+.decide{background:var(--superficie);border-radius:var(--raio-g);padding:20px;margin-top:12px}.decide h2{font-size:var(--t-4);font-weight:550;margin:0 0 4px}
+.decide ol{margin:0;padding:0;list-style:none}.decide li{padding:12px 0;line-height:1.5;color:var(--tinta-2);max-width:80ch}.decide li+li{border-top:1px solid var(--linha)}.decide b{color:var(--tinta);font-weight:550;display:block}
+@media (max-width:760px){.par{grid-template-columns:minmax(0,1fr)}main{padding:20px 12px 48px}}
+</style></head><body><main>
+<header class="n-cab"><h1>Revisão dos templates</h1><p class="n-guia">Oito modelos em uso, lado a lado com a marca de dezembro, e cinco peças sem modelo. Nomes e dados são de exemplo.</p></header>
+<section class="decide"><h2>Para decidir</h2><ol>
+<li><b>A serifa sai dos documentos formais?</b>Relatório, certificado, convite, carta e cartão ainda usam Instrument Serif. A proposta usa Archivo em tudo.</li>
+<li><b>Um certificado ou dois?</b>A proposta junta o clássico e o de marca. Os já emitidos não mudam.</li>
+<li><b>Os quatro convites viram um por assunto?</b>Hoje a cor é escolhida à mão. Na proposta, evento usa Íon, a instituição usa Cortex e treinamento usa Dendrito.</li>
+<li><b>Crachá, apresentação e relatório por dentro seguem a página de dezembro?</b>Já estão desenhados em <a href="../proposta-marca/index.html">Adaptação do sistema de marca</a>.</li>
+<li><b>Os papéis de parede em vidro ficam?</b>Não usam o sinal em pontos. A proposta mantém os que existem e faz os novos na linguagem de dezembro.</li>
+</ol></section>
+<div id="modelos"></div></main>
+<script>
+/* de e ate: a faixa que o sinal ocupa, entre a assinatura e o título. Dali para baixo ele some, e o texto fica no campo limpo. */
+function campo(cls, w, h, sem, passo = 11, ate = 1, de = 0){
+  let d = ''; const s = sem * 7.3;
+  for (let y = passo / 2; y < h; y += passo) for (let x = passo / 2; x < w; x += passo){
+    const u = x / w, v = (y / h - de) / (ate - de), some = ate < 1 ? Math.min(1, Math.max(0, (1.12 - v) / .3), Math.max(0, (v + .12) / .3)) : 1, c = .46 + .16 * Math.sin(u * 5.2 + s) + .07 * Math.sin(u * 11 + s * 2.1), k = Math.max(0, 1 - Math.abs(v - c) / (.2 + .12 * Math.sin(u * 3 + s)));
+    const r = (Math.pow(k, 1.6) * .42 + .045) * passo; if (r > .6 && some > .02) d += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" opacity="${(some * (.16 + .62 * k * (0.35 + .65 * u))).toFixed(2)}"/>`; }
+  return `<div class="campo ${cls}"></div><svg class="campo" style="background:none" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" fill="#fff" aria-hidden="true">${d}</svg>`;
+}
+
+const mk = (w, cor = 'white', nome = 'imagotipo') => `<img class="mk" style="width:${w}cqw" src="../../assets/logo-${nome}-${cor}.svg" alt="NeuroDynamics">`;
+const p = (razao, cls, html, larg = 100, est = '') => `<div class="p ${cls}" style="aspect-ratio:${razao};max-width:${larg}px;${est}">${html}</div>`;
+const linha = (r, v, t) => `<div style="display:flex;gap:3cqw;font-size:${t}cqw;line-height:1.35"><span style="flex:0 0 30%;opacity:.82">${r}</span><span style="font-weight:500">${v}</span></div>`;
+
+const certificado = p('297/210', 'papel', campo('cortex', 118, 420, 1.9, 9).replaceAll('class="campo', 'style="width:28%;z-index:0" class="campo').replace('style="background:none"', '') +
+  `<div style="position:absolute;left:4cqw;bottom:5cqw;z-index:1">${mk(19)}</div><div class="c" style="left:28%;padding:6cqw 6cqw 5cqw">
+  <div class="alto m" style="font-size:1.5cqw"><span>Certificado de participação</span><span class="mono">NRO-CERT-2026-0412</span></div>
+  <p class="m" style="margin-top:auto;font-size:1.8cqw">Certificamos que</p><h3 style="font-size:5.4cqw;margin:1cqw 0 1.6cqw">Mariana Costa Albuquerque</h3>
+  <p style="font-size:1.8cqw;line-height:1.5;max-width:46ch">participou do Simpósio NeuroDynamics de Neurotecnologia em Saúde, em 18 e 19 de setembro de 2026, em Belo Horizonte.</p>
+  <div style="display:flex;gap:1.2cqw;margin-top:3cqw;font-size:1.6cqw"><div class="bl" style="padding:1.6cqw 2cqw"><span class="m">Carga horária</span><br><b style="font-weight:550">16 horas</b></div><div class="bl" style="padding:1.6cqw 2cqw;flex:1"><span class="m">Verificação</span><br><b style="font-weight:550">neurodynamics.dev</b></div></div>
+  <div style="display:flex;gap:4cqw;margin-top:auto;font-size:1.5cqw">${[['Ana Ribeiro', 'Diretora científica'], ['Rafael Mendes', 'Coordenador do simpósio']].map(a => `<div style="flex:1;border-top:1px solid #0B1210;padding-top:.9cqw"><b style="font-weight:550">${a[0]}</b><br><span class="m">${a[1]}</span></div>`).join('')}</div></div>`, 560);
+
+const convite = p('5/7', '', campo('cortex', 400, 560, 2, 11, .52, .1) + `<div class="c"><div class="alto" style="font-size:3.4cqw">${mk(36)}<span class="selo"><i></i>Convite</span></div>
+  <h3 style="margin-top:auto;font-size:10cqw">Jantar de encerramento do Simpósio</h3><p style="margin:3cqw 0 5cqw;font-size:3.5cqw;line-height:1.45;opacity:.9">Uma noite de reconhecimento a quem pesquisou e construiu conosco neste ano.</p>
+  <div class="vd" style="padding:4cqw;display:grid;gap:2cqw">${linha('Quando', '19 de setembro, 20:00', 3.4)}${linha('Onde', 'Belo Horizonte', 3.4)}${linha('Confirmar até', '10 de setembro', 3.4)}</div></div>`, 340);
+
+const carta = p('210/297', 'papel', `<div class="c" style="padding:8cqw 9cqw 6cqw"><div class="alto m" style="font-size:1.8cqw">${mk(25, 'black')}<span class="mono">NRO-CAR-2026-031</span></div>
+  <div class="bl" style="display:grid;grid-template-columns:1.5fr 1fr;gap:2cqw;padding:3cqw;margin:6cqw 0;font-size:2cqw;line-height:1.45"><div><span class="m">Para</span><br><b style="font-weight:550">Profa. Helena Duarte</b><br>Escola de Engenharia da UFMG</div><div><span class="m">Data</span><br><b style="font-weight:550">4 de outubro de 2026</b></div></div>
+  <div style="font-size:2.15cqw;line-height:1.65;display:grid;gap:2cqw"><p>Prezada professora,</p><p>Agradecemos a parceria no Simpósio de Neurotecnologia em Saúde. Encaminhamos o relatório consolidado das sessões e a proposta de continuidade do grupo de trabalho para o primeiro semestre de 2027.</p><p>Ficamos à disposição para uma reunião de alinhamento na data que for mais conveniente para a coordenação.</p><p>Atenciosamente,</p></div>
+  <div style="margin-top:9cqw;font-size:2.1cqw;line-height:1.45;border-top:1px solid #0B1210;width:38cqw;padding-top:1.2cqw"><b style="font-weight:550">Ana Ribeiro</b><br><span class="m">Diretora científica</span></div>
+  <div class="alto m" style="margin-top:auto;font-size:1.6cqw"><span>Av. Antônio Carlos, 6627, Belo Horizonte, MG</span><span>neurodynamics.dev</span></div></div>`, 400);
+
+const relatorio = p('210/297', 'papel', `<div class="p" style="aspect-ratio:210/178;border-radius:0">${campo('retina', 420, 356, 3.3, 11, .56, .17)}<div class="c" style="padding:8cqw 9cqw"><div class="alto" style="font-size:2cqw">${mk(25)}<span class="mono">NRO-REL-2026-014, rev. A</span></div><h3 style="margin-top:auto;font-size:7.2cqw">Desempenho de um classificador de sinais neurais em contexto ambulatorial</h3></div></div>
+  <div class="c" style="top:62%;padding:5cqw 9cqw 6cqw;color:#0B1210"><p style="font-size:2.2cqw;line-height:1.55;max-width:52ch">Resultados consolidados das coortes A e B, com análise de sensibilidade, especificidade e recomendações para a fase seguinte.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;margin-top:auto;font-size:1.9cqw;line-height:1.4">${[['Autoria', 'Equipe de Pesquisa Clínica'], ['Data', '3 de outubro de 2026'], ['Classificação', 'Uso interno']].map(a => `<div class="bl" style="padding:2.2cqw"><span class="m">${a[0]}</span><br><b style="font-weight:550">${a[1]}</b></div>`).join('')}</div></div>`, 400);
+
+const cartao = `<div style="display:grid;gap:10px;width:100%;max-width:360px">` + p('85/55', '', campo('cortex', 340, 220, 1.4, 9) + `<div class="c" style="justify-content:flex-end">${mk(40)}</div>`, 360) +
+  p('85/55', 'papel', `<div class="c" style="padding:7cqw"><h3 style="font-size:8.6cqw">Ana Ribeiro</h3><p class="m" style="font-size:4.2cqw;margin-top:1.4cqw">Diretora científica</p><div style="margin-top:auto;font-size:3.7cqw;line-height:1.5">ana.ribeiro@neurodynamics.dev<br>neurodynamics.dev</div></div>`, 360) + `</div>`;
+
+const comunicado = p('4/5.6', '', `<div class="c" style="background:#D9E1DE;color:#0B1210;padding:5cqw;gap:2.4cqw">
+  <div class="p" style="aspect-ratio:16/6.6;border-radius:2.4cqw;flex:none">${campo('retina', 480, 200, 2.2, 10, .78, .24)}<div class="c" style="padding:4.6cqw"><div class="alto" style="font-size:2.9cqw">${mk(28)}<span>4 de outubro de 2026</span></div><h3 style="margin-top:auto;font-size:6cqw">Nova rotina de acesso ao biotério</h3></div></div>
+  <div style="background:#fff;border-radius:2.4cqw;padding:4.6cqw;font-size:3cqw;line-height:1.5"><p>A partir de 14 de outubro, o acesso ao biotério passa a ser registrado pelo crachá na portaria do bloco B. A mudança atende à auditoria de biossegurança e não altera os horários de uso.</p></div>
+  <div style="background:#fff;border-radius:2.4cqw;padding:4.6cqw;display:grid;gap:1.6cqw">${linha('Quando', '14 de outubro', 3)}${linha('Onde', 'Portaria do bloco B', 3)}${linha('Crachá', 'Retirada até 10/10', 3)}</div>
+  <div style="background:#00594F;color:#fff;border-radius:1.8cqw;padding:3cqw;text-align:center;font-size:3cqw;font-weight:500">Ver o procedimento completo</div>
+  <p style="margin-top:auto;font-size:2.4cqw;color:#4A5753">Renata Brandão, Coordenação de Infraestrutura</p></div>`, 400);
+
+const poster = p('210/297', '', campo('void', 420, 594, 2.7, 11, .66, .08) + `<div class="c"><div class="alto" style="font-size:2.8cqw">${mk(32)}<span class="selo"><i></i>NeuroAmp-32</span></div><h3 style="margin-top:auto;font-size:13cqw">Todo sinal tem ruído</h3><p style="margin-top:4cqw;font-size:3.6cqw;opacity:.88">Filtre antes de concluir. Dado bruto nunca é a resposta.</p></div>`, 360);
+
+const feed = p('4/5', '', campo('retina', 400, 500, 4.4, 11, .58, .1) + `<div class="c"><div class="alto" style="font-size:3.3cqw">${mk(34)}<span class="selo">Pesquisa</span></div><h3 style="margin-top:auto;font-size:11cqw">Neurotecnologia que chega ao paciente</h3><p style="margin-top:4cqw;font-size:3.8cqw;opacity:.9">Dois dias de pesquisa aplicada, clínica e engenharia no LABBIO, UFMG.</p></div>`, 360);
+
+const placa = p('3/2', '', campo('ritmo', 480, 320, 1.7, 12, .68, .2) + `<div class="c" style="padding:6cqw"><div class="alto" style="font-size:3cqw">${mk(27)}<span class="mono" style="font-size:3.2cqw">Sala 2204</span></div><h3 style="margin-top:auto;font-size:13cqw">Bancada</h3><p style="font-size:3.6cqw;margin-top:2cqw">Óculos e jaleco para entrar</p></div>`, 440);
+const direcao = p('3/2', '', campo('cortex', 480, 320, 3, 12, .001) + `<div class="c" style="padding:6cqw;justify-content:center;gap:2.4cqw">${[['Recepção', '1º andar'], ['LABBIO', '2º andar'], ['Auditório', '3º andar']].map((a, i) => `<div class="vd" style="padding:3.4cqw 4cqw;display:flex;justify-content:space-between;align-items:center;font-size:6cqw;${i === 1 ? 'background:#fff;color:#00352F' : ''}"><span style="font-family:var(--f-titulo);letter-spacing:-.03em">${a[0]}</span><span style="font-size:3.4cqw">${a[1]}</span></div>`).join('')}</div>`, 440);
+const etiqueta = p('62/29', 'papel', `<div style="position:absolute;inset:0 auto 0 0;width:15%;background:#0B1210"></div><div style="position:absolute;left:2.7%;top:50%;transform:translateY(-50%);width:9.6%"><img style="width:100%;display:block" src="../../assets/icon-square-solid-white.svg" alt="NeuroDynamics"></div><div class="c" style="left:15%;padding:4cqw"><b class="mono" style="font-size:6.4cqw;font-weight:500">PAT-0142-7</b><p style="font-size:4.2cqw;margin-top:1cqw">Osciloscópio, bancada 2</p><p class="m" style="margin-top:auto;font-size:3cqw">Encontrou? neurodynamics.dev</p></div><div style="position:absolute;right:4%;top:50%;transform:translateY(-50%);width:24%;aspect-ratio:1;border-radius:1cqw;background:#EFF3F1;display:grid;place-items:center;font-size:2.8cqw;color:#4A5753">QR</div>`, 440);
+const video = p('16/9', '', campo('dendrito', 560, 315, 2.4, 12, .74, .18) + `<div class="c" style="padding:4.6cqw"><div class="alto" style="font-size:2cqw">${mk(19)}<span class="selo">Treinamento</span></div><h3 style="margin-top:auto;font-size:7.4cqw">Como ligar a bancada</h3><p style="font-size:2.4cqw;margin-top:1.6cqw;opacity:.9">Parte 1, energia e aterramento</p></div>`, 440);
+const nome = p('16/9', '', `<div style="position:absolute;inset:0;background:#8B9893"></div><div class="c" style="padding:4.6cqw;justify-content:flex-end"><div style="align-self:flex-start;background:#00594F;border-radius:1.2cqw;padding:1.8cqw 2.6cqw"><b style="font-size:3.2cqw;font-weight:500">Ana Ribeiro</b><p style="font-size:2cqw;opacity:.9">Diretora científica</p></div></div>`, 440);
+
+const hoje = (arq, n) => `<figure><div class="quadro"><img class="hoje" src="../../assets/manual/${arq}.jpg" alt="${n}, modelo atual" loading="lazy"></div><figcaption>Hoje</figcaption></figure>`;
+const M = [
+  ['Certificado', 'Os dois modelos viram um. Saem a serifa, a moldura dupla e o selo; o campo de cor assina, e carga horária e verificação ganham superfície própria.', 'certificado', certificado],
+  ['Convite', 'Sai o itálico com serifa. Quando, onde e até quando confirmar ficam juntos numa superfície. A cor segue o assunto, não a vontade.', 'convite-cortex', convite],
+  ['Carta e memorando', 'Uma versão só no lugar da executiva e da operacional. Destinatário e data ficam na mesma superfície; o texto corre no branco, para imprimir sem gastar tinta.', 'timbre-executivo', carta],
+  ['Relatório formal', 'A capa recebe o campo da família do assunto. O código e a revisão ficam em Plex Mono no alto, como no sistema.', 'relatorio-capa', relatorio],
+  ['Cartão de visita', 'O nome passa para Archivo. A frente leva o sinal em pontos, em vez do verde chapado.', 'cartao-frente', cartao],
+  ['Comunicado por e-mail', 'Cada informação na sua superfície e um botão só. O sinal entra como imagem, com a cor de base por baixo, porque há programa de e-mail que bloqueia imagem.', 'email-comunicado-retina', comunicado],
+  ['Pôster', 'A grade técnica e o traçado viram pontos. A frase passa para o português.', 'poster-sinal', poster],
+  ['Publicação', 'O rótulo sai da caixa alta e perde o quadrado. Synapse só quando há uma data ou um agora para marcar.', 'social-feed-cortex', feed],
+];
+document.getElementById('modelos').innerHTML = M.map(([n, t, a, h]) => `<section class="modelo"><h2>${n}</h2><p class="oq">${t}</p><div class="par">${hoje(a, n)}<figure><div class="quadro">${h}</div><figcaption>Proposta</figcaption></figure></div></section>`).join('') +
+  `<section class="modelo"><h2>Peças que ainda não têm modelo</h2><p class="oq">Sinalização, etiqueta e vídeo entram na mesma lógica. A etiqueta fica em preto e branco, porque sai em impressora térmica.</p><div class="par novo">${[['Placa de sala', placa], ['Direção', direcao], ['Etiqueta de patrimônio', etiqueta], ['Abertura de vídeo', video], ['Nome em vídeo', nome]].map(([n, h]) => `<figure><div class="quadro">${h}</div><figcaption>${n}</figcaption></figure>`).join('')}</div></section>`;
+</script></body></html>

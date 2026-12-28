@@ -5,10 +5,10 @@ A skill traz as regras e os modelos. O conector SOMA traz o login, a checagem de
 Endereço do conector:
 
 ```
-https://rxzmkyjttzzpwtodqkve.supabase.co/functions/v1/mcp/marca
+https://rxzmkyjttzzpwtodqkve.supabase.co/functions/v1/mcp
 ```
 
-Ao conectar, abre a página do SOMA. A pessoa entra com a conta da NeuroDynamics e escolhe Permitir. A página lista o que o SOMA permite a um conector em geral; neste endereço, as ferramentas são só as de criação, fotos e agenda.
+Ao conectar, abre a página do SOMA. A pessoa entra com a conta da NeuroDynamics e escolhe Permitir. A página lista o que o conector lê e faz. É o mesmo conector para tudo do SOMA: quem já o usa não precisa conectar outro.
 
 ## Claude
 

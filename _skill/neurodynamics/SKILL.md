@@ -9,7 +9,7 @@ Responda em português do Brasil, salvo pedido contrário.
 
 ## 1. Verifique o acesso, sempre primeiro
 
-Chame `verificar_acesso`, do conector SOMA, antes de qualquer outra coisa na conversa. Vale para tudo abaixo, inclusive o que roda só com os arquivos desta skill.
+Chame `quem_sou_eu`, do conector SOMA, antes de qualquer outra coisa na conversa. Vale para tudo abaixo, inclusive o que roda só com os arquivos desta skill.
 
 | Resultado | O que fazer |
 |---|---|
@@ -75,11 +75,12 @@ Vale para o que você criou e para o que a pessoa mandou.
 
 ## 6. Agenda
 
-É a única escrita desta skill.
+O conector do SOMA faz mais do que esta skill usa (atividades, solicitações, check-ins). Para isso, siga as descrições das ferramentas dele.
 
-- `agenda` consulta, `evento` detalha, `colegas` acha o registro de quem convidar. Datas em AAAA-MM-DD, horário de São Paulo. Use `hoje`, de `verificar_acesso`, para "amanhã" e "quinta".
+- `agenda` consulta, `evento` detalha, `colegas` acha o registro de quem convidar. Datas em AAAA-MM-DD, horário de São Paulo. Use `hoje`, de `quem_sou_eu`, para "amanhã" e "quinta".
 - Antes de `criar_evento`, veja conflitos na `agenda`.
-- **Antes de criar, editar ou cancelar, mostre título, data, horário, lugar e convidados, e espere a pessoa confirmar.** Os convidados recebem aviso. Série: pergunte se vale para uma data ou para todas.
+- Pela conversa, evento só nos próximos 30 dias, e a série também. Para uma data depois disso, indique a agenda do portal.
+- **Antes de criar, mostre título, data, horário, lugar e convidados, e espere a pessoa confirmar.** Os convidados recebem aviso. Mudar ou cancelar evento é no portal: dê o link.
 - `responder_convite` só com a resposta que a pessoa deu.
 
 ## 7. Entregue

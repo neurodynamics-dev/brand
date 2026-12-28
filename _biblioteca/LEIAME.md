@@ -13,6 +13,7 @@ A pasta começa com `_` para o GitHub Pages não a publicar. O site da marca nã
 | `icones/` | O conjunto de ícones, com gerador e licença |
 | `fontes/`, `marca/` | As letras e as assinaturas |
 | `dist/` | O que os sistemas recebem. É gerado: não edite |
+| `revisao-templates/` | Os templates de hoje ao lado da proposta na marca de dezembro, com o que falta decidir |
 | `proposta-marca/` | A mesma lógica aplicada a cartaz, apresentação, crachá, relatório, post e e-mail |
 | `guardado/` | O que saiu de uso e não existe em outro lugar |
 
