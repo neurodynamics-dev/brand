@@ -28,7 +28,7 @@ npm ci --prefix ../studio
 
 O patch não leva a biblioteca (`public/ui`), as skills nem o workflow: quem os põe é o `preparar-sistema`. A pasta `scripts/auditoria/apps/studio` entra num commit de `brand`.
 
-O patch se apresenta como **1.9.0**, porque `feat/mesa-editorial` já usa 1.7.0 e 1.8.0. Se ela não entrar antes, mude o número em `package.json`, `package-lock.json`, `src/config.ts` e `src/versoes.ts`.
+O patch se apresenta como **1.10.0**, porque `feat/mesa-editorial` já usa 1.7.0 e 1.8.0, e a 1.9.0 é a tela Interações. Se ela não entrar antes, mude o número em `package.json`, `package-lock.json`, `src/config.ts` e `src/versoes.ts`.
 
 ## Ver sem conta nem banco
 
@@ -42,9 +42,9 @@ Gera páginas soltas, que abrem em qualquer servidor de arquivos, com as telas d
 
 | Tela | O que tem |
 |---|---|
-| **Início** | Um sinóptico: ideias, produção, aprovação, pronta para publicar e a conta no Instagram, um traço por publicação. Abaixo, seguidores, alcance, engajamento num mostrador, o último post e os próximos 7 dias numa régua de horas |
+| **Início** | Um sinóptico: ideias, produção, aprovação, pronta para publicar e a conta no Instagram, um traço por publicação. Abaixo, seguidores, alcance, engajamento num mostrador, o último post, os próximos 7 dias numa régua de horas e o que saiu no prazo nos últimos 30 |
 | **Quadro** | Quatro contagens em régua e, em cada coluna, um traço por cartão na cor do pilar. O menu leva a contagem do que espera a pessoa |
-| **Analytics** | O melhor pilar, formato, dia e horário contra a média; barras por pilar e formato; o relógio de 24 horas; seguidores por dia; idade e cidade; os melhores posts |
+| **Analytics** | Nove indicadores contra a meta, com a série de cada um; o melhor pilar, formato, dia e horário contra a média; barras por pilar e formato; o relógio de 24 horas; seguidores por dia; idade e cidade; os melhores posts |
 | **Publicados** | Alcance por post, e em cada cartão as quatro medidas em régua, na escala do maior |
 | **Interações** | O mês num calendário, com o raio de cada dia na medida das interações, cada tipo com o seu peso; o relatório do dia, ao clicar; a semana hora a hora, com a hora em que cada post saiu; as curtidas por minuto nas primeiras 12 horas |
 | **Prévia do feed, Integrações** | A grade com o que está programado; o estado de cada conta e de cada execução |
@@ -54,6 +54,8 @@ Gera páginas soltas, que abrem em qualquer servidor de arquivos, com as telas d
 ![Interações: o mês, a semana e as primeiras 12 horas](telas/studio-interacoes.webp)
 
 ![Interações: o relatório de um dia](telas/studio-relatorio-do-dia.webp)
+
+![A análise de um indicador: alcance, prazo e engajamento do último post](telas/studio-metas.webp)
 
 ![Quadro e prévia do feed](telas/studio-quadro-e-feed.webp)
 
@@ -73,6 +75,28 @@ Regras que os números seguem:
 - a agenda do relatório traz só o que a equipe toda vê: nem evento de convidados, nem cancelado, nem marco pessoal;
 - conta de coisas (publicações, posts) é um traço por coisa, com no mínimo 12 casas; medida grande é régua contínua.
 
+## Satisfação e tendência
+
+Cada indicador do Início, de Interações, do Analytics e da barra do Calendário tem um rosto ao lado: verde e satisfeito na meta, vermelho e insatisfeito abaixo dela. A seta é outra medida: subiu ou caiu desde o período anterior. O rosto abre a análise numa folha.
+
+| Regra | Como é |
+|---|---|
+| **Meta** | A mediana dos períodos do mesmo tamanho nos 12 meses anteriores, sem o atual. Igual ou acima é verde. Zero nunca é verde |
+| **Pouco histórico** | Com 2 períodos já há meta, e a análise diz quantos são. Com menos, o rosto fica neutro |
+| **O que se compara** | O número escrito, arredondado como aparece: 4,3% contra 4,3% está na meta |
+| **Último post** | Contra os outros posts, cada um lido no mesmo tempo no ar |
+| **Dia, semana e mês** | O dia, contra o mesmo dia da semana; a semana e o mês, até o mesmo dia |
+| **No prazo** | O que saiu no dia marcado ou até 2 horas da hora marcada. O que venceu sem sair conta contra, mesmo remarcado depois |
+| **Alcance e contas engajadas** | O total da Meta contra o total da Meta. Onde ele não existe, a soma dos dias contra a soma dos dias, e a tela avisa |
+| **Outra base** | 90 dias, período anterior, um ano antes, melhor período e, no post, o formato dele. Muda o rosto só dentro da análise |
+| **Destaques** | Cada frase tem uma amostra mínima e um teste. Sem amostra, não aparece. Nenhuma diz causa |
+
+Três situações para conferir ao mexer: **sem conta do Instagram**, ficam só No prazo e Posts por semana, que vêm do Studio; **sem histórico**, os rostos são neutros; **sem a migração**, as telas ficam como na 1.9.0.
+
+O código está em `src/instagram/metas.ts` (as contas, sem tela) e `src/telas/satisfacao.ts` (o rosto e a folha).
+
+**Proposta para a biblioteca:** o rosto e a linha de meta servem a qualquer sistema com indicador. Se o Projects ou o portal precisarem, suba os dois para a NRO UI (`UI.rosto`, `NRO.analise`) em vez de copiar. Hoje são do Studio, e o auditor de marca acusa os dois desenhos como ícone fora da biblioteca.
+
 ## O que já está feito
 
 1. **Instalação.** `tema.js`, `nro-ui.css`, `antigo.css` e `nro-ui.js` no `index.html`; as folhas do Studio em camadas (`src/estilos/index.css`). O zoom com os dedos foi liberado.
@@ -80,7 +104,8 @@ Regras que os números seguem:
 3. **`soma.js`**: `cabecalho`, janela, confirmação, recado e etiqueta desenham com a biblioteca, com os mesmos nomes. O (i) entra por `cabecalho({ info })`.
 4. **Início, analytics, publicados, feed e integrações**, refeitos.
 5. **Interações** (`src/telas/interacoes.ts` e `interacoes-dia.ts`, contas puras em `src/instagram/interacoes.ts`). Pede a migração `db/studio-1.9.0_interacoes.sql`; sem ela, a tela diz qual falta e o resto do Studio segue igual.
-6. **Quadro e calendário** só com a organização nova por cima do módulo antigo. A escala de letras, os cantos e o contraste dos três módulos antigos já usam os valores da biblioteca.
+6. **Satisfação e tendência** (seção acima). Pede a migração `db/studio-1.10.0_tendencias.sql` e a Edge Function `studio-instagram` publicada de novo.
+7. **Quadro e calendário** só com a organização nova por cima do módulo antigo. A escala de letras, os cantos e o contraste dos três módulos antigos já usam os valores da biblioteca.
 
 ## O que falta, na ordem
 
@@ -88,19 +113,21 @@ Regras que os números seguem:
 2. **`mod-fotos.js`** (705) e **`banco.ts`** (631): o banco de imagens. O auditor acusa um botão dentro de outro em `.ft-cartao`, na avaliação.
 3. **`revisao.ts`, `fora.ts`, `publicacao-ig.ts`**: usam os blocos por meio de `soma.js`; troque pelas chamadas da biblioteca.
 4. **O criador de peças** (`mod-criador.js`, 3175) por último, e só a interface em volta. Ver abaixo.
-5. **Carga.** A folha da abertura tem 82 kB, para uma meta de 50, porque `antigo.css` e `soma-base.css` ainda descem inteiros: some quando os módulos saírem. `mod-criador.js` tem 56 kB, para 30: divida por etapa. As logos do criador são PNG grandes: 291 kB na abertura de `/criar`.
+5. **Carga.** A folha da abertura tem 85 kB, para uma meta de 50, porque `antigo.css` e `soma-base.css` ainda descem inteiros: some quando os módulos saírem. `mod-criador.js` tem 56 kB, para 30: divida por etapa. As logos do criador são PNG grandes: 291 kB na abertura de `/criar`.
 
 `membro/_3.0/ONDA2.md` descreve o vocabulário e a forma de cada tipo de tela em JavaScript sem React.
 
 ## Situação medida em 27/12
 
-Num clone limpo, com o caminho acima: tipos e build passam, 81 testes de unidade e 451 verificações de navegador. No banco, 55 da migração nova.
+Num clone limpo, com o caminho acima: tipos e build passam, 120 testes de unidade e 535 verificações de navegador. No banco, 357, das quais 55 da migração 1.9.0 e 58 da 1.10.0.
 
 | Auditor | Antes | Agora |
 |---|---|---|
-| Marca | 759 desvios, 78 que impedem | 536, nenhum que impeça. Quatro em cada cinco nos dois módulos antigos e na folha que veio com eles |
-| Acesso | | Contraste, nome, teclado e movimento com 10. Falta toque no calendário, nas configurações e no criador. Interações, com o relatório do dia aberto: 10 em tudo |
-| Carga | | Pedidos, velocidade e estabilidade com 10. Fora da meta, o que está no item 5 e o tempo sem responder ao abrir Interações: 525 ms para 300, num celular lento e com as três partes chegando juntas, como só acontece no banco falso |
+| Marca | 759 desvios, 78 que impedem | 538, nenhum que impeça. Quatro em cada cinco nos dois módulos antigos e na folha que veio com eles |
+| Acesso | | Contraste, nome, teclado e movimento com 10, também no relatório do dia e na análise. Falta toque no calendário, nas configurações e no criador |
+| Carga | | Pedidos, velocidade e estabilidade com 10. Fora da meta, o que está no item 5 |
+
+O banco falso agora responde cada leitura do Instagram numa tarefa própria, como a rede. Antes respondia tudo de uma vez, e isso escondia um pulo no Início enquanto os números chegavam, já corrigido.
 
 Mudança nos testes, para revisar: em `fotos.mjs`, `studio.mjs` e `studio-artes.mjs`, de `testes/soma`, a espera pelo menu passou de "visível" a "presente", porque no celular ele agora é uma gaveta fechada. Nenhuma verificação saiu.
 
@@ -148,14 +175,22 @@ npm test
 npx vite build --mode teste
 ```
 
-- `npm test` faz o build falso e roda 14 arquivos, 451 verificações. Leva alguns minutos. `node testes/rodar.mjs casca legado` roda só alguns.
-- `npx vitest run` roda os 81 de unidade.
-- O build falso sai em `dist-teste`, com `testes/stub-supabase.js` no lugar do banco. As publicações que existem nele são `POST-2` a `POST-6`; `POST-14` cai em "não encontrada".
+- `npm test` faz o build falso e roda 15 arquivos, 535 verificações. Leva alguns minutos. `node testes/rodar.mjs casca legado` roda só alguns.
+- `npx vitest run` roda os 120 de unidade.
+- O build falso sai em `dist-teste`, com `testes/stub-supabase.js` no lugar do banco. As publicações que existem nele são `POST-2` a `POST-6`; `POST-14` cai em "não encontrada". As situações sem conta, sem histórico e sem migração se escolhem em `window.__teste`: `semInstagram`, `semHistorico`, `semMetas`.
 - **`npm run dev` usa o banco de verdade.** Trabalhe pelo build de teste.
 
 ## Banco
 
 As tabelas `studio_*`, `fotos` e `foto_temas` são as mesmas do portal. Escrita de publicação e foto só por função do banco. As regras de aprovação moram lá, e a tela só antecipa o que o banco responde. Migração nova: `db/studio-<versão>_<assunto>.sql`, testada com `bash db/testes/rodar.sh`, nunca aplicada por agente.
+
+Para pôr a 1.10.0 no ar, nesta ordem:
+
+1. Aplicar `db/studio-1.10.0_tendencias.sql`. Só acrescenta: quatro colunas em `studio_integracoes` e funções de leitura.
+2. Publicar de novo a Edge Function `studio-instagram`. Sem a migração, ela segue lendo só o dia, como antes.
+3. Publicar o site.
+
+O passado chega aos poucos: a cada execução do relógio, até 30 dias da conta e 50 posts, começando pelos buracos recentes. A Meta guarda 90 dias das métricas da conta e 2 anos das de post; o que passou disso não volta. Por isso a meta de 12 meses se completa com o uso, e a análise diz de quando é o histórico. Os limites da Meta, com as fontes, estão no `README.md` da função.
 
 ## Entrada única
 
