@@ -9,7 +9,9 @@
   "celular": [390, 844]
  },
  "complementosDoStub": [
-  "testes/stub-acessos.js"
+  "testes/stub-acessos.js",
+  "testes/stub-acompanhamento.js",
+  "testes/stub-acompanhamento-demo.js"
  ],
  "girar": { "/": "Array.from({ length: (window.state?.avisos || state.avisos || []).length }, (_, i) => `irBoard(${i})`)" },
  "rotas": [
@@ -24,6 +26,17 @@
   { "rota": "/agenda/config" },
   { "rota": "/atividades", "principal": true },
   { "rota": "/atividades/carga" },
+  { "rota": "/acompanhamento", "principal": true },
+  { "rota": "/acompanhamento/pcm" },
+  { "rota": "/acompanhamento/pcm/resultados", "principal": true },
+  { "rota": "/acompanhamento/perma/resultados" },
+  { "rota": "/acompanhamento/gestao/pcm" },
+  { "rota": "/acompanhamento/gestao/reporte" },
+  { "rota": "/acompanhamento/gestao/recadastro" },
+  { "rota": "/acompanhamento/gestao/inventario" },
+  { "rota": "/acompanhamento/reunioes" },
+  { "rota": "/acompanhamento/ocorrencias" },
+  { "rota": "/pessoas/12/progresso", "principal": true },
   { "rota": "/pedidos", "principal": true },
   { "rota": "/pedidos/novo/acesso" },
   { "rota": "/pedidos/novo/acesso/github" },

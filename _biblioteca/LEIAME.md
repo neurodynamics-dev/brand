@@ -110,6 +110,30 @@ Para tela de medida: transmissão, aparelho, redes sociais, bancada. O traço ac
 - **Sinóptico.** `.n-sinoptico[data-sinoptico]` põe blocos em colunas, na ordem em que a coisa acontece, e `UI.fios` liga um `data-no` a outro: `vivo` corre, `parado` apaga, `cortado` abre no meio. Serve quando há caminho de verdade, da câmera ao ar ou da ideia à publicação. Sem caminho, é uma grade.
 - Um traço por coisa conta melhor que uma barra cheia quando são poucas: 3 publicações, 5 cenas.
 
+## Medidas e metas
+
+Para relatório e painel de acompanhamento: o número, a meta e se está bem. Os gráficos são os do Studio e do Broadcast, em traços, sem biblioteca de fora.
+
+| Chamada | Quando |
+|---|---|
+| `UI.medidas.colunas(dados, { meta })` | quanto em cada período ou categoria, até 16; a linha tracejada é a meta |
+| `UI.medidas.linha(dados, o)` | uma medida ao longo do tempo |
+| `UI.medidas.barras(dados, o)` | categorias com nome longo |
+| `UI.medidas.relogio(dados, o)` | a distribuição pelas 24 horas |
+| `UI.medidas.regua(v, ate, { meta })` | um valor na escala, com a meta num traço alto |
+| `UI.medidas.mes(dias, { aoEscolher })` | o calendário do mês: um círculo por dia, o raio na medida do valor; com `aoEscolher`, cada dia é um botão |
+| `UI.meta.numero(i)` e `UI.meta.linha(i)` | um indicador em destaque, ou uma lista deles; clicar abre a análise com as bases de comparação |
+| `UI.meta.placar(l)` e `UI.meta.mudancas(l)` | quantos na meta, perto e longe; o que melhorou e o que piorou |
+
+- **O indicador** é um objeto: `{ id, nome, valor, un, casas, sentido, antes, metas, serie, info }`. Em `metas`, a primeira é a meta; as outras são bases para comparar. `sentido:'menos'` quando o menor é o melhor.
+- **Cor.** Verde na meta, âmbar até 20% de distância, vermelho além disso. A cor nunca vai só: o rosto tem três feições, e a seta aponta o lado.
+- **Sem meta, sem julgamento.** Período em andamento e amostra pequena ficam sem cor.
+- Os campos estão no alto de `fonte/blocos/medidas.js`.
+
+## Galeria
+
+`UI.galeria([{ href, icone, tom, titulo, detalhe, fimHtml, apagado }], { rotulo })`: de três a doze escolhas que merecem mais que uma linha. O ícone fica à esquerda do texto, e o cartão inteiro é o link. Ação sobre a coisa fica dentro dela, não no cartão. Lista longa é `UI.lista`.
+
 ## Ligação com a marca
 
 As cores são as do manual, sem tom novo nas famílias. O que a biblioteca acrescenta é a função de cada uma e o campo de cor com luz e pontos, mostrado em `proposta-marca/`. Se a proposta for aceita, estas partes do manual mudam:
