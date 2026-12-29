@@ -35,8 +35,8 @@ def preparar(tmp):
 
 
 def rodar(tmp, cena, dur, fundo, w, h, modo, saida, extra):
-    pix = 'yuv420p10le' if modo == 'yuv' else 'rgba64le'
-    ent = ['-f', 'rawvideo', '-pix_fmt', pix, '-s', f'{w}x{h}', '-r', '60', *(COR if modo == 'yuv' else []), '-i', '-']
+    pix = {'yuv': 'yuv420p10le', 'yuv8': 'yuv420p', 'alfa': 'rgba64le'}[modo]
+    ent = ['-f', 'rawvideo', '-pix_fmt', pix, '-s', f'{w}x{h}', '-r', '60', *(COR if modo != 'alfa' else []), '-i', '-']
     som = ['-i', str(tmp/f'{cena}-{dur}.wav')] if cena in STINGS else []
     p = subprocess.Popen([tmp/'sting', tmp/'geometria.bin', cena, dur, str(w), str(h), fundo, modo], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *ent, *som, *extra, str(saida)], stdin=p.stdout, check=True); p.stdout.close()
@@ -62,8 +62,8 @@ def main():
                 rodar(tmp, c, d, fundo, w, h, 'alfa', o.saida/f'{n}.webm', ['-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-crf', '18', '-b:v', '0', '-row-mt', '1', '-cpu-used', '3', '-auto-alt-ref', '0', *COR, '-c:a', 'libopus', '-b:a', '192k'])
             else:
                 v = ['-c:v', 'libx265', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p10le', '-tag:v', 'hvc1', '-x265-params', 'log-level=error'] if o.tamanho == '8K' else \
-                    ['-c:v', 'libx264', '-preset', 'slow' if o.tamanho == '4K' else 'medium', '-crf', '13', '-x264-params', 'ipratio=2.4:aq-mode=3', '-sws_dither', 'none', '-pix_fmt', 'yuv420p', '-profile:v', 'high']
-                rodar(tmp, c, d, f, w, h, 'yuv', o.saida/(nome(c, d, f, r, o.tamanho) + '.mp4'), [*v, *COR, '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart'])
+                    ['-c:v', 'libx264', '-preset', 'slow' if o.tamanho == '4K' else 'medium', '-crf', '13', '-x264-params', 'ipratio=2.4:aq-mode=3:mbtree=0', '-pix_fmt', 'yuv420p', '-profile:v', 'high']
+                rodar(tmp, c, d, f, w, h, 'yuv' if o.tamanho == '8K' else 'yuv8', o.saida/(nome(c, d, f, r, o.tamanho) + '.mp4'), [*v, *COR, '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart'])
             print(f'{i}/{len(lista)} {c} {d} {f} {r}  {time.time() - t0:.0f} s', flush=True)
 
 

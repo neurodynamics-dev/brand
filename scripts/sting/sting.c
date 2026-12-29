@@ -4,7 +4,7 @@
    Uso: sting <geometria.bin> <cena> <completa|curta> <largura> <altura> <fundo> <saida> [quadro]
      cena:  traco ponto cursor recuo foco | pulso recolhe respira mergulho | pulso-simbolo respira-simbolo mergulho-simbolo
      fundo: preto verde branco
-     saida: yuv (yuv420p10le) ou alfa (rgba64le, tinta sem fundo)
+     saida: yuv (yuv420p10le), yuv8 (yuv420p) ou alfa (rgba64le, tinta sem fundo)
    Coordenadas do mundo: as unidades do SVG da logo. Símbolo em 0..264, logo inteira em 0..1552.77. */
 #include <stdio.h>
 #include <stdlib.h>
@@ -298,11 +298,11 @@ static void cor(double *o, int hex) { o[0] = (hex >> 16 & 255)/255.0; o[1] = (he
 static void yuv(const double *p, float *o) { double Y = .2126*p[0] + .7152*p[1] + .0722*p[2]; o[0] = Y; o[1] = (p[2]-Y)/1.8556; o[2] = (p[0]-Y)/1.5748; }
 
 int main(int n, char **v) {
-  if (n < 8) { fprintf(stderr, "uso: sting geometria.bin cena completa|curta largura altura preto|verde|branco yuv|alfa [quadro]\n"); return 2; }
+  if (n < 8) { fprintf(stderr, "uso: sting geometria.bin cena completa|curta largura altura preto|verde|branco yuv|yuv8|alfa [quadro]\n"); return 2; }
   ler(v[1]); char *h = strchr(v[2], '-'); if (h && !strcmp(h, "-simbolo")) { SO = 1; *h = 0; }
   const Cena *ce = 0; for (size_t i = 0; i < sizeof CENAS/sizeof *CENAS; i++) if (!strcmp(CENAS[i].nome, v[2])) ce = &CENAS[i];
   if (!ce) { fprintf(stderr, "cena desconhecida: %s\n", v[2]); return 2; }
-  int curta = !strcmp(v[3], "curta"); W = atoi(v[4]); H = atoi(v[5]); int alfa = !strcmp(v[7], "alfa"), so = n > 8 ? atoi(v[8]) : -1;
+  int curta = !strcmp(v[3], "curta"); W = atoi(v[4]); H = atoi(v[5]); int alfa = !strcmp(v[7], "alfa"), oito = !strcmp(v[7], "yuv8"), so = n > 8 ? atoi(v[8]) : -1;
   double r = (double)W/H, lw = r > 1.5 ? .36 : r > .95 ? .56 : r > .7 ? .60 : .66; Z1 = W*lw/LOGO_W;
   double fu[3], ti[3], ac[3]; int br = !strcmp(v[6], "branco"); cor(fu, br ? 0xFFFFFF : !strcmp(v[6], "verde") ? 0x00352F : 0x050807); cor(ti, br ? 0x000000 : 0xFFFFFF); cor(ac, br ? 0x00594F : 0xCEDC00);
   float yf[3], yt[3], ya[3]; yuv(fu, yf); yuv(ti, yt); yuv(ac, ya);
@@ -330,10 +330,11 @@ int main(int n, char **v) {
         for (int y = 0; y < H/2; y++) for (int x = 0; x < W/2; x++) { size_t a = (size_t)2*y*W + 2*x; int e = x ? -1 : 0; /* croma alinhado à esquerda, como o H.264 espera */
           #define CR(M) ((M[a+e] + 2*M[a] + M[a+1] + M[a+W+e] + 2*M[a+W] + M[a+W+1])/8)
           u[(size_t)y*(W/2) + x] = (uint16_t)(512 + 896*CR(U) + .5); w[(size_t)y*(W/2) + x] = (uint16_t)(512 + 896*CR(V) + .5); }
+        if (oito) { uint8_t *b = (uint8_t *)o; for (size_t i = 0; i < P*3/2; i++) b[i] = (uint8_t)((o[i] + 2) >> 2); } /* arredonda: cortar tiraria a cor da marca */
       }
       }
       #pragma omp ordered
-      fwrite(o, 1, alfa ? P*8 : P*3, stdout);
+      fwrite(o, 1, alfa ? P*8 : oito ? P*3/2 : P*3, stdout);
     }
   }
   return 0;
