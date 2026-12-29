@@ -41,15 +41,18 @@ Precisa de gcc, ffmpeg e, no Python, numpy, scipy e Pillow.
 - `som.py` sintetiza as quatro notas do sting atual (lá 3, mi 5, si 4, lá 5), presas à imagem, com pico em -9 dBFS. Mudou o tempo de uma cena? Mude também em `TEMPOS`.
 - `gerar.py` monta os vídeos. `--conferir` testa se o sting começa e termina no fundo limpo e se o laço fecha sem salto.
 
-## Linha de círculos (proposta em discussão)
+## Linha de círculos (a proposta escolhida)
+
+Escolhido: entrada na `escoa`, saída na `irradia`, som em piano elétrico no tom original. É o que `gerar.mjs` grava sem opções. A alternativa guardada é o som em cordas, com `--som cordas`.
 
 `linha/` traz o sting pedido no esboço: a onda chega como uma linha de círculos, no desenho do "sinal em pontos", forma a onda da logo e vira o vão da caixa. O mesmo código desenha no navegador e nos vídeos.
 
-- `linha.js`: `Linha.entra` (5 s, termina na logo), `Linha.sai` (3,5 s, começa na logo e sai pela direita) e `Linha.fica` (laço de 5 s, com logo ou texto).
+- `linha.js`: `Linha.entra` (5 s, termina na logo), `Linha.sai` (4 s, começa na logo, dá uma volta ampla por baixo e sai pela direita) e `Linha.fica` (laço de 5 s, com logo ou texto).
+- No 16x9 a linha chega do canto inferior esquerdo. No 9x16, no 4x5 e no 1x1 ela surge da lateral, na altura da logo, para não cruzar a tela inteira.
 - `caminho`: `direta` (uma curva só, o padrão) ou `volta` (uma onda grande antes da logo).
 - `troca`: como a onda vira o vão. `escoa`, `varre`, `abre`, `fecha` ou `irradia`.
-- `gerar.mjs`: grava os vídeos. Antes, em `scripts/`, rode `npm i --no-save @napi-rs/canvas`.
+- `gerar.mjs`: grava os vídeos, também com fundo transparente (`--transparente`: ProRes 4444 e WebM). Antes, em `scripts/`, rode `npm i --no-save @napi-rs/canvas`.
 - `dados.js` sai da logo oficial, por `dados.py`.
 - `trilha.py`: o som. É o motivo do sting oficial (lá 3, mi 5, si 4, lá 5, no mesmo ritmo) em violão, harpa, vibrafone, celesta, marimba, cordas, piano elétrico, quarteto e piano, em três tons: `grave` (mi), `original` (lá) e `agudo` (ré). Tudo em -20 LUFS.
 - Os instrumentos são gravações do banco MuseScore General (licença MIT, com partes em CC0 e domínio público). Antes, rode `apt-get install fluidsynth musescore-general-soundfont`.
-- O si cai quando a caixa se fecha na Escoa (1,77 s) e, na saída, quando ela se abre (1,43 s). Mudou o tempo da imagem ou escolheu outra troca? Mude em `TEMPOS`, em `trilha.py`.
+- O si cai quando a caixa se fecha, na entrada, ou se abre, na saída. O instante de cada troca está em `GOLPE`, em `trilha.py`. Mudou o tempo da imagem? Mude ali e em `TEMPOS`.

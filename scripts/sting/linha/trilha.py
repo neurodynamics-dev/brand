@@ -4,8 +4,8 @@
 O si cai quando a caixa se fecha, e o último lá quando o nome termina de entrar. Na saída, o motivo toca de trás para a frente.
 Os instrumentos são gravações do banco MuseScore General (licença MIT, com partes em CC0 e domínio público):
     apt-get install fluidsynth musescore-general-soundfont      (ou aponte BANCO para um .sf2/.sf3)
-Uso: python3 trilha.py <versao> <grave|original|agudo> <entra|sai|entra-volta|sai-volta> <saida.wav>
-     python3 trilha.py todas pasta/      (todas as versões e tons, na entrada e na saída)"""
+Uso: python3 trilha.py <versao> <grave|original|agudo> <entra|sai|entra-volta|sai-volta> <troca> <saida.wav>
+     python3 trilha.py todas pasta/      (todas as versões e tons, na entrada e na saída, com as trocas escolhidas)"""
 import os, struct, subprocess, sys, tempfile, wave
 import numpy as np
 from scipy.signal import butter, fftconvolve, lfilter, resample_poly, sosfilt
@@ -15,20 +15,22 @@ import som
 SR, BANCO = som.SR, os.environ.get('BANCO', '/usr/share/sounds/sf3/MuseScore_General.sf3')
 MOTIVO, RITMO = (57, 76, 71, 81), (0, .35, 1.03, 2.07)  # notas MIDI e instantes medidos no sting oficial
 TONS = {'grave': -5, 'original': 0, 'agudo': 5}  # mi, lá, ré
-# quando a caixa se fecha (ou se abre), início da saída do som, fim, duração
-TEMPOS = {'entra': (1.77, 3.9, 4.97, 5.0), 'entra-volta': (2.26, 4.4, 5.47, 5.5), 'sai': (1.43, 2.75, 3.47, 3.5), 'sai-volta': (1.43, 3.05, 3.77, 3.8)}
+# quando a caixa se fecha, na entrada, ou se abre, na saída: o instante em que a imagem mais muda, medido em cada troca
+GOLPE = {'entra': {'irradia': 1.97, 'abre': 1.81, 'fecha': 1.77, 'varre': 1.80, 'escoa': 1.77}, 'sai': {'irradia': 1.24, 'abre': 1.39, 'fecha': 1.46, 'varre': 1.43, 'escoa': 1.43}}
+# início da saída do som, fim, duração
+TEMPOS = {'entra': (3.9, 4.97, 5.0), 'entra-volta': (4.4, 5.47, 5.5), 'sai': (2.95, 3.95, 4.0), 'sai-volta': (3.05, 3.77, 3.8)}
 VOLUME, PICO = -20.0, -3.0  # LUFS e dBTP
 PIANO, ELETRICO, CELESTA, VIBRA, MARIMBA, VIOLAO, CELLO, PIZZ, HARPA, CORDAS, TROMPA, CLARINETE, FLAUTA = 0, 4, 8, 11, 12, 24, 42, 45, 46, 48, 60, 71, 73
 
 
-def tempos(cena):
-    g = TEMPOS[cena][0]
+def tempos(cena, troca='escoa'):
+    g = GOLPE[cena.split('-')[0]][troca] + (.49 if cena == 'entra-volta' else 0)
     return [g - RITMO[2] + r for r in RITMO] if cena.startswith('entra') else [g - (RITMO[3] - RITMO[2]) + RITMO[3] - r for r in RITMO]
 
 
-def partitura(versao, cena):
+def partitura(versao, cena, troca='escoa'):
     """Devolve [(canal, instrumento, nota, força, início, duração)] e [(canal, controle, valor, instante)]. A primeira nota do motivo é a mais grave, também na saída."""
-    a, b, c, d = tempos(cena); entra = cena.startswith('entra'); fim = TEMPOS[cena][3]; N, C = [], []; la, mi, si, La = MOTIVO
+    a, b, c, d = tempos(cena, troca); entra = cena.startswith('entra'); fim = TEMPOS[cena][2]; N, C = [], []; la, mi, si, La = MOTIVO
     toca = lambda ins, nota, v, t, canal=0, ate=None: N.append((canal, ins, nota, v, max(.005, t), (ate or fim + 1) - t))
     def cresce(canal, pontos, passo=.02):
         for (t0, v0), (t1, v1) in zip(pontos, pontos[1:]):
@@ -65,7 +67,7 @@ def partitura(versao, cena):
         C.append((1, 7, 84, 0))
     if versao == 'eletrico':  # o mesmo motivo, com a harmonia andando por baixo
         motivo(ELETRICO, 76)
-        baixo = ((a, (45, 52)), (c, (50, 54, 57, 61)), (d, (45, 52, 56, 61))) if entra else ((d, (45, 52, 56, 61)), (c, (50, 54, 57)), (a, (45, 52)))
+        baixo = ((a, (45, 52)), (c, (50, 54, 57, 61)), (d, (45, 52, 56, 61))) if entra else ((d, (45, 52, 56, 61)), (c, (50, 54, 61)), (a, (45, 52)))
         for i, (t, ns) in enumerate(baixo): [toca(ELETRICO, n, 54, t + .012*j, 1, baixo[i + 1][0] + .05 if i < 2 else None) for j, n in enumerate(ns)]
     if versao == 'quarteto':  # cada nota com um instrumento, e as quatro ficam soando juntas
         for i, (ins, n, t, v, vol) in enumerate(((CELLO, la, a, 72 if entra else 96, 66 if entra else 108), (CLARINETE, mi, b, 78, 100), (TROMPA, si, c, 82, 108), (FLAUTA, La, d, 84, 108))):
@@ -79,8 +81,8 @@ VERSOES = ('violao', 'harpa', 'vibrafone', 'celesta', 'marimba', 'cordas', 'elet
 def tocar(pedidos, folga=11):
     """Toca vários pedidos de uma vez, um depois do outro, e devolve cada um já separado."""
     ev = []
-    for i, (versao, tom, cena) in enumerate(pedidos):
-        N, C = partitura(versao, cena); o = .5 + i*folga
+    for i, (versao, tom, cena, troca) in enumerate(pedidos):
+        N, C = partitura(versao, cena, troca); o = .5 + i*folga
         for k in range(8): ev += [(o - .4, 0, bytes([0xB0 | k, 120, 0])), (o - .4, 1, bytes([0xB0 | k, 121, 0])), (o - .4, 2, bytes([0xB0 | k, 7, 100])), (o - .4, 2, bytes([0xB0 | k, 11, 110])), (o - .4, 2, bytes([0xB0 | k, 91, 0]))]
         ev += [(o - .3, 3, bytes([0xC0 | k, p])) for k, p in {(n[0], n[1]) for n in N}]
         ev += [(o + t - (.29 if t == 0 else 0), 4, bytes([0xB0 | k, cc, min(127, max(0, v))])) for k, cc, v, t in C]
@@ -95,7 +97,7 @@ def tocar(pedidos, folga=11):
         open(p + '/a.mid', 'wb').write(b'MThd' + struct.pack('>IHHH', 6, 0, 1, 1000) + b'MTrk' + struct.pack('>I', len(b)) + b)
         subprocess.run(['fluidsynth', '-ni', '-q', '-R', '0', '-C', '0', '-g', '.5', '-r', str(SR), '-o', 'synth.polyphony=512', '-O', 'float', '-T', 'raw', '-F', p + '/a.raw', BANCO, p + '/a.mid'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         y = np.fromfile(p + '/a.raw', '<f4').reshape(-1, 2).T.astype(float)
-    for i, (versao, tom, cena) in enumerate(pedidos): j = int((.5 + i*folga)*SR); yield (versao, tom, cena), acaba(y[:, j:j + int((TEMPOS[cena][3] + .5)*SR)], cena)
+    for i, pedido in enumerate(pedidos): cena = pedido[2]; j = int((.5 + i*folga)*SR); yield pedido, acaba(y[:, j:j + int((TEMPOS[cena][2] + .5)*SR)], cena)
 
 
 def volume(y):
@@ -107,7 +109,7 @@ def volume(y):
 
 def acaba(y, cena):
     """A mesma sala para todos os instrumentos, a saída suave e o volume por igual."""
-    som.rng = np.random.default_rng(7); r = som.sala(); m = np.stack([fftconvolve(y[c], r[c])[:y.shape[1]] for c in (0, 1)]); _, sai, fim, total = TEMPOS[cena]; n = int(round(total*SR))
+    som.rng = np.random.default_rng(7); r = som.sala(); m = np.stack([fftconvolve(y[c], r[c])[:y.shape[1]] for c in (0, 1)]); sai, fim, total = TEMPOS[cena]; n = int(round(total*SR))
     y = sosfilt(butter(2, 38, 'highpass', fs=SR, output='sos'), y + .30*m)[:, :n]; t = np.arange(n)/SR; f = np.clip((fim - t)/(fim - sai), 0, 1); y = y*(f*f*(3 - 2*f))**1.2; y[:, :240] *= np.linspace(0, 1, 240)
     y *= 10**((VOLUME - volume(y))/20); pico = np.abs(resample_poly(y, 4, 1, axis=1)).max(); return y*min(1, 10**(PICO/20)/pico)
 
@@ -120,5 +122,5 @@ def grava(y, f):
 if __name__ == '__main__':
     if sys.argv[1] == 'todas':
         os.makedirs(sys.argv[2], exist_ok=True)
-        for (v, t, c), y in tocar([(v, t, c) for v in VERSOES for t in TONS for c in ('entra', 'sai')]): grava(y, os.path.join(sys.argv[2], f'{v}-{t}-{c}.wav'))
-    else: grava(next(tocar([tuple(sys.argv[1:4])]))[1], sys.argv[4])
+        for (v, t, c, _), y in tocar([(v, t, *c) for v in VERSOES for t in TONS for c in (('entra', 'escoa'), ('sai', 'irradia'))]): grava(y, os.path.join(sys.argv[2], f'{v}-{t}-{c}.wav'))
+    else: grava(next(tocar([tuple(sys.argv[1:5])]))[1], sys.argv[5])

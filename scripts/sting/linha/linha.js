@@ -52,9 +52,20 @@
 
   /* os caminhos diretos: uma curva só. Na chegada, do canto de baixo à esquerda para dentro da onda; na partida, da ponta da onda para a direita */
   const bezier = (a, b, c, d, n = 24) => Array.from({ length:n }, (_, i) => { const t = i/n, m = 1 - t; return [0, 1].map(e => m*m*m*a[e] + 3*m*m*t*b[e] + 3*m*t*t*c[e] + t*t*t*d[e]); });
-  const direta = Q => { const X = -Q.X0, Y = Q.Y1 - LADO, S = [Q.X0 - 60, Q.Y1 + 50], E = O.p[0], g = O.p[4], m = Math.hypot(g[0]-E[0], g[1]-E[1]), dx = (g[0]-E[0])/m, dy = (g[1]-E[1])/m, L = Math.hypot(S[0]-E[0], S[1]-E[1]), k = Math.min(L*.42, X*.72/dx), alto = Y > X*1.6;
-    return caminho(bezier(S, alto ? [Q.X0 + (LARG + 2*X)*.20, Q.Y1 - Y*.42] : [S[0] + L*.34, S[1] - L*.05], [E[0] - dx*k, E[1] - dy*k], E), true); };
-  const reta = Q => { const X = Q.X1, Y = Q.Y1 - LADO, A = [30, 452], B = [X + 110, 132 - Math.min(Y*.30, 420)]; return caminho([[-72, 312], [-66, 392], ...bezier(A, [X*.30, 560], [X*.62, 330], B, 14), B], false); };
+  const direta = Q => { const X = -Q.X0, Y = Q.Y1 - LADO, E = O.p[0], g = O.p[4], m = Math.hypot(g[0]-E[0], g[1]-E[1]), dx = (g[0]-E[0])/m, dy = (g[1]-E[1])/m;
+    if (Y > X*1.6) { /* formatos em pé: a linha surge da lateral, pouco abaixo da logo, para não cruzar a tela inteira */
+      const S = [Q.X0 - 90, E[1] + X*1.05 + 90], w = E[0] - S[0], h = S[1] - E[1]; return caminho(bezier(S, [S[0] + w*.62, S[1] - h*.04], [E[0] - dx*h*.52, E[1] - dy*h*.52], E), true); }
+    const S = [Q.X0 - 60, Q.Y1 + 50], L = Math.hypot(S[0]-E[0], S[1]-E[1]), k = Math.min(L*.42, X*.72/dx); return caminho(bezier(S, [S[0] + L*.34, S[1] - L*.05], [E[0] - dx*k, E[1] - dy*k], E), true); };
+  /* a partida é uma espiral que se desenrola: segue na direção em que a onda termina, dobra devagar, vai abrindo, sobe e se deita antes de sair.
+     Na dobra, a curvatura é u^A × (1-u)^B; na subida, o rumo volta ao horizontal aos poucos: nada de quina nem de trecho reto.
+     A dobra é a maior que cabe no quadro, e a subida é a que leva a ponta à altura "alvo". */
+  const arco = Q => { const X = Q.X1, Y = Q.Y1 - LADO, n = O.p.length, E = O.p[n-1], g = O.p[n-9], h0 = Math.atan2(E[1]-g[1], E[0]-g[0]), alto = Y > -Q.X0*1.6, A = alto ? .8 : 1.2, B = alto ? 3.8 : 2.9, D = 10, alvo = 132 - Math.min(Y*.12, 130), F = -.035;
+    const M = 400, cdf = [0]; for (let i = 0; i < M; i++) cdf.push(cdf[i] + Math.pow((i+.5)/M, A)*Math.pow(1 - (i+.5)/M, B)); const S = u => u >= 1 ? 1 : (u *= M, cdf[u | 0] + (cdf[(u | 0) + 1] - cdf[u | 0])*(u % 1))/cdf[M];
+    const rumo = (s, x, L, h1) => h0 + (h1 - h0)*S(s/L) + (F - h1)*mais((x - X*.12)/(X*1.02))*S(s/L);
+    const anda = (L, h1) => { const p = []; let x = E[0], y = E[1], s = 0; while (x < X + 130 && s < 3e4) { const a = rumo(s + D/2, x, L, h1); x += D*Math.cos(a); y += D*Math.sin(a); s += D; p.push([x, y]); } return p; };
+    const mira = L => { let a = -1.3, b = .4; for (let i = 0; i < 40; i++) { const m = (a + b)/2, p = anda(L, m); p[p.length-1][1] > alvo ? b = m : a = m; } return anda(L, (a + b)/2); };
+    let a = 500, b = 6000; for (let i = 0; i < 26; i++) { const m = (a + b)/2, p = mira(m); Math.min(...p.map(q => q[0])) < Q.X0*(alto ? .70 : .60) || Math.max(...p.map(q => q[1])) > LADO + Y*.60 ? b = m : a = m; }
+    return caminho(mira((a + b)/2).filter((_, i) => i % 5 === 4), false); };
   /* o caminho de chegada com volta: sai do canto de baixo à esquerda, faz uma onda grande e entra na onda da logo */
   const chegada = Q => { const X = -Q.X0, Y = Q.Y1 - LADO, alto = Y > X*1.6;
     const pts = alto ? Array.from({ length:9 }, (_, i) => { const v = i/8, W = LARG + 2*X; return [Q.X0 - 40 + W*.56*Math.pow(Math.sin(Math.PI*Math.pow(v, .92)*.94), 1.2), Q.Y1 + 60 - (Y*.84 + 60)*v]; })
@@ -95,16 +106,17 @@
   const apagador = (T, modo) => T <= 0 ? null : (c, b) => { if (c < 0 || b < 0 || c >= N || b >= N) return suave(T/.35); const q = CAIXA[b*N + c], n = (q.f || (q.f = {}))[modo] || (q.f[modo] = TROCAS[modo](q)); return n(T)[1]; };
   /* tempos de cada caminho: a chegada, a troca (t0 a t1), Neuro (n), Dynamics (d) */
   const ENTRA = { direta:{ sai:.12, chega:1.66, t0:1.56, t1:2.46, n:2.29, d:2.42, nome:.50, dur:5 }, volta:{ sai:.12, chega:2.15, t0:2.05, t1:2.95, n:2.78, d:2.91, nome:.50, dur:5.5 } };
-  const SAI = { direta:{ d:.50, n:.62, nome:.40, t0:.80, t1:1.62, anda:1.42, foi:3.25, dur:3.5 }, volta:{ d:.50, n:.62, nome:.40, t0:.80, t1:1.62, anda:1.42, foi:3.6, dur:3.8 } };
+  const SAI = { direta:{ d:.50, n:.62, nome:.40, t0:.80, t1:1.62, anda:1.12, foi:3.72, dur:4 }, volta:{ d:.50, n:.62, nome:.40, t0:.80, t1:1.62, anda:1.42, foi:3.6, dur:3.8 } };
+  const parte = z => { const c = .62, f = u => u*u*u - u*u*u*u/2; return (z < c ? c*f(z/c) : c*.5 + z - c)/(1 - c/2); };  // sai do repouso e chega a uma velocidade constante
   const LINHA = { L:O.L*1.62, cauda:.38, larga:74, estreita:31 };
 
   const entra = ({ w, h, fundo = 'preto', troca = 'escoa', transparente, K = {}, caminho:via = 'direta', vista }) => { const Q0 = vista ? quadro(vista.w0 || 1920, vista.h0 || 1080) : quadro(w, h), Q = vista ? { ...Q0, u:w/vista.l, x:-vista.x*w/vista.l, y:-vista.y*w/vista.l } : Q0, C = (via === 'volta' ? chegada : direta)(Q0), k = { ...ENTRA[via], ...K }, cor = fundo === 'branco' ? '#000' : '#fff';
     return { dur:k.dur, k, C, Q, desenha(x, t) { palco(x, w, h, fundo, transparente); x.setTransform(Q.u, 0, 0, Q.u, Q.x, Q.y); const T = rampa(t, k.t0, k.t1);
       if (T < 1) { const casas = new Map(), z = rampa(t, k.sai, k.chega), cab = C.L*(1 - Math.pow(1 - z, 1.75)); corpo(C, cab, LINHA, casas); pintar(x, casas, cor, apagador(T, troca)); }
       caixa(x, T, troca, cor); bloco(x, NEURO, 344, 773, rampa(t, k.n, k.n + k.nome), cor); bloco(x, DYN, 789, LARG, rampa(t, k.d, k.d + k.nome), cor); x.setTransform(1, 0, 0, 1, 0, 0); } }; };
-  const sai = ({ w, h, fundo = 'preto', troca = 'escoa', transparente, K = {}, caminho:via = 'direta', vista }) => { const Q0 = vista ? quadro(vista.w0 || 1920, vista.h0 || 1080) : quadro(w, h), Q = vista ? { ...Q0, u:w/vista.l, x:-vista.x*w/vista.l, y:-vista.y*w/vista.l } : Q0, C = (via === 'volta' ? partida : reta)(Q0), k = { ...SAI[via], ...K }, cor = fundo === 'branco' ? '#000' : '#fff';
+  const sai = ({ w, h, fundo = 'preto', troca = 'escoa', transparente, K = {}, caminho:via = 'direta', vista }) => { const Q0 = vista ? quadro(vista.w0 || 1920, vista.h0 || 1080) : quadro(w, h), Q = vista ? { ...Q0, u:w/vista.l, x:-vista.x*w/vista.l, y:-vista.y*w/vista.l } : Q0, C = (via === 'volta' ? partida : arco)(Q0), k = { ...SAI[via], ...K }, cor = fundo === 'branco' ? '#000' : '#fff';
     return { dur:k.dur, k, C, Q, desenha(x, t) { palco(x, w, h, fundo, transparente); x.setTransform(Q.u, 0, 0, Q.u, Q.x, Q.y); const T = 1 - rampa(t, k.t0, k.t1);
-      if (T < 1) { const casas = new Map(), z = rampa(t, k.anda, k.foi), cab = O.L + (C.L - O.L + LINHA.L)*Math.pow(z, 1.7); corpo(C, cab, LINHA, casas); pintar(x, casas, cor, apagador(T, troca)); }
+      if (T < 1) { const casas = new Map(), z = rampa(t, k.anda, k.foi), cab = O.L + (C.L - O.L + LINHA.L)*(via === 'volta' ? Math.pow(z, 1.7) : parte(z)); corpo(C, cab, LINHA, casas); pintar(x, casas, cor, apagador(T, troca)); }
       caixa(x, T, troca, cor); bloco(x, NEURO, 344, 773, 1 - rampa(t, k.n, k.n + k.nome), cor, true); bloco(x, DYN, 789, LARG, 1 - rampa(t, k.d, k.d + k.nome), cor, true); x.setTransform(1, 0, 0, 1, 0, 0); } }; };
 
   /* o campo de cor da marca: a base, a luz no canto de cima e a sombra embaixo */
