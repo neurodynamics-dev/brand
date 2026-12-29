@@ -1,0 +1,42 @@
+# Novos stings e animações da logo
+
+Gerador da proposta de dezembro de 2026. Os stings oficiais continuam os de `assets/sting/` até a escolha.
+
+Cada versão tem a logo, um gesto e o fundo. A logo sai sempre do vetor oficial (`assets/logo-imagotipo-white.svg`): nada é redesenhado.
+
+| Sting | Gesto | Completa | Curta | Logo completa em tela |
+|---|---|---|---|---|
+| `traco` | A onda se desenha e o quadrado se abre em volta dela | 5,5 s | 3,0 s | 2,55 a 4,19 s; 1,32 a 2,26 s |
+| `ponto` | Um ponto cresce até virar o símbolo | 5,4 s | 3,0 s | 2,54 a 4,24 s; 1,41 a 2,24 s |
+| `cursor` | Um cursor pisca, vira o símbolo e digita o nome | 5,1 s | 2,9 s | 2,45 a 3,95 s; 1,24 a 2,28 s |
+| `recuo` | A câmera sai de dentro da onda até a logo inteira | 5,0 s | 2,9 s | 2,60 a 4,10 s; 1,35 a 2,35 s |
+| `foco` | A logo entra em foco e sai do mesmo jeito | 4,2 s | 2,2 s | 1,60 a 3,45 s; 0,72 a 1,75 s |
+
+| Meio de vídeo | Gesto | Laço |
+|---|---|---|
+| `pulso` | Um impulso percorre a onda | 4,0 s |
+| `recolhe` | O nome entra no símbolo e volta | 4,4 s |
+| `respira` | A onda afina até um fio e volta | 4,0 s |
+| `mergulho` | A câmera entra na onda, faz a curva e sai | 5,6 s |
+
+As animações de meio de vídeo não têm som, e a logo está em tela do primeiro ao último quadro. `pulso`, `respira` e `mergulho` têm também a versão `-simbolo`, sem o nome.
+
+Fundos: `preto` (#050807), `verde` (#00352F) e `branco`. Formatos: 16x9, 9x16, 4x5 e 1x1.
+
+## Gerar
+
+```sh
+python3 scripts/sting/gerar.py saida/ --cenas traco --tamanho 4K
+python3 scripts/sting/gerar.py saida/ --cenas traco --tamanho 4K --conferir
+```
+
+`--tamanho` aceita HD, 4K (H.264) e 8K (HEVC 10-bit). `--alfa` gera fundo transparente em ProRes 4444 e WebM. Sem filtros, sai a coleção inteira.
+
+Precisa de gcc, ffmpeg e, no Python, numpy, scipy e Pillow.
+
+## Arquivos
+
+- `geometria.py` lê o SVG oficial e mede a onda: linha central, largura e distâncias.
+- `sting.c` desenha as cenas. Os tempos de cada uma estão na tabela `K` da função dela.
+- `som.py` sintetiza as quatro notas do sting atual (lá 3, mi 5, si 4, lá 5), presas à imagem, com pico em -9 dBFS. Mudou o tempo de uma cena? Mude também em `TEMPOS`.
+- `gerar.py` monta os vídeos. `--conferir` testa se o sting começa e termina no fundo limpo e se o laço fecha sem salto.
