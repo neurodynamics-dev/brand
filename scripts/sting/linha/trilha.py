@@ -16,7 +16,7 @@ SR, BANCO = som.SR, os.environ.get('BANCO', '/usr/share/sounds/sf3/MuseScore_Gen
 MOTIVO, RITMO = (57, 76, 71, 81), (0, .35, 1.03, 2.07)  # notas MIDI e instantes medidos no sting oficial
 TONS = {'grave': -5, 'original': 0, 'agudo': 5}  # mi, lá, ré
 # quando a caixa se fecha, na entrada, ou se abre, na saída: o instante em que a imagem mais muda, medido em cada troca
-GOLPE = {'entra': {'irradia': 1.97, 'abre': 1.81, 'fecha': 1.77, 'varre': 1.80, 'escoa': 1.77}, 'sai': {'irradia': 1.24, 'abre': 1.39, 'fecha': 1.46, 'varre': 1.43, 'escoa': 1.43}}
+GOLPE = {'entra': {'irradia': 1.82, 'abre': 1.81, 'fecha': 1.77, 'varre': 1.80, 'escoa': 1.77}, 'sai': {'irradia': 1.24, 'abre': 1.39, 'fecha': 1.46, 'varre': 1.43, 'escoa': 1.43}}
 # início da saída do som, fim, duração
 TEMPOS = {'entra': (3.9, 4.97, 5.0), 'entra-volta': (4.4, 5.47, 5.5), 'sai': (2.95, 3.95, 4.0), 'sai-volta': (3.05, 3.77, 3.8)}
 VOLUME, PICO = -20.0, -3.0  # LUFS e dBTP
@@ -122,5 +122,5 @@ def grava(y, f):
 if __name__ == '__main__':
     if sys.argv[1] == 'todas':
         os.makedirs(sys.argv[2], exist_ok=True)
-        for (v, t, c, _), y in tocar([(v, t, *c) for v in VERSOES for t in TONS for c in (('entra', 'escoa'), ('sai', 'irradia'))]): grava(y, os.path.join(sys.argv[2], f'{v}-{t}-{c}.wav'))
+        for (v, t, c, _), y in tocar([(v, t, *c) for v in VERSOES for t in TONS for c in (('entra', 'irradia'), ('sai', 'irradia'))]): grava(y, os.path.join(sys.argv[2], f'{v}-{t}-{c}.wav'))
     else: grava(next(tocar([tuple(sys.argv[1:5])]))[1], sys.argv[5])

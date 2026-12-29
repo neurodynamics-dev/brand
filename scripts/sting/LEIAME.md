@@ -43,7 +43,7 @@ Precisa de gcc, ffmpeg e, no Python, numpy, scipy e Pillow.
 
 ## Linha de círculos (a proposta escolhida)
 
-Escolhido: entrada na `escoa`, saída na `irradia`, som em piano elétrico no tom original. É o que `gerar.mjs` grava sem opções. A alternativa guardada é o som em cordas, com `--som cordas`.
+Escolhido: entrada e saída na `irradia`, som em piano elétrico no tom original. É o que `gerar.mjs` grava sem opções. A alternativa guardada é o som em cordas, com `--som cordas`.
 
 `linha/` traz o sting pedido no esboço: a onda chega como uma linha de círculos, no desenho do "sinal em pontos", forma a onda da logo e vira o vão da caixa. O mesmo código desenha no navegador e nos vídeos.
 

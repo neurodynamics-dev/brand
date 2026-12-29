@@ -1,6 +1,6 @@
-/* Grava os vídeos da linha de círculos. Sem opções, sai a versão escolhida: entrada na escoa, saída na irradia, piano elétrico no tom original.
+/* Grava os vídeos da linha de círculos. Sem opções, sai a versão escolhida: entrada e saída na irradia, piano elétrico no tom original.
      npm i --no-save @napi-rs/canvas      (uma vez, em scripts/)
-     node gerar.mjs saida/ [--pecas entra,sai,fica] [--trocas escoa] [--fundos verde,preto,branco] [--formatos 16x9] [--tamanho HD|4K] [--caminho direta|volta] [--som violao] [--tom grave|original|agudo]
+     node gerar.mjs saida/ [--pecas entra,sai,fica] [--trocas irradia] [--fundos verde,preto,branco] [--formatos 16x9] [--tamanho HD|4K] [--caminho direta|volta] [--som eletrico|cordas|...] [--tom grave|original|agudo]
      node gerar.mjs saida/ --transparente --fundos preto,branco      (ProRes 4444 e WebM; logo branca no "preto" e preta no "branco")
    A versão fixa usa os fundos cortex, void e branco. O som vem de trilha.py, que lista os instrumentos em VERSOES. */
 import { createRequire } from 'node:module'; import { spawn, execFileSync } from 'node:child_process'; import { once } from 'node:events'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
@@ -9,7 +9,7 @@ const { createCanvas, Path2D, GlobalFonts } = exige('@napi-rs/canvas'); globalTh
 const fontes = path.join(aqui, '../../../_skill/neurodynamics/fontes'); GlobalFonts.registerFromPath(path.join(fontes, 'archivo-500.ttf'), 'Archivo'); GlobalFonts.registerFromPath(path.join(fontes, 'instrument-sans-400.ttf'), 'Instrument Sans');
 const arg = (n, p) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : p; }, saida = process.argv[2], tam = arg('tamanho', 'HD'), M = { HD:1080, '4K':2160 }[tam];
 const FORM = { '16x9':[16, 9], '9x16':[9, 16], '4x5':[4, 5], '1x1':[1, 1] }; fs.mkdirSync(saida, { recursive:true }); const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'linha-'));
-const via = arg('caminho', 'direta'), extra = via === 'volta' ? '-volta' : '', trilha = arg('som', 'eletrico'), tom = arg('tom', 'original'), alfa = process.argv.includes('--transparente'), PADRAO = { entra:'escoa', sai:'irradia' };
+const via = arg('caminho', 'direta'), extra = via === 'volta' ? '-volta' : '', trilha = arg('som', 'eletrico'), tom = arg('tom', 'original'), alfa = process.argv.includes('--transparente'), PADRAO = { entra:'irradia', sai:'irradia' };
 const som = (p, troca) => { const f = path.join(tmp, `${p}-${troca}.wav`); if (!fs.existsSync(f)) execFileSync('python3', [path.join(aqui, 'trilha.py'), trilha, tom, p + extra, troca, f]); return f; };
 const COR = ['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv'], MATRIZ = 'scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd+full_chroma_int,format=';
 const OPACA = [['.mp4', 'yuv420p', ['-c:v', 'libx264', '-preset', 'medium', '-crf', '13', '-x264-params', 'ipratio=2.4:aq-mode=3:mbtree=0', '-profile:v', 'high', ...COR, '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart']]];
