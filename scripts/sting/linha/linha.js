@@ -124,20 +124,30 @@
   const CAMPOS = { cortex:['#00594F', '#2C9384', '#00352F'], void:['#050807', '#00594F', '#00352F'] };
   const campo = (x, w, h, nome) => { const [b, l, s] = CAMPOS[nome]; x.fillStyle = b; x.fillRect(0, 0, w, h);
     for (const [cx, cy, rx, ry, c, f] of [[0, 1, .9*.72, .7*.72, s, 1], [.92, 0, .95*.7, .7*.7, l, nome === 'void' ? .8 : .62]]) { x.save(); x.translate(cx*w, cy*h); x.scale(rx*w, ry*h); const g = x.createRadialGradient(0, 0, 0, 0, 0, 1), v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)).join(); g.addColorStop(0, `rgba(${v},${f})`); g.addColorStop(1, `rgba(${v},0)`); x.fillStyle = g; x.fillRect(-cx/rx, -cy/ry, 1/rx, 1/ry); x.restore(); } };
-  /* a linha fixa: os círculos não se mexem nem mudam de tamanho; só a luz passa, da esquerda para a direita, sem emenda */
+  /* a linha fixa: os círculos não saem do lugar. Em toda a tela eles crescem e diminuem, como um mar calmo que anda para a direita,
+     e a luz passa pela linha. Perto da logo ou do texto a respiração se aquieta, para a leitura vir primeiro. O laço fecha sem emenda:
+     a luz passa duas vezes e cada onda da respiração dá um número inteiro de voltas. */
   const fica = ({ w, h, fundo = 'cortex', logo = true, titulo = '', apoio = '', transparente, volta = 5, centro, semente = 1 }) => {
-    const passo = .0245*Math.sqrt(w*h), s = semente*7.3, casas = [], alto = h > w*1.1, m = Math.min(w, h)*.07, claro = fundo === 'branco', cor = claro ? '#00594F' : '#FFFFFF', c0 = centro ?? (alto ? .62 : .66);
-    for (let y = passo/2; y < h; y += passo) for (let X = passo/2; X < w; X += passo) { const u = X/w, v = y/h, c = c0 + (alto ? .10 : .16)*Math.sin(u*5.2 + s) + .05*Math.sin(u*11 + s*2.1), k = Math.max(0, 1 - Math.abs(v - c)/((alto ? .13 : .2) + (alto ? .07 : .12)*Math.sin(u*3 + s))); const r = (Math.pow(k, 1.6)*.42 + .045)*passo; if (transparente && k <= 0) continue; casas.push([X, y, r, u, k]); }
+    const S = Math.sqrt(w*h), passo = .0245*S, s = semente*7.3, casas = [], alto = h > w*1.1, m = Math.min(w, h)*.07, claro = fundo === 'branco', cor = claro ? '#00594F' : '#FFFFFF', c0 = centro ?? (alto ? .62 : .66);
+    for (let y = passo/2; y < h; y += passo) for (let X = passo/2; X < w; X += passo) { const u = X/w, v = y/h, c = c0 + (alto ? .10 : .16)*Math.sin(u*5.2 + s) + .05*Math.sin(u*11 + s*2.1), k = Math.max(0, 1 - Math.abs(v - c)/((alto ? .13 : .2) + (alto ? .07 : .12)*Math.sin(u*3 + s))); casas.push([X, y, Math.pow(k, 1.6)*.42, u, k, X/S, y/S, 1]); }
     /* a luz: frente redonda, cauda longa atrás, como a minhoca; uma passagem a cada "volta" segundos */
     const E = .85, luz = d => d > 0 ? Math.exp(-Math.pow(d/.045, 2)) : Math.exp(-Math.pow(d/.26, 2));
-    return { dur:volta, desenha(x, t) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; if (transparente) x.clearRect(0, 0, w, h); else if (CAMPOS[fundo]) campo(x, w, h, fundo); else { x.fillStyle = FUNDOS[fundo] || fundo; x.fillRect(0, 0, w, h); }
-      const f = (t/volta % 1)*E, B = 24, g = Array.from({ length:B + 1 }, () => []);
-      for (const [X, y, r, u, k] of casas) { let l = 0; for (let j = -1; j < 4; j++) l += luz(u - (f + j*E - .35)); const o = .10 + .24*k + .66*Math.pow(k, .8)*Math.min(1, l); g[Math.round(Math.min(1, o)*B)].push(X, y, r); }
+    const TAU = Math.PI*2, ONDAS = [[1.15, .55, 2, .46], [.70, -1.05, 1, .30], [2.10, .80, 3, .24]];   // voltas por tela na horizontal e na vertical, voltas por laço, peso
+    const respira = (a, b, q) => { let v = 0; ONDAS.forEach(([i, j, n, p], e) => v += p*Math.sin(TAU*(a*i + b*j - n*q) + s + e*2.1)); return suave(.5 + v*.62); };
+    const uLogo = Math.min(w, h)*.30/LARG*1.35;
+    /* escreve o título e o apoio (ou só mede) e devolve a largura e a altura do bloco */
+    const texto = (x, pinta) => { const tam = Math.min(w, h*1.3)*(alto ? .098 : .062), ta = tam*.42, larg = w - 2*m, esp = v => { if ('letterSpacing' in x) x.letterSpacing = v + 'px'; }; let y = m + tam*.78, mx = 0;
+      const linha = (p, dy) => { mx = Math.max(mx, x.measureText(p).width); if (pinta) x.fillText(p, m, y); y += dy; }; x.textBaseline = 'alphabetic'; x.fillStyle = claro ? '#0B1210' : '#FFFFFF';
+      esp(-.03*tam); x.font = `500 ${tam}px Archivo, sans-serif`; for (const p of quebra(x, titulo, larg)) linha(p, tam*1.04); esp(0); x.font = `400 ${ta}px "Instrument Sans", sans-serif`; y += ta*.55 - tam*.2; for (const p of quebra(x, apoio, larg)) linha(p, ta*1.4);
+      return [mx, y - m - ta*1.1]; };
+    let zona; const aquieta = (l, a) => { zona = 1; const f = passo*4.5; for (const c of casas) { const d = Math.hypot(Math.max(0, m - c[0], c[0] - m - l), Math.max(0, m - c[1], c[1] - m - a)); c[7] = .12 + .88*suave(d/f); } };
+    return { dur:volta*2, desenha(x, t) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; if (transparente) x.clearRect(0, 0, w, h); else if (CAMPOS[fundo]) campo(x, w, h, fundo); else { x.fillStyle = FUNDOS[fundo] || fundo; x.fillRect(0, 0, w, h); }
+      if (!zona) aquieta(...(logo ? [LARG*uLogo, LADO*uLogo] : texto(x, false)));
+      const f = (t/volta % 1)*E, B = 64, g = Array.from({ length:B + 1 }, () => []), q = t/(volta*2) % 1;
+      for (const [X, y, r, u, k, a, b, z] of casas) { let l = 0; for (let j = -1; j < 4; j++) l += luz(u - (f + j*E - .35)); l = Math.min(1, l); const n = respira(a, b, q), fora = (1 - Math.min(1, k*1.6))*z;
+        const raio = (r*(.70 + .34*n) + .045 + .185*Math.pow(n, 1.5)*fora)*passo, o = .10 + .24*k + .66*Math.pow(k, .8)*l + .17*n*fora; g[Math.round(Math.min(1, o)*B)].push(X, y, raio); }
       x.fillStyle = cor; g.forEach((q, i) => { if (!q.length) return; x.globalAlpha = i/B; x.beginPath(); for (let j = 0; j < q.length; j += 3) { x.moveTo(q[j] + q[j+2], q[j+1]); x.arc(q[j], q[j+1], q[j+2], 0, 7); } x.fill(); }); x.globalAlpha = 1;
-      const tinta = claro ? '#0B1210' : '#FFFFFF';
-      if (logo) { const u = Math.min(w, h)*.30/LARG*1.35; x.setTransform(u, 0, 0, u, m, m); x.fillStyle = claro ? '#000' : '#fff'; for (const d of [SIMB, NEURO, DYN]) x.fill(Pth(d)); x.setTransform(1, 0, 0, 1, 0, 0); }
-      else { const tam = Math.min(w, h*1.3)*(alto ? .098 : .062); x.textBaseline = 'alphabetic'; x.fillStyle = tinta; if ('letterSpacing' in x) x.letterSpacing = (-.03*tam) + 'px'; x.font = `500 ${tam}px Archivo, sans-serif`; let y = m + tam*.78; const larg = w - 2*m;
-        for (const p of quebra(x, titulo, larg)) { x.fillText(p, m, y); y += tam*1.04; } if ('letterSpacing' in x) x.letterSpacing = '0px'; const ta = tam*.42; x.font = `400 ${ta}px "Instrument Sans", sans-serif`; y += ta*.55 - tam*.2; for (const p of quebra(x, apoio, larg)) { x.fillText(p, m, y); y += ta*1.4; } } } }; };
+      if (logo) { x.setTransform(uLogo, 0, 0, uLogo, m, m); x.fillStyle = claro ? '#000' : '#fff'; for (const d of [SIMB, NEURO, DYN]) x.fill(Pth(d)); x.setTransform(1, 0, 0, 1, 0, 0); } else texto(x, true); } }; };
   const quebra = (x, t, l) => { const o = ['']; for (const p of String(t).split(/\s+/).filter(Boolean)) { const n = o[o.length-1] ? o[o.length-1] + ' ' + p : p; if (x.measureText(n).width <= l || !o[o.length-1]) o[o.length-1] = n; else o.push(p); } return o; };
 
   raiz.Linha = { entra, sai, fica, TROCAS:Object.keys(TROCAS), FUNDOS, quadro };
