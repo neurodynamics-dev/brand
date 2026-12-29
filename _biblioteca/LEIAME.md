@@ -131,6 +131,15 @@ Para relatório e painel de acompanhamento: o número, a meta e se está bem. Os
 - **Sem meta, sem julgamento.** Período em andamento e amostra pequena ficam sem cor.
 - Os campos estão no alto de `fonte/blocos/medidas.js`.
 
+## Escala
+
+`NRO.escala(el, { colunas, casas, aoEscolher })`: quem está em cada horário. Linhas são horários, colunas são dias, salas ou estandes, e as colunas podem ter horários diferentes. É o mapa de calor com nomes dentro, e as casas se escolhem com clique, arraste, toque ou teclado.
+
+- **Nível.** `vazia` sai hachurada, porque falta; `parcial`, `completa` e `alem` sobem o tom; `livre` não pede ninguém. Quem decide o nível é a tela. A nota da casa diz o que falta em até três palavras.
+- **Escolha.** O bloco só entrega as chaves. As ações ficam numa `.n-decisao` da tela, que aparece quando há escolha.
+- **Legenda.** `g.legenda()` traz só os níveis que aparecem.
+- Só números, sem nomes nem escolha, é `UI.calor`.
+
 ## Galeria
 
 `UI.galeria([{ href, icone, tom, titulo, detalhe, fimHtml, apagado }], { rotulo })`: de três a doze escolhas que merecem mais que uma linha. O ícone fica à esquerda do texto, e o cartão inteiro é o link. Ação sobre a coisa fica dentro dela, não no cartão. Lista longa é `UI.lista`.

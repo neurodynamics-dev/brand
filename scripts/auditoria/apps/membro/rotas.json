@@ -24,6 +24,8 @@
   { "rota": "/agenda/mes" },
   { "rota": "/agenda/novo" },
   { "rota": "/agenda/config" },
+  { "rota": "/agenda/evento/e6" },
+  { "rota": "/agenda/editar/e6" },
   { "rota": "/atividades", "principal": true },
   { "rota": "/atividades/carga" },
   { "rota": "/acompanhamento", "principal": true },
