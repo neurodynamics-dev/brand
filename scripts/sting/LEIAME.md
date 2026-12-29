@@ -1,6 +1,6 @@
 # Novos stings e animações da logo
 
-Gerador da proposta de dezembro de 2026. Os stings oficiais continuam os de `assets/sting/` até a escolha.
+Gerador dos stings. Os oficiais, em `assets/sting/`, saem de `linha/` desde 29 de dezembro de 2026: a entrada e a saída na `irradia`, em piano elétrico. As cenas logo abaixo são estudos da primeira rodada.
 
 Cada versão tem a logo, um gesto e o fundo. A logo sai sempre do vetor oficial (`assets/logo-imagotipo-white.svg`): nada é redesenhado.
 
@@ -41,7 +41,7 @@ Precisa de gcc, ffmpeg e, no Python, numpy, scipy e Pillow.
 - `som.py` sintetiza as quatro notas do sting atual (lá 3, mi 5, si 4, lá 5), presas à imagem, com pico em -9 dBFS. Mudou o tempo de uma cena? Mude também em `TEMPOS`.
 - `gerar.py` monta os vídeos. `--conferir` testa se o sting começa e termina no fundo limpo e se o laço fecha sem salto.
 
-## Linha de círculos (a proposta escolhida)
+## Linha de círculos (o sting oficial)
 
 Escolhido: entrada e saída na `irradia`, som em piano elétrico no tom original. É o que `gerar.mjs` grava sem opções. A alternativa guardada é o som em cordas, com `--som cordas`.
 
@@ -54,6 +54,6 @@ Escolhido: entrada e saída na `irradia`, som em piano elétrico no tom original
 - `troca`: como a onda vira o vão. `escoa`, `varre`, `abre`, `fecha` ou `irradia`.
 - `gerar.mjs`: grava os vídeos, também com fundo transparente (`--transparente`: ProRes 4444 e WebM). Antes, em `scripts/`, rode `npm i --no-save @napi-rs/canvas`.
 - `dados.js` sai da logo oficial, por `dados.py`.
-- `trilha.py`: o som. É o motivo do sting oficial (lá 3, mi 5, si 4, lá 5, no mesmo ritmo) em violão, harpa, vibrafone, celesta, marimba, cordas, piano elétrico, quarteto e piano, em três tons: `grave` (mi), `original` (lá) e `agudo` (ré). Tudo em -20 LUFS.
+- `trilha.py`: o som. É o motivo do primeiro sting oficial (lá 3, mi 5, si 4, lá 5, no mesmo ritmo) em violão, harpa, vibrafone, celesta, marimba, cordas, piano elétrico, quarteto e piano, em três tons: `grave` (mi), `original` (lá) e `agudo` (ré). Tudo em -20 LUFS.
 - Os instrumentos são gravações do banco MuseScore General (licença MIT, com partes em CC0 e domínio público). Antes, rode `apt-get install fluidsynth musescore-general-soundfont`.
 - O si cai quando a caixa se fecha, na entrada, ou se abre, na saída. O instante de cada troca está em `GOLPE`, em `trilha.py`. Mudou o tempo da imagem? Mude ali e em `TEMPOS`.

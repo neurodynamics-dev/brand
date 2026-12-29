@@ -158,9 +158,9 @@ def video(arq):
     if "codec_type=audio" not in v:
         achar("erro", "vídeo", "sem trilha de áudio: o sting precisa do piano")
     with tempfile.TemporaryDirectory() as t:
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(max(0, dur - 7.27 + 4.2)), "-i", arq, "-frames:v", "1", f"{t}/f.png"])
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(max(0, dur - 1)), "-i", arq, "-frames:v", "1", f"{t}/f.png"])
         cantos = [Image.open(f"{t}/f.png").convert("RGB").getpixel(p) for p in ((4, 4), (w - 5, 4), (4, h - 5), (w - 5, h - 5))] if Path(f"{t}/f.png").exists() else []
-    if not cantos or not any(all(max(abs(a - b) for a, b in zip(c, n.rgb(f))) < 14 for c in cantos) for f in ("#00352F", "#FFFFFF")):
+    if not cantos or not any(all(max(abs(a - b) for a, b in zip(c, n.rgb(f))) < 14 for c in cantos) for f in ("#00352F", "#FFFFFF", "#050807")):
         achar("olhar", "vídeo", "não achei o sting no encerramento")
 
 
