@@ -49,7 +49,7 @@ export const PECAS = [
     d: 'E-mails prontos para envio: 600px, em tabelas e estilos embutidos.', quando: 'Boletim da equipe e comunicados internos.',
     regras: ['Há sete blocos de cabeçalho, o Boletim e o Comunicado em Cortex, e versões em cada família secundária (pasta variantes), com o logo recolorido por família.', 'A data fica no cabeçalho; títulos nunca em negrito.', 'As células de imagem trazem comentários SWAP para trocar pelos endereços hospedados.'], assim: 'Uma família por e-mail, com o logo na mesma família.', evite: 'Trocar a família só no botão.' },
   { k: 'sting', n: 'Sting', grupo: 'Digital', modo: 'Ambos', img: ['sting-escuro', 'sting-claro'], modelo: null, pagina: fichaSting,
-    d: 'A assinatura em vídeo: a logo sobre um fundo limpo, sincronizada a quatro notas de piano, em 7,27 s. Em 4K e 8K, nos fundos branco e verde e em quatro formatos.' },
+    d: 'A assinatura em vídeo: uma linha de círculos vira a logo, sincronizada a quatro notas de piano elétrico. Em 4K e 8K, com entrada e saída, em três fundos e quatro formatos.' },
   { k: 'cracha', n: 'Crachá', grupo: 'Ambientes', modo: 'Operacional', img: ['cracha-sinal', 'cracha-retrato', 'cracha-ficha'], modelo: 'templates/badges/Badges.html',
     d: 'CR80 em três propostas (A Sinal, B Retrato, C Ficha), com frente, verso e a versão de visitante.', quando: 'Identificação de membros e visitantes no laboratório.',
     regras: ['A Sinal: campo de onda e faixa de função em Synapse. B Retrato: foto de página inteira com painel em degraus. C Ficha: ficha técnica com marcas de registro.', 'Foto só se fornecida.'], assim: 'Uma proposta só por lote de crachás.', evite: 'Foto com filtro.' },
