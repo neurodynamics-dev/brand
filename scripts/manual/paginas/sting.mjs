@@ -10,7 +10,7 @@ export const FUNDOS = [['claro', 'Fundo branco'], ['escuro', 'Fundo verde'], ['p
 export const PECAS_STING = [['', 'Entrada'], ['saida-', 'Saída']];
 export const FORMATOS = [['16x9', 'Horizontal', 'YouTube, sites, projeção, apresentações'], ['9x16', 'Vertical inteira', 'Reels, Stories, Shorts, TikTok'],
   ['4x5', 'Vertical de feed', 'Feed do Instagram e do LinkedIn'], ['1x1', 'Quadrada', 'Feeds que aceitam vídeo quadrado']];
-export const RESOLUCOES = ['4K'];
+export const RESOLUCOES = ['4K', '8K'];
 const existe = rel => { if (!existsSync(path.join(raiz, rel))) throw new Error(`sting: falta ${rel}`); return '/' + rel; };
 export const video = (fundo, formato, res, peca = '') => existe(`${PASTA}/NeuroDynamics-sting-${peca}${fundo}-${formato}-${res}.mp4`);
 export const PACOTE = existe(`${PASTA}/NeuroDynamics-sting.zip`);
@@ -27,7 +27,7 @@ export function fichaSting(p, proximo) {
     ${sec('previa', 'Prévia', `<p>Uma linha de círculos desenha a onda e vira a logo sobre um fundo limpo, sincronizada a quatro notas de piano elétrico. Use o arquivo pronto, sem alterar imagem, som ou duração.</p>`
       + sub('Entrada, a principal', `<p>Começa no fundo limpo e termina com a logo em tela, em 5 s.</p><div class="m-videos">${FUNDOS.map(player('', 'Entrada')).join('')}</div>`)
       + sub('Saída', `<p>Começa com a logo em tela, que se desfaz e sai pela direita, em 4 s.</p><div class="m-videos">${FUNDOS.map(player('saida-', 'Saída')).join('')}</div>`)
-      + `<div class="m-baixas">${baixar(PACOTE, `Pacote completo (ZIP, ${MB(PACOTE)})`)}<a class="btn ghost mini" href="#arquivos">Escolher um arquivo</a></div>`)}
+      + `<div class="m-baixas">${baixar(PACOTE, `Pacote completo (ZIP, 4K e 8K, ${MB(PACOTE)})`)}<a class="btn ghost mini" href="#arquivos">Escolher um arquivo</a></div>`)}
     ${sec('uso', 'Quando usar', `<p>Use o sting uma vez por vídeo, na abertura ou no encerramento. O encerramento é o padrão. A abertura é exceção, para quando o público já escolheu assistir.</p>`
       + tabela(['Posição', 'Vídeo', 'Quando usar', 'Exemplos'], [
         ['Encerramento (padrão)', 'Entrada', 'Em todo vídeo oficial, salvo os casos de abertura', 'Demonstrações, redes sociais, anúncios, vídeos de até 1 min'],
@@ -35,13 +35,16 @@ export function fichaSting(p, proximo) {
       + `<p>Se a logo precisar surgir e sumir, coloque a saída logo depois da entrada, em corte seco: o último quadro de uma é igual ao primeiro da outra, e as duas somam 9 s.</p>`
       + `<p>Em vídeos para redes sociais, comece pelo conteúdo, não pelo sting. Se a abertura for necessária, coloque o sting depois de um trecho curto do vídeo.</p>`
       + `<p>Não use em conteúdo que não seja da NeuroDynamics ou que ela não tenha aprovado. Em cortes de até 15 s, avalie se os 5 s da entrada cabem no vídeo.</p>`)}
-    ${sec('versao', 'Como escolher a versão', `<p>Escolha nesta ordem: o fundo pelo conteúdo e o formato pelo destino. Nos nomes dos arquivos, ${c('claro')} é o fundo branco, ${c('escuro')} é o fundo verde (${VERDE}) e ${c('preto')} é o fundo preto (${PRETO}). A saída tem ${c('saida')} no nome. Exemplos: ${c('NeuroDynamics-sting-escuro-16x9-4K.mp4')} e ${c('NeuroDynamics-sting-saida-escuro-16x9-4K.mp4')}.</p>`
+    ${sec('versao', 'Como escolher a versão', `<p>Escolha nesta ordem: o fundo pelo conteúdo, o formato pelo destino e a resolução pelo projeto de edição. Nos nomes dos arquivos, ${c('claro')} é o fundo branco, ${c('escuro')} é o fundo verde (${VERDE}) e ${c('preto')} é o fundo preto (${PRETO}). A saída tem ${c('saida')} no nome. Exemplos: ${c('NeuroDynamics-sting-escuro-16x9-4K.mp4')} e ${c('NeuroDynamics-sting-saida-escuro-16x9-4K.mp4')}.</p>`
       + sub('Fundo', tabela(['Fundo', 'Nome do arquivo', 'Use quando o conteúdo for', 'Exemplos'], [
         ['Branco', c('claro'), 'Calmo e visualmente limpo, com foco em saúde e cuidado', 'Demonstrações em ambientes médicos, hospital, clínica, uso do dispositivo com pessoas'],
         ['Verde', c('escuro'), 'Técnico e cheio de movimento, com foco em engenharia', 'Bancada, prototipagem, testes, bastidores, competições, eventos, institucional'],
         ['Preto', c('preto'), 'Institucional, em fundo escuro', 'Projeção em sala escura, vídeo que já termina em preto']])
         + `<p>Se o vídeo tiver mais de um tipo de conteúdo, escolha pelo plano que fica ao lado do sting.</p>`)
-      + sub('Formato', `<p>O formato do sting deve ser igual ao do vídeo.</p>` + tabela(['Formato', 'Proporção na tela', 'Destino'], FORMATOS.map(([f, pr, d]) => [c(f), pr, d]))))}
+      + sub('Formato', `<p>O formato do sting deve ser igual ao do vídeo.</p>` + tabela(['Formato', 'Proporção na tela', 'Destino'], FORMATOS.map(([f, pr, d]) => [c(f), pr, d])))
+      + sub('Resolução', `<p>Use 4K como padrão. Ela abre em mais programas e serve para qualquer projeto de até 4K.</p>` + tabela(['Versão', 'Quando usar', 'Limite'], [
+        ['4K, H.264', 'Padrão para edição, publicação e envio', 'Não atende projetos em 8K'],
+        ['8K, HEVC', 'Projetos em 8K e arquivo de maior qualidade', 'Exige programa com suporte a HEVC 10-bit e computador capaz de reproduzir 8K']])))}
     ${sec('como', 'Como usar', `<ol class="m-passos">${[
         'Crie o projeto de edição no formato final do vídeo.',
         'Coloque o arquivo correspondente na abertura ou no encerramento, ocupando a tela inteira.',
@@ -65,11 +68,12 @@ export function fichaSting(p, proximo) {
       + sub('Áudio', lista(['Não deixe música, voz ou efeitos sobressaírem ao piano.', 'Não substitua o piano, separe-o da imagem nem altere sua afinação.', 'Não remova o áudio, exceto onde a plataforma ou o local de exibição não tiver som.']))
       + sub('Arquivo', lista(['Não recrie a logo ou a animação em outro programa.', 'Não reexporte um vídeo já comprimido para gerar uma nova versão. Volte ao arquivo original.'])))}
     ${sec('especificacoes', 'Especificações', tabela(['Versão', ...FORMATOS.map(([f]) => `${c(f)} (px)`), 'Quadros', 'Vídeo'], [
-        ['4K', '3840 × 2160', '2160 × 3840', '2160 × 2700', '2160 × 2160', '60 fps', 'H.264 8-bit']])
-      + `<p>A entrada tem 5 s e a saída tem 4 s. Todos os arquivos usam contêiner MP4 e áudio AAC.</p>`)}
-    ${sec('arquivos', 'Arquivos', tabela(['Formato', 'Destino', ...FUNDOS.map(([, n]) => n)], FORMATOS.map(([f, , d]) =>
-        [c(f), d, ...FUNDOS.map(([fu]) => `<div class="m-baixas">${PECAS_STING.flatMap(([k, pn]) => RESOLUCOES.map(r => baixar(video(fu, f, r, k), pn))).join('')}</div>`)]))
-      + `<p>O pacote traz os 24 vídeos em 4K e o README, em pastas por vídeo e fundo.</p><div class="m-baixas">${baixar(PACOTE, `Baixar o pacote (ZIP, ${MB(PACOTE)})`)}</div>`)}`;
+        ['4K', '3840 × 2160', '2160 × 3840', '2160 × 2700', '2160 × 2160', '60 fps', 'H.264 8-bit'],
+        ['8K', '7680 × 4320', '4320 × 7680', '4320 × 5400', '4320 × 4320', '60 fps', 'HEVC 10-bit']])
+      + `<p>A entrada tem 5 s e a saída tem 4 s. Todos os arquivos usam contêiner MP4 e áudio AAC.</p><p>Programas e navegadores sem suporte a HEVC 10-bit podem abrir a versão 8K sem imagem. Nesse caso, use a versão 4K.</p>`)}
+    ${sec('arquivos', 'Arquivos', PECAS_STING.map(([k, pn]) => sub(pn, tabela(['Formato', 'Destino', ...FUNDOS.map(([, n]) => n)], FORMATOS.map(([f, , d]) =>
+        [c(f), d, ...FUNDOS.map(([fu]) => `<div class="m-baixas">${RESOLUCOES.map(r => baixar(video(fu, f, r, k), r)).join('')}</div>`)])))).join('')
+      + `<p>O pacote traz os 48 vídeos, em 4K e 8K, e o README, em pastas por vídeo e fundo.</p><div class="m-baixas">${baixar(PACOTE, `Baixar o pacote (ZIP, ${MB(PACOTE)})`)}</div>`)}`;
   return pagina({ rota: `/aplicacoes/${p.k}`, titulo: p.n, descricao: p.d, eyebrow: 'Aplicações', corpo, proximo,
     toc: [['previa', 'Prévia'], ['uso', 'Quando usar'], ['versao', 'Escolher a versão'], ['como', 'Como usar'], ['evite', 'O que não fazer'], ['especificacoes', 'Especificações'], ['arquivos', 'Arquivos']] });
 }

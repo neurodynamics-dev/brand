@@ -13,7 +13,7 @@ São dois vídeos:
 | Entrada (principal) | `NeuroDynamics-sting-<fundo>-...` | Começa no fundo limpo e termina com a logo em tela | 5 s |
 | Saída | `NeuroDynamics-sting-saida-<fundo>-...` | Começa com a logo em tela, que se desfaz e sai pela direita | 4 s |
 
-Cada um combina fundo e formato. Nos nomes dos arquivos, "claro" é o fundo branco, "escuro" é o fundo verde (`#00352F`) e "preto" é o fundo preto (`#050807`).
+Cada um combina fundo, formato e resolução. Nos nomes dos arquivos, "claro" é o fundo branco, "escuro" é o fundo verde (`#00352F`) e "preto" é o fundo preto (`#050807`).
 
 Exemplo: `NeuroDynamics-sting-escuro-16x9-4K.mp4`.
 
@@ -36,7 +36,7 @@ Não use em conteúdo que não seja da NeuroDynamics ou que ela não tenha aprov
 
 ## Como escolher a versão
 
-Escolha nesta ordem: o fundo pelo conteúdo e o formato pelo destino.
+Escolha nesta ordem: o fundo pelo conteúdo, o formato pelo destino e a resolução pelo projeto de edição.
 
 ### Fundo
 
@@ -58,6 +58,15 @@ O formato do sting deve ser igual ao do vídeo.
 | `9x16` | Vertical inteira | Reels, Stories, Shorts, TikTok |
 | `4x5` | Vertical de feed | Feed do Instagram e do LinkedIn |
 | `1x1` | Quadrada | Feeds que aceitam vídeo quadrado |
+
+### Resolução
+
+Use 4K como padrão. Ela abre em mais programas e serve para qualquer projeto de até 4K.
+
+| Versão | Quando usar | Limite |
+| --- | --- | --- |
+| 4K, H.264 | Padrão para edição, publicação e envio | Não atende projetos em 8K |
+| 8K, HEVC | Projetos em 8K e arquivo de maior qualidade | Exige programa com suporte a HEVC 10-bit e computador capaz de reproduzir 8K |
 
 ## Como usar
 
@@ -130,5 +139,8 @@ Não use a logo como thumbnail.
 | Versão | `16x9` (px) | `9x16` (px) | `1x1` (px) | `4x5` (px) | Quadros | Vídeo |
 | --- | --- | --- | --- | --- | --- | --- |
 | 4K | 3840×2160 | 2160×3840 | 2160×2160 | 2160×2700 | 60 fps | H.264 8-bit |
+| 8K | 7680×4320 | 4320×7680 | 4320×4320 | 4320×5400 | 60 fps | HEVC 10-bit |
 
 A entrada tem 5 s e a saída tem 4 s. Todos os arquivos usam contêiner MP4 e áudio AAC.
+
+Programas e navegadores sem suporte a HEVC 10-bit podem abrir a versão 8K sem imagem. Nesse caso, use a versão 4K.
