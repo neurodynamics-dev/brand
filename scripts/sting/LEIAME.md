@@ -45,8 +45,9 @@ Precisa de gcc, ffmpeg e, no Python, numpy, scipy e Pillow.
 
 `linha/` traz o sting pedido no esboço: a onda chega como uma linha de círculos, no desenho do "sinal em pontos", forma a onda da logo e vira o vão da caixa. O mesmo código desenha no navegador e nos vídeos.
 
-- `linha.js`: `Linha.entra` (5,5 s, termina na logo), `Linha.sai` (3,8 s, começa na logo e sai pela direita) e `Linha.fica` (laço de 5 s, com logo ou texto).
+- `linha.js`: `Linha.entra` (5 s, termina na logo), `Linha.sai` (3,5 s, começa na logo e sai pela direita) e `Linha.fica` (laço de 5 s, com logo ou texto).
+- `caminho`: `direta` (uma curva só, o padrão) ou `volta` (uma onda grande antes da logo).
 - `troca`: como a onda vira o vão. `escoa`, `varre`, `abre`, `fecha` ou `irradia`.
 - `gerar.mjs`: grava os vídeos. Antes, em `scripts/`, rode `npm i --no-save @napi-rs/canvas`.
 - `dados.js` sai da logo oficial, por `dados.py`.
-- Os tempos do som ficam em `som.py`, nas cenas `linha-entra` e `linha-sai`.
+- Os tempos do som ficam em `som.py`, nas cenas `linha-entra` e `linha-sai`, e nas mesmas com `-volta`.

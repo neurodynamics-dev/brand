@@ -17,8 +17,10 @@ TEMPOS = {
     'recuo':  {'completa': ((.26, .62, 1.02, 1.62), 4.15, 4.90, 5.0), 'curta': ((.06, .28, .52, .88), 2.38, 2.85, 2.9)},
     'foco':   {'completa': ((.36, .74, 1.12, 1.58), 3.45, 4.12, 4.2), 'curta': ((.12, .32, .52, .78), 1.78, 2.15, 2.2)},
     # a linha de círculos (linha/linha.js): chega, entra na onda, vira caixa, nome; na saída, o motivo ao contrário
-    'linha-entra': {'completa': ((.22, 1.28, 2.10, 2.92), 4.00, 5.45, 5.5)},
-    'linha-sai': {'completa': ((2.20, 1.50, .92, .48), 2.60, 3.75, 3.8)},
+    'linha-entra': {'completa': ((.22, .88, 1.60, 2.42), 3.60, 4.95, 5.0)},
+    'linha-sai': {'completa': ((2.05, 1.50, .92, .48), 2.45, 3.45, 3.5)},
+    'linha-entra-volta': {'completa': ((.22, 1.28, 2.10, 2.92), 4.00, 5.45, 5.5)},
+    'linha-sai-volta': {'completa': ((2.20, 1.50, .92, .48), 2.60, 3.75, 3.8)},
 }
 DIGITA = {'completa': (1.70, 2.45), 'curta': (.80, 1.24)}  # as letras do Cursor
 rng = np.random.default_rng(7)

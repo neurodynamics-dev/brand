@@ -9,6 +9,7 @@
      const f = Linha.fica({ w, h, fundo, logo, titulo, apoio })   a linha parada, com a luz passando (laço)
      f.dur, f.desenha(ctx, t)
 
+   caminho: direta (uma curva só, padrão) ou volta (uma onda grande antes da logo).
    troca: como a linha branca vira o vão da caixa. irradia, abre, fecha, varre ou escoa.
 
    Serve no navegador e no Node (com qualquer canvas 2D). */
@@ -49,7 +50,12 @@
 
   const quadro = (w, h) => { const r = w/h, frac = r > 1.5 ? .50 : r > .95 ? .66 : r > .7 ? .72 : .80, u = w*frac/LARG; return { u, x:(w - LARG*u)/2, y:(h - LADO*u)/2, X0:-(w/u - LARG)/2, X1:LARG + (w/u - LARG)/2, Y0:-(h/u - LADO)/2, Y1:LADO + (h/u - LADO)/2 }; };
 
-  /* o caminho de chegada: sai do canto de baixo à esquerda, faz uma onda grande e entra na onda da logo */
+  /* os caminhos diretos: uma curva só. Na chegada, do canto de baixo à esquerda para dentro da onda; na partida, da ponta da onda para a direita */
+  const bezier = (a, b, c, d, n = 24) => Array.from({ length:n }, (_, i) => { const t = i/n, m = 1 - t; return [0, 1].map(e => m*m*m*a[e] + 3*m*m*t*b[e] + 3*m*t*t*c[e] + t*t*t*d[e]); });
+  const direta = Q => { const X = -Q.X0, Y = Q.Y1 - LADO, S = [Q.X0 - 60, Q.Y1 + 50], E = O.p[0], g = O.p[4], m = Math.hypot(g[0]-E[0], g[1]-E[1]), dx = (g[0]-E[0])/m, dy = (g[1]-E[1])/m, L = Math.hypot(S[0]-E[0], S[1]-E[1]), k = Math.min(L*.42, X*.72/dx), alto = Y > X*1.6;
+    return caminho(bezier(S, alto ? [Q.X0 + (LARG + 2*X)*.20, Q.Y1 - Y*.42] : [S[0] + L*.34, S[1] - L*.05], [E[0] - dx*k, E[1] - dy*k], E), true); };
+  const reta = Q => { const X = Q.X1, Y = Q.Y1 - LADO, A = [30, 452], B = [X + 110, 132 - Math.min(Y*.30, 420)]; return caminho([[-72, 312], [-66, 392], ...bezier(A, [X*.30, 560], [X*.62, 330], B, 14), B], false); };
+  /* o caminho de chegada com volta: sai do canto de baixo à esquerda, faz uma onda grande e entra na onda da logo */
   const chegada = Q => { const X = -Q.X0, Y = Q.Y1 - LADO, alto = Y > X*1.6;
     const pts = alto ? Array.from({ length:9 }, (_, i) => { const v = i/8, W = LARG + 2*X; return [Q.X0 - 40 + W*.56*Math.pow(Math.sin(Math.PI*Math.pow(v, .92)*.94), 1.2), Q.Y1 + 60 - (Y*.84 + 60)*v]; })
       : [[Q.X0 - 70, Q.Y1 + 40], [-X*.80, 132 - Y*.14], [-X*.60, 132 - Y*.44], [-X*.40, 132 - Y*.04], [-X*.24, LADO + Y*.22], [-X*.12, LADO + Y*.10]];
@@ -87,13 +93,16 @@
 
   const palco = (x, w, h, fundo, transparente) => { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; if (transparente) x.clearRect(0, 0, w, h); else { x.fillStyle = FUNDOS[fundo] || fundo; x.fillRect(0, 0, w, h); } };
   const apagador = (T, modo) => T <= 0 ? null : (c, b) => { if (c < 0 || b < 0 || c >= N || b >= N) return suave(T/.35); const q = CAIXA[b*N + c], n = (q.f || (q.f = {}))[modo] || (q.f[modo] = TROCAS[modo](q)); return n(T)[1]; };
+  /* tempos de cada caminho: a chegada, a troca (t0 a t1), Neuro (n), Dynamics (d) */
+  const ENTRA = { direta:{ sai:.12, chega:1.66, t0:1.56, t1:2.46, n:2.29, d:2.42, nome:.50, dur:5 }, volta:{ sai:.12, chega:2.15, t0:2.05, t1:2.95, n:2.78, d:2.91, nome:.50, dur:5.5 } };
+  const SAI = { direta:{ d:.50, n:.62, nome:.40, t0:.80, t1:1.62, anda:1.42, foi:3.25, dur:3.5 }, volta:{ d:.50, n:.62, nome:.40, t0:.80, t1:1.62, anda:1.42, foi:3.6, dur:3.8 } };
   const LINHA = { L:O.L*1.62, cauda:.38, larga:74, estreita:31 };
 
-  const entra = ({ w, h, fundo = 'preto', troca = 'escoa', transparente, K = {}, vista }) => { const Q0 = vista ? quadro(vista.w0 || 1920, vista.h0 || 1080) : quadro(w, h), Q = vista ? { ...Q0, u:w/vista.l, x:-vista.x*w/vista.l, y:-vista.y*w/vista.l } : Q0, C = chegada(Q0), k = { sai:.12, chega:2.15, t0:2.05, t1:2.95, n:2.78, d:2.91, nome:.50, dur:5.5, ...K }, cor = fundo === 'branco' ? '#000' : '#fff';
+  const entra = ({ w, h, fundo = 'preto', troca = 'escoa', transparente, K = {}, caminho:via = 'direta', vista }) => { const Q0 = vista ? quadro(vista.w0 || 1920, vista.h0 || 1080) : quadro(w, h), Q = vista ? { ...Q0, u:w/vista.l, x:-vista.x*w/vista.l, y:-vista.y*w/vista.l } : Q0, C = (via === 'volta' ? chegada : direta)(Q0), k = { ...ENTRA[via], ...K }, cor = fundo === 'branco' ? '#000' : '#fff';
     return { dur:k.dur, k, C, Q, desenha(x, t) { palco(x, w, h, fundo, transparente); x.setTransform(Q.u, 0, 0, Q.u, Q.x, Q.y); const T = rampa(t, k.t0, k.t1);
       if (T < 1) { const casas = new Map(), z = rampa(t, k.sai, k.chega), cab = C.L*(1 - Math.pow(1 - z, 1.75)); corpo(C, cab, LINHA, casas); pintar(x, casas, cor, apagador(T, troca)); }
       caixa(x, T, troca, cor); bloco(x, NEURO, 344, 773, rampa(t, k.n, k.n + k.nome), cor); bloco(x, DYN, 789, LARG, rampa(t, k.d, k.d + k.nome), cor); x.setTransform(1, 0, 0, 1, 0, 0); } }; };
-  const sai = ({ w, h, fundo = 'preto', troca = 'escoa', transparente, K = {}, vista }) => { const Q0 = vista ? quadro(vista.w0 || 1920, vista.h0 || 1080) : quadro(w, h), Q = vista ? { ...Q0, u:w/vista.l, x:-vista.x*w/vista.l, y:-vista.y*w/vista.l } : Q0, C = partida(Q0), k = { d:.50, n:.62, nome:.40, t0:.80, t1:1.62, anda:1.42, foi:3.6, dur:3.8, ...K }, cor = fundo === 'branco' ? '#000' : '#fff';
+  const sai = ({ w, h, fundo = 'preto', troca = 'escoa', transparente, K = {}, caminho:via = 'direta', vista }) => { const Q0 = vista ? quadro(vista.w0 || 1920, vista.h0 || 1080) : quadro(w, h), Q = vista ? { ...Q0, u:w/vista.l, x:-vista.x*w/vista.l, y:-vista.y*w/vista.l } : Q0, C = (via === 'volta' ? partida : reta)(Q0), k = { ...SAI[via], ...K }, cor = fundo === 'branco' ? '#000' : '#fff';
     return { dur:k.dur, k, C, Q, desenha(x, t) { palco(x, w, h, fundo, transparente); x.setTransform(Q.u, 0, 0, Q.u, Q.x, Q.y); const T = 1 - rampa(t, k.t0, k.t1);
       if (T < 1) { const casas = new Map(), z = rampa(t, k.anda, k.foi), cab = O.L + (C.L - O.L + LINHA.L)*Math.pow(z, 1.7); corpo(C, cab, LINHA, casas); pintar(x, casas, cor, apagador(T, troca)); }
       caixa(x, T, troca, cor); bloco(x, NEURO, 344, 773, 1 - rampa(t, k.n, k.n + k.nome), cor, true); bloco(x, DYN, 789, LARG, 1 - rampa(t, k.d, k.d + k.nome), cor, true); x.setTransform(1, 0, 0, 1, 0, 0); } }; };
