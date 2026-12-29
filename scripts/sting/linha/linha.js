@@ -122,8 +122,11 @@
 
   /* o campo de cor da marca: a base, a luz no canto de cima e a sombra embaixo */
   const CAMPOS = { cortex:['#00594F', '#2C9384', '#00352F'], void:['#050807', '#00594F', '#00352F'] };
-  const campo = (x, w, h, nome) => { const [b, l, s] = CAMPOS[nome]; x.fillStyle = b; x.fillRect(0, 0, w, h);
-    for (const [cx, cy, rx, ry, c, f] of [[0, 1, .9*.72, .7*.72, s, 1], [.92, 0, .95*.7, .7*.7, l, nome === 'void' ? .8 : .62]]) { x.save(); x.translate(cx*w, cy*h); x.scale(rx*w, ry*h); const g = x.createRadialGradient(0, 0, 0, 0, 0, 1), v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)).join(); g.addColorStop(0, `rgba(${v},${f})`); g.addColorStop(1, `rgba(${v},0)`); x.fillStyle = g; x.fillRect(-cx/rx, -cy/ry, 1/rx, 1/ry); x.restore(); } };
+  const passeia = (q, s, l) => { const c = (n, f) => Math.cos(Math.PI*2*(n*q + f)), a = 1 + .12*c(1, .30), b = 1 + .14*c(1, .75);
+    return [[.16 + .26*c(1, .50), .90 + .16*c(1, .25) + .05*c(2, .1), .65*a, .50*a, s, 1], [.74 + .24*c(1, .05), .10 + .20*c(1, .80) + .05*c(2, .6), .66*b, .49*b, l, .8]]; };
+  /* q vai de 0 a 1 no laço. No fundo preto as manchas verdes passeiam devagar; no verde o fundo fica parado */
+  const campo = (x, w, h, nome, q = 0) => { const [b, l, s] = CAMPOS[nome]; x.fillStyle = b; x.fillRect(0, 0, w, h);
+    for (const [cx, cy, rx, ry, c, f] of (nome === 'void' ? passeia(q, s, l) : [[0, 1, .9*.72, .7*.72, s, 1], [.92, 0, .95*.7, .7*.7, l, .62]])) { x.save(); x.translate(cx*w, cy*h); x.scale(rx*w, ry*h); const g = x.createRadialGradient(0, 0, 0, 0, 0, 1), v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)).join(); g.addColorStop(0, `rgba(${v},${f})`); g.addColorStop(1, `rgba(${v},0)`); x.fillStyle = g; x.fillRect(-cx/rx, -cy/ry, 1/rx, 1/ry); x.restore(); } };
   /* a linha fixa: os círculos não saem do lugar. Em toda a tela eles crescem e diminuem, como um mar calmo que anda para a direita,
      e a luz passa pela linha. Perto da logo ou do texto a respiração se aquieta, para a leitura vir primeiro. O laço fecha sem emenda:
      a luz passa duas vezes e cada onda da respiração dá um número inteiro de voltas. */
@@ -141,13 +144,13 @@
       esp(-.03*tam); x.font = `500 ${tam}px Archivo, sans-serif`; for (const p of quebra(x, titulo, larg)) linha(p, tam*1.04); esp(0); x.font = `400 ${ta}px "Instrument Sans", sans-serif`; y += ta*.55 - tam*.2; for (const p of quebra(x, apoio, larg)) linha(p, ta*1.4);
       return [mx, y - m - ta*1.1]; };
     let zona; const aquieta = (l, a) => { zona = 1; const f = passo*4.5; for (const c of casas) { const d = Math.hypot(Math.max(0, m - c[0], c[0] - m - l), Math.max(0, m - c[1], c[1] - m - a)); c[7] = .12 + .88*suave(d/f); } };
-    return { dur:volta*2, desenha(x, t) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; if (transparente) x.clearRect(0, 0, w, h); else if (CAMPOS[fundo]) campo(x, w, h, fundo); else { x.fillStyle = FUNDOS[fundo] || fundo; x.fillRect(0, 0, w, h); }
+    return { dur:volta*2, desenha(x, t) { x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; if (transparente) x.clearRect(0, 0, w, h); else if (CAMPOS[fundo]) campo(x, w, h, fundo, t/(volta*2) % 1); else { x.fillStyle = FUNDOS[fundo] || fundo; x.fillRect(0, 0, w, h); }
       if (!zona) aquieta(...(logo ? [LARG*uLogo, LADO*uLogo] : texto(x, false)));
       const f = (t/volta % 1)*E, B = 64, g = Array.from({ length:B + 1 }, () => []), q = t/(volta*2) % 1;
       for (const [X, y, r, u, k, a, b, z] of casas) { let l = 0; for (let j = -1; j < 4; j++) l += luz(u - (f + j*E - .35)); l = Math.min(1, l); const n = respira(a, b, q), fora = (1 - Math.min(1, k*1.6))*z;
         const raio = (r*(.70 + .34*n) + .045 + .185*Math.pow(n, 1.5)*fora)*passo, o = .10 + .24*k + .66*Math.pow(k, .8)*l + .17*n*fora; g[Math.round(Math.min(1, o)*B)].push(X, y, raio); }
       x.fillStyle = cor; g.forEach((q, i) => { if (!q.length) return; x.globalAlpha = i/B; x.beginPath(); for (let j = 0; j < q.length; j += 3) { x.moveTo(q[j] + q[j+2], q[j+1]); x.arc(q[j], q[j+1], q[j+2], 0, 7); } x.fill(); }); x.globalAlpha = 1;
-      if (logo) { x.setTransform(uLogo, 0, 0, uLogo, m, m); x.fillStyle = claro ? '#000' : '#fff'; for (const d of [SIMB, NEURO, DYN]) x.fill(Pth(d)); x.setTransform(1, 0, 0, 1, 0, 0); } else texto(x, true); } }; };
+      if (logo) { x.setTransform(uLogo, 0, 0, uLogo, m, m); x.fillStyle = cor; for (const d of [SIMB, NEURO, DYN]) x.fill(Pth(d)); x.setTransform(1, 0, 0, 1, 0, 0); } else texto(x, true); } }; };
   const quebra = (x, t, l) => { const o = ['']; for (const p of String(t).split(/\s+/).filter(Boolean)) { const n = o[o.length-1] ? o[o.length-1] + ' ' + p : p; if (x.measureText(n).width <= l || !o[o.length-1]) o[o.length-1] = n; else o.push(p); } return o; };
 
   raiz.Linha = { entra, sai, fica, TROCAS:Object.keys(TROCAS), FUNDOS, quadro };
