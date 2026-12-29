@@ -50,4 +50,5 @@ Precisa de gcc, ffmpeg e, no Python, numpy, scipy e Pillow.
 - `troca`: como a onda vira o vão. `escoa`, `varre`, `abre`, `fecha` ou `irradia`.
 - `gerar.mjs`: grava os vídeos. Antes, em `scripts/`, rode `npm i --no-save @napi-rs/canvas`.
 - `dados.js` sai da logo oficial, por `dados.py`.
-- Os tempos do som ficam em `som.py`, nas cenas `linha-entra` e `linha-sai`, e nas mesmas com `-volta`.
+- `trilha.py`: o som. `impacto`, `cordas` e `pulso` são as trilhas dramáticas, e `piano` toca as quatro notas do sting atual. Todas saem em -16 LUFS, com pico até -1,5 dBTP, sem amostras de terceiros.
+- O golpe cai quando a caixa se fecha na Escoa (1,77 s) e, na saída, quando ela se abre (1,43 s). Mudou o tempo da imagem ou escolheu outra troca? Mude em `TEMPOS`, em `trilha.py`. Os tempos do piano ficam em `../som.py`, nas cenas `linha-`.
