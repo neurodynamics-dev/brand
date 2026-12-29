@@ -16,6 +16,9 @@ TEMPOS = {
     'cursor': {'completa': ((.30, .82, 1.36, 2.46), 4.10, 5.00, 5.1), 'curta': ((.10, .42, .72, 1.25), 2.32, 2.85, 2.9)},
     'recuo':  {'completa': ((.26, .62, 1.02, 1.62), 4.15, 4.90, 5.0), 'curta': ((.06, .28, .52, .88), 2.38, 2.85, 2.9)},
     'foco':   {'completa': ((.36, .74, 1.12, 1.58), 3.45, 4.12, 4.2), 'curta': ((.12, .32, .52, .78), 1.78, 2.15, 2.2)},
+    # a linha de círculos (linha/linha.js): chega, entra na onda, vira caixa, nome; na saída, o motivo ao contrário
+    'linha-entra': {'completa': ((.22, 1.28, 2.10, 2.92), 4.00, 5.45, 5.5)},
+    'linha-sai': {'completa': ((2.20, 1.50, .92, .48), 2.60, 3.75, 3.8)},
 }
 DIGITA = {'completa': (1.70, 2.45), 'curta': (.80, 1.24)}  # as letras do Cursor
 rng = np.random.default_rng(7)
@@ -51,7 +54,7 @@ def compor(cena, dur):
     for t, f, v in zip(ts, (LA3, MI5, SI4, LA5), (.95, .60, .66, .62)):
         s = nota(f, v*macio); i = int(t*SR); y[:, i:i + s.shape[1]] += s
     # o chão: lá e mi graves, quase um sopro, que chegam com a logo
-    t = np.arange(y.shape[1])/SR; sobe = np.clip((t - ts[0])/(ts[3] - ts[0] + .2), 0, 1); sobe = sobe*sobe*(3 - 2*sobe)
+    t = np.arange(y.shape[1])/SR; sobe = np.clip((t - min(ts))/(max(ts) - min(ts) + .2), 0, 1); sobe = sobe*sobe*(3 - 2*sobe)
     for f, g in ((110, .085), (164.81, .045)):
         for c in (0, 1): y[c] += g*sobe*np.sin(2*np.pi*f*(1 + (c - .5)*.0012)*t)
     if cena == 'cursor':  # um toque quase mudo por letra

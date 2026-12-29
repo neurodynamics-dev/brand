@@ -40,3 +40,13 @@ Precisa de gcc, ffmpeg e, no Python, numpy, scipy e Pillow.
 - `sting.c` desenha as cenas. Os tempos de cada uma estão na tabela `K` da função dela.
 - `som.py` sintetiza as quatro notas do sting atual (lá 3, mi 5, si 4, lá 5), presas à imagem, com pico em -9 dBFS. Mudou o tempo de uma cena? Mude também em `TEMPOS`.
 - `gerar.py` monta os vídeos. `--conferir` testa se o sting começa e termina no fundo limpo e se o laço fecha sem salto.
+
+## Linha de círculos (proposta em discussão)
+
+`linha/` traz o sting pedido no esboço: a onda chega como uma linha de círculos, no desenho do "sinal em pontos", forma a onda da logo e vira o vão da caixa. O mesmo código desenha no navegador e nos vídeos.
+
+- `linha.js`: `Linha.entra` (5,5 s, termina na logo), `Linha.sai` (3,8 s, começa na logo e sai pela direita) e `Linha.fica` (laço de 5 s, com logo ou texto).
+- `troca`: como a onda vira o vão. `escoa`, `varre`, `abre`, `fecha` ou `irradia`.
+- `gerar.mjs`: grava os vídeos. Antes, em `scripts/`, rode `npm i --no-save @napi-rs/canvas`.
+- `dados.js` sai da logo oficial, por `dados.py`.
+- Os tempos do som ficam em `som.py`, nas cenas `linha-entra` e `linha-sai`.
